@@ -50,7 +50,7 @@ const labels = {
 };
 const titles = {
   overview: ["快速开始", "Quick start"],
-  installation: ["安装与模型配置", "Installation & models"],
+  installation: ["安装与首次使用", "Install & get started"],
   "cli-and-env": ["启动参数与 /setup", "Startup flags & /setup"],
   "chat-and-sessions": ["对话与会话", "Chat & sessions"],
   "remote-ssh-projects": ["SSH 远程项目", "Remote SSH projects"],
@@ -70,7 +70,11 @@ const titles = {
   "plugins-marketplace": ["插件市场", "Plugin marketplace"],
   "plugin-sdk-and-deployment": ["插件开发与部署", "Plugin SDK & deployment"],
 };
-const title = (id) => (titles[id] ? t(...titles[id]) : id);
+const title = (id) => {
+  if (titles[id]) return t(...titles[id]);
+  const chapter = DOCS_CHAPTERS.find((entry) => entry.id === id);
+  return chapter ? text(chapter, "navTitle") || text(chapter, "title") : id;
+};
 const ordered = () =>
   DOCS_GROUPS.flatMap((g) => g.items).map((id) =>
     DOCS_CHAPTERS.find((c) => c.id === id),
@@ -183,6 +187,15 @@ function home() {
     )
     .join(
       "",
+    )}</div></section><section class="home-tutorials"><div class="section-heading"><div><span class="eyebrow">BUILD TOGETHER</span><h2>${t("协作实战：跟着做一次", "Collaboration: learn by doing")}</h2></div><span>${t("可复制的任务 · 从本机开始", "Copyable tasks · Start locally")}</span></div><div class="topic-grid tutorial-grid">${DOCS_CHAPTERS.filter(
+    (chapter) => chapter.group === "collaboration",
+  )
+    .map(
+      (chapter) =>
+        `<a class="topic-card" href="#${chapter.id}"><span class="card-icon" aria-hidden="true">${chapter.icon}</span><h3>${escape(title(chapter.id))}</h3><p>${escape(text(chapter, "summary"))}</p><span class="card-bottom">${t("开始实操", "Start the tutorial")} <b>→</b></span></a>`,
+    )
+    .join(
+      "",
     )}</div></section><div class="section-heading"><div><span class="eyebrow">EXPLORE THE DOCS</span><h2>${t("按任务查找指南", "Find a guide for your task")}</h2></div><span>${t("从日常使用到进阶工作流", "Everyday use to advanced workflows")}</span></div><div class="topic-grid">${cards.map(([id, icon, desc]) => `<a class="topic-card" href="#${id}"><span class="card-icon" aria-hidden="true">${icon}</span><h3>${title(id)}</h3><p>${desc}</p><span class="card-bottom">${t("阅读指南", "Read guide")} <b>→</b></span></a>`).join("")}</div><section class="route-grid"><div><span class="eyebrow">MAKE IT YOURS</span><h2>${t("让工作台适合你", "Make the workspace yours")}</h2><p>${t("调整界面，连接工具，保存可复用的配置。", "Customize the interface, connect tools and reuse your setup.")}</p>${link("ui-customization-and-export")}${link("mcp-and-browser")}${link("dual-engines-and-presets")}</div><div><span class="eyebrow">REFERENCE</span><h2>${t("需要一个准确的参数？", "Need an exact parameter?")}</h2><p>${t("直接查阅命令、工具和生产部署说明。", "Look up commands, tools and production deployment.")}</p>${link("cli-and-env")}${link("tools-and-markers")}${link("plugin-sdk-and-deployment")}</div></section><footer><span>pi-web-ui ${t("文档", "documentation")}</span><span>${t("开源 · 本地优先 · 为构建而生", "Open source · Local first · Built for building")}</span></footer>`;
 }
 
@@ -265,14 +278,16 @@ function article(ch) {
   const group = DOCS_GROUPS.find((g) => g.items.includes(ch.id));
   const list = ordered();
   const i = list.findIndex((c) => c.id === ch.id);
-  return `<div class="breadcrumb"><a href="./docs.html">${t("文档", "Docs")}</a><span>/</span><span>${escape(text(group, "title"))}</span></div><div class="article-eyebrow">${escape(text(group, "title"))}</div><h1>${escape(title(ch.id))}</h1><p class="lead">${escape(text(ch, "summary"))}</p><div class="article-meta"><span>${t("使用指南", "Product guide")}</span><a href="https://github.com/xing-shuyin/pi-web-ui-site/blob/main/scripts/docs-content/ch${String(DOCS_CHAPTERS.indexOf(ch) + 1).padStart(2, "0")}.mjs" target="_blank" rel="noreferrer">${t("编辑此页", "Edit this page")} ↗</a></div><div class="doc-body">${text(ch, "content")}</div><div class="article-end"><span>${t("文档有遗漏或问题？", "Found something missing?")}</span><a href="https://github.com/xing-shuyin/pi-web-ui-site/issues" target="_blank" rel="noreferrer">${t("反馈文档问题", "Report a docs issue")} ↗</a></div><nav class="page-nav" aria-label="${t("上下篇", "Previous and next")}">${i > 0 ? `<a href="#${list[i - 1].id}"><small>← ${t("上一篇", "Previous")}</small><b>${escape(title(list[i - 1].id))}</b></a>` : `<a href="./docs.html"><small>← ${t("返回", "Back")}</small><b>${t("文档首页", "Documentation home")}</b></a>`}${i < list.length - 1 ? `<a href="#${list[i + 1].id}"><small>${t("下一篇", "Next")} →</small><b>${escape(title(list[i + 1].id))}</b></a>` : ""}</nav>`;
+  return `<div class="breadcrumb"><a href="./docs.html">${t("文档", "Docs")}</a><span>/</span><span>${escape(text(group, "title"))}</span></div><div class="article-eyebrow">${escape(text(group, "title"))}</div><h1>${escape(ch.id === "installation" ? text(ch, "title") : title(ch.id))}</h1><p class="lead">${escape(text(ch, "summary"))}</p><div class="article-meta"><span>${t("使用指南", "Product guide")}</span><a href="https://github.com/xing-shuyin/pi-web-ui-site/blob/main/${escape(ch.source)}" target="_blank" rel="noreferrer">${t("编辑此页", "Edit this page")} ↗</a></div><div class="doc-body">${text(ch, "content")}</div><div class="article-end"><span>${t("文档有遗漏或问题？", "Found something missing?")}</span><a href="https://github.com/xing-shuyin/pi-web-ui-site/issues" target="_blank" rel="noreferrer">${t("反馈文档问题", "Report a docs issue")} ↗</a></div><nav class="page-nav" aria-label="${t("上下篇", "Previous and next")}">${i > 0 ? `<a href="#${list[i - 1].id}"><small>← ${t("上一篇", "Previous")}</small><b>${escape(title(list[i - 1].id))}</b></a>` : `<a href="./docs.html"><small>← ${t("返回", "Back")}</small><b>${t("文档首页", "Documentation home")}</b></a>`}${i < list.length - 1 ? `<a href="#${list[i + 1].id}"><small>${t("下一篇", "Next")} →</small><b>${escape(title(list[i + 1].id))}</b></a>` : ""}</nav>`;
 }
 function renderToc() {
   observer?.disconnect();
-  const headings = $$(".doc-body h2[id]");
+  const headings = $$(".doc-body h2[id], .install-guide h3[id]").filter(
+    (heading) => !heading.closest("[hidden]") && !closedDisclosure(heading),
+  );
   $(".toc").innerHTML = current
     ? `<b class="toc-label">${t("本页内容", "On this page")}</b><nav>${headings.map((h) => `<a href="#${encodeURIComponent(h.id)}" data-heading="${escape(h.id)}">${escape(h.textContent.replace(/^\d+[.、]\s*/, ""))}</a>`).join("")}</nav><div class="toc-help"><b>${t("需要帮助？", "Need help?")}</b><p>${t("向社区反馈问题或建议。", "Share questions and feedback with the community.")}</p><a href="https://github.com/xing-shuyin/pi-web-ui/issues" target="_blank" rel="noreferrer">GitHub Issues ↗</a></div>`
-    : `<b class="toc-label">${t("选择你的起点", "Choose your starting point")}</b><nav>${link("overview", t("我是第一次使用", "I am getting started"))}${link("modes-guide", t("我想优化工作流", "I want better workflows"))}${link("cli-and-env", t("我要查配置参数", "I need configuration"))}</nav><div class="toc-help"><b>${t("完整文档", "Complete documentation")}</b><p>${t("20 篇指南，涵盖日常操作、工具扩展和部署。", "20 guides covering everyday work, extensions and deployment.")}</p></div>`;
+    : `<b class="toc-label">${t("选择你的起点", "Choose your starting point")}</b><nav>${link("overview", t("我是第一次使用", "I am getting started"))}${link("canvas-guide", t("我要搭建画布流程", "I want to build a canvas"))}${link("groups-guide", t("我要组织 Bot 群组", "I want to coordinate bots"))}${link("modes-guide", t("我想优化工作流", "I want better workflows"))}${link("cli-and-env", t("我要查配置参数", "I need configuration"))}</nav><div class="toc-help"><b>${t("完整文档", "Complete documentation")}</b><p>${t(`${DOCS_CHAPTERS.length} 篇指南，涵盖日常操作、协作实战、工具扩展和部署。`, `${DOCS_CHAPTERS.length} guides covering everyday work, collaboration, extensions and deployment.`)}</p></div>`;
   if (headings.length) {
     observer = new IntersectionObserver(
       (entries) => {
@@ -297,6 +312,76 @@ function closeMenu() {
   $("#menu-toggle").setAttribute("aria-expanded", "false");
   $(".nav-backdrop").hidden = true;
   document.body.classList.remove("menu-open");
+}
+function closedDisclosure(element) {
+  for (
+    let parent = element.parentElement;
+    parent;
+    parent = parent.parentElement
+  ) {
+    if (parent.tagName === "DETAILS" && !parent.open) return true;
+  }
+  return false;
+}
+function selectInstallRoute(guide, route, persist = true) {
+  if (!["desktop", "cli"].includes(route)) route = "desktop";
+  $$("[data-install-route]", guide).forEach((panel) => {
+    panel.hidden = panel.dataset.installRoute !== route;
+  });
+  $$("[data-install-route-button]", guide).forEach((button) => {
+    button.setAttribute(
+      "aria-pressed",
+      String(button.dataset.installRouteButton === route),
+    );
+  });
+  if (persist) savePreference("pi-docs-install-route", route);
+}
+function revealHeading(target) {
+  const guide = target?.closest("[data-install-guide]");
+  const panel = target?.closest("[data-install-route]");
+  if (guide && panel) selectInstallRoute(guide, panel.dataset.installRoute);
+  for (
+    let parent = target?.parentElement;
+    parent;
+    parent = parent.parentElement
+  ) {
+    if (parent.tagName === "DETAILS") parent.open = true;
+  }
+}
+function initInstallation() {
+  const guide = $("[data-install-guide]");
+  if (!guide) return;
+  selectInstallRoute(guide, readPreference("pi-docs-install-route"), false);
+  const platform = $("#install-platform", guide);
+  const detected = /Mac|iPhone|iPad/.test(navigator.platform)
+    ? "macos"
+    : /Linux/.test(navigator.platform)
+      ? "linux"
+      : "windows";
+  const saved = readPreference("pi-docs-install-platform");
+  platform.value = ["windows", "macos", "linux"].includes(saved)
+    ? saved
+    : detected;
+  const selectPlatform = () => {
+    $$("[data-install-platform]", guide).forEach((panel) => {
+      panel.hidden = panel.dataset.installPlatform !== platform.value;
+    });
+  };
+  selectPlatform();
+  platform.addEventListener("change", () => {
+    selectPlatform();
+    savePreference("pi-docs-install-platform", platform.value);
+  });
+  guide.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-install-route-button]");
+    if (!button) return;
+    selectInstallRoute(guide, button.dataset.installRouteButton);
+    const target = document.getElementById(location.hash.slice(1));
+    if (target?.closest("[hidden]"))
+      history.replaceState(null, "", "#installation");
+    renderToc();
+  });
+  guide.addEventListener("toggle", () => renderToc(), true);
 }
 function route({ preserveScroll = false } = {}) {
   let hash;
@@ -350,6 +435,7 @@ function route({ preserveScroll = false } = {}) {
           t("参考表格，可横向滚动", "Reference table, scroll horizontally"),
         );
     });
+    initInstallation();
     sidebar();
     renderToc();
   }
@@ -371,6 +457,8 @@ function route({ preserveScroll = false } = {}) {
         const section = original?.closest("section")?.querySelector("h2[id]");
         target = section ? document.getElementById(section.id) : null;
       }
+      revealHeading(target);
+      renderToc();
       target?.scrollIntoView();
     });
   } else if (!preserveScroll || chapterChanged) {
@@ -388,7 +476,7 @@ function getSearchIndex() {
         text(ch, "content"),
         "text/html",
       );
-      const sections = [...doc.querySelectorAll("h2[id]")].map((h) => ({
+      const sections = [...doc.querySelectorAll("h2[id], h3[id]")].map((h) => ({
         id: h.id,
         title: h.textContent,
       }));

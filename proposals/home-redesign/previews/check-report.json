@@ -1,0 +1,241 @@
+[
+  {
+    "check": "studio: shared module",
+    "pass": true
+  },
+  {
+    "check": "studio: meaningful title and hero",
+    "pass": true
+  },
+  {
+    "check": "studio: image descriptions",
+    "pass": true
+  },
+  {
+    "check": "studio: no dead links",
+    "pass": true
+  },
+  {
+    "check": "studio: both tutorials",
+    "pass": true
+  },
+  {
+    "check": "studio: page anchors",
+    "pass": true
+  },
+  {
+    "check": "studio: local destinations",
+    "pass": true
+  },
+  {
+    "check": "studio: product tabs",
+    "pass": true,
+    "detail": [
+      true
+    ]
+  },
+  {
+    "check": "studio: install commands",
+    "pass": true
+  },
+  {
+    "check": "studio: responsive 1440px",
+    "pass": true
+  },
+  {
+    "check": "studio: responsive 1024px",
+    "pass": true
+  },
+  {
+    "check": "studio: responsive 768px",
+    "pass": true
+  },
+  {
+    "check": "studio: responsive 390px",
+    "pass": true
+  },
+  {
+    "check": "studio: mobile menu and Escape",
+    "pass": true
+  },
+  {
+    "check": "studio: responsive 320px",
+    "pass": true
+  },
+  {
+    "check": "studio: English language",
+    "pass": true
+  },
+  {
+    "check": "studio: English mobile layout",
+    "pass": true
+  },
+  {
+    "check": "studio: reduced motion preference",
+    "pass": true
+  },
+  {
+    "check": "studio: no runtime exceptions",
+    "pass": true
+  },
+  {
+    "check": "mission: shared module",
+    "pass": true
+  },
+  {
+    "check": "mission: meaningful title and hero",
+    "pass": true
+  },
+  {
+    "check": "mission: image descriptions",
+    "pass": true
+  },
+  {
+    "check": "mission: no dead links",
+    "pass": true
+  },
+  {
+    "check": "mission: both tutorials",
+    "pass": true
+  },
+  {
+    "check": "mission: page anchors",
+    "pass": true
+  },
+  {
+    "check": "mission: local destinations",
+    "pass": true
+  },
+  {
+    "check": "mission: product tabs",
+    "pass": true,
+    "detail": [
+      true,
+      true
+    ]
+  },
+  {
+    "check": "mission: install commands",
+    "pass": true
+  },
+  {
+    "check": "mission: responsive 1440px",
+    "pass": true
+  },
+  {
+    "check": "mission: responsive 1024px",
+    "pass": true
+  },
+  {
+    "check": "mission: responsive 768px",
+    "pass": true
+  },
+  {
+    "check": "mission: responsive 390px",
+    "pass": true
+  },
+  {
+    "check": "mission: mobile menu and Escape",
+    "pass": true
+  },
+  {
+    "check": "mission: responsive 320px",
+    "pass": true
+  },
+  {
+    "check": "mission: English language",
+    "pass": true
+  },
+  {
+    "check": "mission: English mobile layout",
+    "pass": true
+  },
+  {
+    "check": "mission: reduced motion preference",
+    "pass": true
+  },
+  {
+    "check": "mission: no runtime exceptions",
+    "pass": true
+  },
+  {
+    "check": "flow: shared module",
+    "pass": true
+  },
+  {
+    "check": "flow: meaningful title and hero",
+    "pass": true
+  },
+  {
+    "check": "flow: image descriptions",
+    "pass": true
+  },
+  {
+    "check": "flow: no dead links",
+    "pass": true
+  },
+  {
+    "check": "flow: both tutorials",
+    "pass": true
+  },
+  {
+    "check": "flow: page anchors",
+    "pass": true
+  },
+  {
+    "check": "flow: local destinations",
+    "pass": true
+  },
+  {
+    "check": "flow: product tabs",
+    "pass": true,
+    "detail": [
+      true,
+      true
+    ]
+  },
+  {
+    "check": "flow: install commands",
+    "pass": true
+  },
+  {
+    "check": "flow: responsive 1440px",
+    "pass": true
+  },
+  {
+    "check": "flow: responsive 1024px",
+    "pass": true
+  },
+  {
+    "check": "flow: responsive 768px",
+    "pass": true
+  },
+  {
+    "check": "flow: responsive 390px",
+    "pass": true
+  },
+  {
+    "check": "flow: mobile menu and Escape",
+    "pass": true
+  },
+  {
+    "check": "flow: responsive 320px",
+    "pass": true
+  },
+  {
+    "check": "flow: English language",
+    "pass": true
+  },
+  {
+    "check": "flow: English mobile layout",
+    "pass": true
+  },
+  {
+    "check": "flow: reduced motion preference",
+    "pass": true
+  },
+  {
+    "check": "flow: no runtime exceptions",
+    "pass": true
+  }
+]

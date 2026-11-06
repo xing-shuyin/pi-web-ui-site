@@ -12,31 +12,51 @@ export const ch08 = {
   summaryEn:
     "Run commands in terminals and understand persistent sessions, interactive input, and permissions.",
   contentZh: `
-<h2 id="real-pty-experience">打开终端</h2>
-<p>内置终端通过真实 shell 运行命令。先核对目录，再用不同标签分开服务、测试和临时操作。手动创建的用户终端在工作区共享显示，AI 终端归属对应对话；切换对话后注意选择正确标签。输入前确认当前程序是否正在等待回应。</p>
-<figure class="doc-figure"><img src="./assets/terminal.jpeg" alt="内置多标签真 PTY 终端" /></figure>
-
-<h2 id="ai-bash-takeover">启用接管</h2>
-<p>启用终端接管后，bash 在专用 AI 终端执行。终端标签配置、AI 工具开关和计划模式分别控制入口，遇到拒绝时按提示检查设置。</p>
-
-<h2 id="persist-shell-state">保留会话</h2>
-<p>接管下，persist=true 复用 ai-bash，保留存活会话的目录和环境；false 使用一次性终端，省略则采用设置默认值。交互程序用持久终端，再用 terminal_input、terminal_key 输入。</p>
-
-<h2 id="terminal-tips">查看结果</h2>
-<p>用 terminal_read 或 terminal_wait 查看后续输出。达到静默阈值时返回控制权，程序可能仍在运行；先读输出再输入。聚焦终端后用 Ctrl+C 中断，关闭前确认所需服务已停止。</p>
+<h2 id="real-pty-experience">在终端中验证命令</h2>
+<p>打开终端视图，用加号新建终端。这里运行的是服务端或当前 SSH 项目的 shell，可以输入命令、读取输出并处理交互。先确认目录，再启动项目；浏览器断开不等于命令被撤销。</p>
+<pre><code class="language-bash">pwd
+git status --short</code></pre>
+<p>示例适用于支持这些命令的 shell；Windows 的目录检查可用 <code>Get-Location</code>。用户终端属于当前客户端会话，在该客户端的不同对话间可见；AI 终端则属于对应对话。</p>
+<h2 id="native-cli-workbench">使用原生 CLI 工作台</h2>
+<p>选择标准 Pi 聊天引擎并启用终端功能后，从左侧顶部加号菜单选择<strong>新建 CLI 对话</strong>，或使用新建对话按钮的终端图标。选择已安装的程序，例如 Claude Code 或 Codex；也可配置自定义可执行文件，参数每行一个。它作为独立对话显示，直接在内嵌终端里输入，保留程序自身的登录、工作区信任和权限提示。</p>
+<p>在<strong>设置 → 模型与服务商 → CLI 启动模型</strong>按程序选择是否继承当前模型，默认关闭。新建时保存模型选择，现有 CLI 不随之后的模型切换改变。Claude Code / Codex 可使用协议匹配的 API 连接，分别要求 Anthropic Messages 和 Responses；Pi / Antigravity 仅继承模型参数，认证与端点仍用 CLI 自身配置。订阅 OAuth 不会转换成 API key。</p>
+<p>从右栏附加文件、图片、页面或其他引用后，内容只粘贴到终端，按 Enter 前先核对。SSH 下，上传文件和物化引用通过 SFTP 暂存到远端后传入路径，不会递归上传本机目录；图片能否读取取决于 CLI。连接步骤见<a href="#ssh-native-cli">SSH 原生 CLI</a>。</p>
+<p>原进程仍在时，切换对话或刷新可重新附接终端。关闭对话会释放关联进程；从历史重新打开会启动新进程，不恢复原进程和旧终端输出，续聊使用 CLI 自身支持的恢复参数。</p>
+<h2 id="ai-bash-takeover">让 AI 使用可见终端</h2>
+<p>在<strong>设置 → 工具 → 终端接管</strong>启用 bash 接管；需要发送按键或读取终端时，还要启用独立的 <code>terminal</code> 工具。关闭接管时，bash 使用原生执行，<code>persist</code> 无效。</p>
+<p>接管开启后，非 Windows 服务端的 <code>persist: true</code> 复用 <code>ai-bash</code>，省略或 false 使用一次性终端。Windows 服务端只有显式 true 走 PTY，其余使用原生执行；SSH 项目也按服务端平台判断。远端终端使用 SSH 登录 shell，不保证一定是 bash。</p>
+<pre><code class="language-text">先确认当前目录。启用持久终端执行项目已有的开发命令，报告端口与最近输出。
+若出现交互提示，使用 terminal 工具读取并按提示处理；不要重复启动第二个实例。</code></pre>
+<h2 id="persist-shell-state">复用状态与判断命令完成</h2>
+<p>在支持接管的路径上，<code>persist: true</code> 可保留 cd、环境变量和 shell 状态。省略时等同 false。持久终端忙时不能注入另一条 bash 命令，应通过 <code>terminal</code> 交互，或等待当前命令结束。</p>
+<div class="doc-table-wrap"><table><thead><tr><th>操作</th><th>用途</th></tr></thead><tbody><tr><td><code>terminal(action: list/read)</code></td><td>查找终端并观察输出；read 可等待新输出。</td></tr><tr><td><code>terminal(action: input/key)</code></td><td>发送文本或按键，例如回应交互、发送 Ctrl+C。</td></tr><tr><td><code>terminal(action: wait)</code></td><td>等待有 bash 完成标记的命令；input/key 提交的交互应使用 read 观察。</td></tr><tr><td><code>terminal(action: create/close)</code></td><td>新建或关闭终端。</td></tr></tbody></table></div>
+<p>工具返回“仍在运行”只表示本次观察已结束。持久终端的静默观察与前台等待都有时间窗口，不代表命令完成或进程被杀。显式 timeout 取消可能销毁 shell，不能承诺状态继续保留。</p>
+<h2 id="terminal-tips">交互与故障处理</h2>
+<ul><li><strong>等待输入：</strong>读取提示后发送 input 或 key，再读输出；不要把终端工具的协议名当 shell 命令。</li><li><strong>启动命令重复：</strong>先查端口、进程和已有终端，再决定停止或复用。</li><li><strong>权限或路径错误：</strong>核对服务账户、当前目录与 SSH 主机；终端不是操作系统沙箱。</li><li><strong>工具缺失：</strong>确认开关、当前引擎和模式；计划模式仅允许 terminal 的 list/read/wait。</li></ul>
+<p>长时间服务的观察与清理见<a href="#bg-tasks-and-scheduler">后台任务与定时任务</a>；浏览器终端可用性与 AI 接管开关是不同配置。</p>
 `,
   contentEn: `
-<h2 id="real-pty-experience">Open a terminal</h2>
-<p>Check the directory, then use separate shell tabs for services and tests. User terminals are shared across the workspace; AI terminals belong to their conversation. Check whether a program is awaiting input before typing.</p>
-<figure class="doc-figure"><img src="./assets/terminal.jpeg" alt="Multi-Tab Real PTY Terminal" /></figure>
-
-<h2 id="ai-bash-takeover">Enable takeover</h2>
-<p>Terminal takeover runs bash in dedicated AI terminals. Tab configuration, tool switches, and plan mode control different entry points.</p>
-
-<h2 id="persist-shell-state">Keep shell state</h2>
-<p>Use persist=true to reuse ai-bash and retain its live directory and environment; false creates a one-shot terminal. Omission follows settings. Drive interactive programs with terminal_input and terminal_key.</p>
-
-<h2 id="terminal-tips">Inspect results</h2>
-<p>Read subsequent output with terminal_read or terminal_wait. A silence return can leave the program running. Inspect output before typing; focus the terminal for Ctrl+C, and check services before closing.</p>
+<h2 id="real-pty-experience">Verify commands in a terminal</h2>
+<p>Open the terminal view and create a terminal with the plus button. Its shell runs on the server or current SSH project. Enter commands, inspect output, and handle interactive prompts. Confirm the directory first; disconnecting the browser does not undo execution.</p>
+<pre><code class="language-bash">pwd
+git status --short</code></pre>
+<p>Use a shell that supports these commands; Windows users can check the directory with <code>Get-Location</code>. User terminals belong to the current client session and appear across its conversations; AI terminals belong to their conversation.</p>
+<h2 id="native-cli-workbench">Use the native CLI workbench</h2>
+<p>Select the standard Pi chat engine and enable the terminal feature. Choose <strong>New CLI conversation</strong> from the top-left plus menu, or use the terminal icon beside the new-conversation button. Select an installed program such as Claude Code or Codex, or configure a custom executable with one argument per line. It appears as an independent conversation. Enter text directly in the embedded terminal, retaining the program's login, workspace trust, and permission prompts.</p>
+<p>Under <strong>Settings → Models &amp; providers → CLI startup model</strong>, choose model inheritance separately for each program; it is off by default. Creation captures the selected model, and later model changes do not update existing CLIs. Claude Code / Codex can use the configured API connection when it supports their required protocol: Anthropic Messages for Claude Code, Responses for Codex. Pi / Antigravity inherit model arguments only and retain their own authentication and endpoint configuration. Subscription OAuth is not converted into an API key.</p>
+<p>Attach files, images, pages, or other references from the right sidebar. References are pasted into the terminal without submission; inspect them before pressing Enter. Over SSH, uploaded files and materialized references are staged remotely through SFTP and supplied as paths. Local directories are not uploaded recursively, and image support depends on the CLI. See <a href="#ssh-native-cli">SSH Native CLI</a> for connection steps.</p>
+<p>While the original process is alive, switching conversations or refreshing can reattach its terminal. Closing the conversation releases the associated process. Reopening history starts a new process without restoring the old process or terminal output; use the CLI's own resume arguments to continue its conversation.</p>
+<h2 id="ai-bash-takeover">Let AI use a visible terminal</h2>
+<p>Enable bash takeover under <strong>Settings → Tools → Terminal takeover</strong>. Also enable the separate <code>terminal</code> tool for reading output or sending keys. With takeover disabled, bash uses native execution and ignores <code>persist</code>.</p>
+<p>With takeover enabled on a non-Windows server, <code>persist: true</code> reuses <code>ai-bash</code>; false or omission uses a one-shot terminal. On a Windows server, only explicit true uses a PTY; other calls use native execution. SSH projects follow the server platform too. Remote terminals use the SSH login shell, which is not necessarily bash.</p>
+<pre><code class="language-text">Confirm the current directory, then start the project's existing development command in a persistent terminal. Report its port and recent output.
+For interactive prompts, read and respond using the terminal tool. Do not start a second instance.</code></pre>
+<h2 id="persist-shell-state">Reuse state and identify completion</h2>
+<p>On supported takeover paths, <code>persist: true</code> preserves directory changes, environment variables, and shell state. Omission means false. A busy persistent terminal rejects another bash injection; interact through <code>terminal</code> or wait for completion.</p>
+<div class="doc-table-wrap"><table><thead><tr><th>Operation</th><th>Purpose</th></tr></thead><tbody><tr><td><code>terminal(action: list/read)</code></td><td>Find terminals and inspect output; read can wait for additional output.</td></tr><tr><td><code>terminal(action: input/key)</code></td><td>Send text or keys, such as prompt responses or Ctrl+C.</td></tr><tr><td><code>terminal(action: wait)</code></td><td>Wait for a command carrying a bash completion marker. Use read for interactions submitted with input/key.</td></tr><tr><td><code>terminal(action: create/close)</code></td><td>Create or close a terminal.</td></tr></tbody></table></div>
+<p>A “still running” result ends the observation window, not the command. Persistent-terminal silence windows and foreground waits do not imply completion or process termination. Explicit timeout cancellation may destroy the shell; state retention is not guaranteed.</p>
+<h2 id="terminal-tips">Handle interaction and failures</h2>
+<ul><li><strong>Waiting for input:</strong> read the prompt, send input or a key, then read again. Tool protocol names are not shell commands.</li><li><strong>Duplicate starts:</strong> inspect ports, processes, and existing terminals before stopping or reusing one.</li><li><strong>Permission or path error:</strong> verify the service account, directory, and SSH host. A terminal is not an operating-system sandbox.</li><li><strong>Missing tool:</strong> check settings, engine, and mode. Plan mode permits only terminal list/read/wait.</li></ul>
+<p>See <a href="#bg-tasks-and-scheduler">Background Tasks &amp; Scheduling</a> for observing and cleaning up long-running services. Browser-terminal availability and AI takeover are separate settings.</p>
 `,
 };

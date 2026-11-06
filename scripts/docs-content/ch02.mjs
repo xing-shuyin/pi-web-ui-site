@@ -1,4 +1,8 @@
-export const ch02 = {
+import { installationGuide } from "./installation.mjs";
+
+// Complete reference material stays here so existing instructions and anchors
+// remain the source for the progressive four-step installation guide.
+const reference = {
   id: "installation",
   group: "getting-started",
   badge: "Chapter 02",
@@ -359,4 +363,16 @@ docker compose down</code></pre>
 <p>For a CLI port conflict, run pi-web-ui --port 9000 and visit http://localhost:9000; desktop selects an available port. Use --version and --help to identify the CLI actually invoked. Verify the service, workspace, model, and native dependencies through startup logs, the UI project path, a model reply, and a terminal command respectively.</p>
 <p>For installation failures, retain npm compiler output and check Node version, script policy, and the toolchain. For startup failures, check ports, directory permissions, and logs. Remote access, background services, access passphrases, and full parameters are covered in <a href="#cli-and-env">Chapter 03: Startup &amp; Deployment</a>.</p>
 `,
+};
+
+export const ch02 = {
+  ...reference,
+  navTitle: "安装与首次使用",
+  title: "从安装，到第一条回复",
+  titleEn: "From installation to your first reply",
+  summary: "选择桌面或命令行，完成安装、项目选择、模型接入与第一条回复。",
+  summaryEn:
+    "Choose desktop or CLI, launch the app, open your project, connect a model and get your first reply.",
+  contentZh: installationGuide("zh", reference.contentZh),
+  contentEn: installationGuide("en", reference.contentEn),
 };

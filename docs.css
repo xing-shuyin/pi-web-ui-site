@@ -1289,6 +1289,306 @@ dialog::backdrop {
   }
 }
 
+.home-tutorials {
+  margin-bottom: 48px;
+}
+.topic-grid.tutorial-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (max-width: 650px) {
+  .topic-grid.tutorial-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Practical tutorial diagrams use text so they remain readable and searchable. */
+.doc-body .doc-workflow {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  list-style: none;
+  margin: 28px 0;
+  padding: 0;
+}
+.doc-body .doc-workflow li {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--soft);
+  overflow-wrap: anywhere;
+}
+.doc-workflow span {
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.doc-workflow strong {
+  font-size: 14px;
+}
+.doc-workflow small {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+@media (max-width: 1100px) {
+  .doc-body .doc-workflow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 420px) {
+  .doc-body .doc-workflow li {
+    padding: 12px;
+  }
+}
+
+/* Installation: choose a route, then follow four verifiable steps. */
+.install-guide,
+.install-guide > *,
+.install-route-button,
+.install-reference-body {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.doc-body .install-intro {
+  color: var(--muted);
+  margin-top: 0;
+}
+.install-routes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 20px 0;
+}
+.install-route-button {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 21px;
+  text-align: left;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  line-height: 1.65;
+}
+.install-route-button[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--soft);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.install-route-button:hover {
+  border-color: var(--accent);
+}
+.install-route-label {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 17px;
+  font-weight: 700;
+}
+.install-route-tag {
+  color: var(--accent);
+  font-size: 10px;
+  letter-spacing: 0.5px;
+}
+.install-route-button small {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: auto;
+}
+.install-roadmap {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 25px 0 42px;
+}
+.doc-body .install-roadmap a {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 13px 12px;
+  border-top: 2px solid var(--line);
+  color: var(--text);
+  font-size: 12px;
+  line-height: 1.6;
+  text-decoration: none;
+}
+.doc-body .install-roadmap a:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.install-roadmap span {
+  color: var(--accent);
+  font:
+    12px/1.5 ui-monospace,
+    monospace;
+}
+.install-platform-select {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 20px 0;
+  font-size: 13px;
+}
+.install-platform-select label {
+  color: var(--muted);
+}
+.install-platform-select select {
+  padding: 8px 30px 8px 12px;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  font: inherit;
+}
+.install-platform-select select:focus-visible,
+.install-reference summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+.doc-body a.install-download {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 10px 18px;
+  color: var(--on-accent);
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 5px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.doc-body a.install-download:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.doc-body .install-note {
+  font-size: 13px;
+  color: var(--muted);
+}
+.doc-body .install-reference {
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  margin: 14px 0;
+}
+.install-reference > summary {
+  padding: 13px 17px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.7;
+}
+.install-reference > summary::marker {
+  color: var(--accent);
+}
+.install-reference[open] > summary {
+  border-bottom: 1px solid var(--line);
+}
+.install-reference-body,
+.install-reference > ol {
+  margin: 0;
+  padding: 6px 18px 15px;
+}
+.install-reference > ol {
+  padding: 13px 20px 13px 38px;
+}
+.doc-body .install-reference-body h3 {
+  font-size: 16px;
+  margin-top: 17px;
+}
+.doc-body .install-check {
+  display: flex;
+  align-items: baseline;
+  gap: 11px;
+  margin: 22px 0 36px;
+  padding: 14px 17px;
+  border-left: 3px solid var(--accent);
+  border-radius: 0 5px 5px 0;
+  background: var(--soft);
+  font-size: 13px;
+}
+.install-check > span:first-child {
+  color: var(--accent);
+  font-weight: 700;
+}
+.install-check strong {
+  margin-right: 8px;
+}
+.doc-body .install-figure {
+  margin: 24px 0;
+}
+.install-figure .image-zoom {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+}
+.doc-body .install-figure img {
+  display: block;
+  width: 100%;
+  border: 0;
+  border-radius: 0;
+}
+.doc-body .install-figure figcaption {
+  margin-top: 10px;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+.install-next {
+  margin: 30px 0 40px;
+  padding: 23px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+}
+.install-next > strong {
+  font-size: 17px;
+}
+.doc-body .install-next p {
+  margin: 9px 0 15px;
+  font-size: 13px;
+}
+.doc-body .install-next a {
+  display: inline-block;
+  margin: 4px 22px 4px 0;
+  font-size: 13px;
+}
+@media (max-width: 600px) {
+  .install-routes {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .install-route-button {
+    padding: 17px;
+    gap: 6px;
+  }
+  .install-roadmap {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-bottom: 30px;
+  }
+  .install-roadmap a {
+    padding-left: 5px;
+  }
+  .install-reference > summary {
+    padding: 12px 14px;
+  }
+  .install-reference-body {
+    padding-right: 14px;
+    padding-left: 14px;
+  }
+}
+
 /* Legacy content components retained during the documentation migration. */
 :root {
   --bg-elev: var(--panel);

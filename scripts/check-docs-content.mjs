@@ -40,7 +40,17 @@ for (const ch of DOCS_CHAPTERS) {
     }
   }
 }
-assert.equal(DOCS_GROUPS.length, 5);
+const groupedIds = DOCS_GROUPS.flatMap((group) => group.items);
+assert.equal(new Set(groupedIds).size, groupedIds.length);
+assert.deepEqual(
+  new Set(groupedIds),
+  new Set(DOCS_CHAPTERS.map((chapter) => chapter.id)),
+  "Every guide must appear in exactly one navigation group",
+);
+assert.equal(
+  new Set(DOCS_GROUPS.map((group) => group.id)).size,
+  DOCS_GROUPS.length,
+);
 
 // HEAD is used only as the migration baseline. Future commits validate their own links.
 const original = execFileSync("git", ["show", "HEAD:docs-data.js"], {

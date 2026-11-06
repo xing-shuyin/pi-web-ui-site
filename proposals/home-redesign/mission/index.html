@@ -1,0 +1,1011 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b0e0b" />
+    <meta
+      name="description"
+      content="pi-web-ui：本机运行、开源的 AI 编码工作台。把一个目标交给智能体团队，在同一处组织对话、终端、Git 与可审查的工作流。"
+    />
+    <title>pi-web-ui — 一个目标。一整支智能体团队。</title>
+    <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../shared.css" />
+    <link rel="stylesheet" href="mission.css" />
+    <script type="module" src="../shared.js"></script>
+    <script type="module" src="mission.js"></script>
+  </head>
+  <body id="top" data-variant="mission">
+    <a
+      class="mission-skip"
+      href="#main"
+      data-zh="跳到主要内容"
+      data-en="Skip to content"
+      >跳到主要内容</a
+    >
+    <svg
+      class="mission-symbols"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <symbol id="m-arrow" viewBox="0 0 24 24">
+        <path d="M5 12h14m-6-6 6 6-6 6" />
+      </symbol>
+      <symbol id="m-up-right" viewBox="0 0 24 24">
+        <path d="M6 18 18 6M6 6h12v12" />
+      </symbol>
+      <symbol id="m-github" viewBox="0 0 24 24">
+        <path
+          d="M9 19c-4 1-4-2-6-2m12 5v-3.4a3 3 0 0 0-.8-2.3c2.8-.3 5.8-1.4 5.8-6.3A4.9 4.9 0 0 0 18.7 6a4.5 4.5 0 0 0-.1-3.9S17.5 1.7 15 3.5a13 13 0 0 0-6 0C6.5 1.7 5.4 2.1 5.4 2.1A4.5 4.5 0 0 0 5.3 6 4.9 4.9 0 0 0 4 9.7c0 4.9 3 6 5.8 6.3A3 3 0 0 0 9 18.3V22"
+        />
+      </symbol>
+      <symbol id="m-play" viewBox="0 0 24 24">
+        <path d="m9 5 10 7-10 7Z" />
+      </symbol>
+      <symbol id="m-pause" viewBox="0 0 24 24">
+        <path d="M8 5v14M16 5v14" />
+      </symbol>
+      <symbol id="m-reset" viewBox="0 0 24 24">
+        <path d="M4 10a8 8 0 1 1 1.4 7M4 4v6h6" />
+      </symbol>
+      <symbol id="m-check" viewBox="0 0 24 24">
+        <path d="m5 12 4 4L19 6" />
+      </symbol>
+      <symbol id="m-copy" viewBox="0 0 24 24">
+        <rect x="8" y="8" width="12" height="13" rx="1" />
+        <path d="M16 8V3H3v13h5" />
+      </symbol>
+      <symbol id="m-input" viewBox="0 0 24 24">
+        <path d="M14 4H4v16h16V10M8 8h3M8 12h5M8 16h8m-2-12 6 6m-6-6v6h6" />
+      </symbol>
+      <symbol id="m-plan" viewBox="0 0 24 24">
+        <rect x="8" y="3" width="8" height="6" rx="1" />
+        <path d="M12 9v5M5 14h14M5 14v4m14-4v4" />
+        <rect x="2" y="18" width="6" height="4" rx="1" />
+        <rect x="16" y="18" width="6" height="4" rx="1" />
+      </symbol>
+      <symbol id="m-code" viewBox="0 0 24 24">
+        <path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-15-2 18" />
+      </symbol>
+      <symbol id="m-review" viewBox="0 0 24 24">
+        <path d="m12 2 8 4v6c0 5-8 10-8 10S4 17 4 12V6Zm-4 9 3 3 5-6" />
+      </symbol>
+      <symbol id="m-terminal" viewBox="0 0 24 24">
+        <path d="m4 6 6 6-6 6m9 0h7" />
+      </symbol>
+    </svg>
+
+    <header class="mission-header">
+      <div class="mission-container mission-header-inner">
+        <a
+          class="mission-brand"
+          href="#top"
+          aria-label="pi-web-ui 首页"
+          data-aria-zh="pi-web-ui 首页"
+          data-aria-en="pi-web-ui home"
+        >
+          <span class="mission-brand-mark" aria-hidden="true">π</span>
+          <span>pi-web-ui<span class="mission-brand-dot">_</span></span>
+        </a>
+        <nav
+          class="mission-desktop-nav"
+          aria-label="主导航"
+          data-aria-zh="主导航"
+          data-aria-en="Main navigation"
+        >
+          <a href="#workflow" data-zh="协作流程" data-en="Workflow">协作流程</a>
+          <a href="#workspace" data-zh="工作空间" data-en="Workspace"
+            >工作空间</a
+          >
+          <a href="../../../docs.html#overview" data-zh="文档" data-en="Docs"
+            >文档</a
+          >
+        </nav>
+        <div class="mission-header-actions">
+          <a
+            class="mission-github"
+            href="https://github.com/xing-shuyin/pi-web-ui"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="在 GitHub 查看源代码（新窗口）"
+            data-aria-zh="在 GitHub 查看源代码（新窗口）"
+            data-aria-en="View source on GitHub (new window)"
+            ><svg class="mission-icon"><use href="#m-github" /></svg
+            ><span>GitHub</span></a
+          >
+          <button
+            class="mission-language"
+            type="button"
+            data-language-toggle
+            aria-label="Switch to English"
+          >
+            EN
+          </button>
+          <a class="mission-header-cta" href="#install"
+            ><span data-zh="开始使用" data-en="Get started">开始使用</span
+            ><svg class="mission-icon"><use href="#m-arrow" /></svg
+          ></a>
+          <button
+            class="mission-menu-toggle"
+            type="button"
+            data-menu-toggle
+            aria-controls="mobile-nav"
+            aria-expanded="false"
+            aria-label="切换导航菜单"
+            data-aria-zh="切换导航菜单"
+            data-aria-en="Toggle navigation"
+          >
+            <span></span><span></span>
+          </button>
+        </div>
+      </div>
+      <nav
+        class="mission-mobile-nav"
+        id="mobile-nav"
+        aria-label="移动导航"
+        data-aria-zh="移动导航"
+        data-aria-en="Mobile navigation"
+        hidden
+      >
+        <a href="#workflow" data-zh="协作流程" data-en="Workflow">协作流程</a>
+        <a href="#workspace" data-zh="工作空间" data-en="Workspace">工作空间</a>
+        <a
+          href="../../../docs.html#overview"
+          data-zh="阅读文档"
+          data-en="Read the docs"
+          >阅读文档</a
+        >
+        <a href="#install" data-zh="在本机开始" data-en="Start locally"
+          >在本机开始</a
+        >
+        <a
+          href="https://github.com/xing-shuyin/pi-web-ui"
+          target="_blank"
+          rel="noopener noreferrer"
+          >GitHub ↗</a
+        >
+      </nav>
+    </header>
+
+    <main id="main">
+      <section
+        class="mission-hero mission-container"
+        aria-labelledby="hero-title"
+      >
+        <div class="mission-hero-copy">
+          <div class="mission-eyebrow">
+            <span class="mission-signal" aria-hidden="true"></span
+            ><span>LOCAL AI WORKSPACE</span
+            ><a
+              class="mission-version"
+              data-version
+              href="https://github.com/xing-shuyin/pi-web-ui/releases/latest"
+              target="_blank"
+              rel="noopener noreferrer"
+              >releases ↗</a
+            >
+          </div>
+          <h1 id="hero-title">
+            <span data-zh="一个目标。" data-en="One mission.">一个目标。</span
+            ><span data-zh="一整支" data-en="A whole team">一整支</span
+            ><span
+              class="mission-accent"
+              data-zh="智能体团队。"
+              data-en="of agents."
+              >智能体团队。</span
+            >
+          </h1>
+          <p
+            class="mission-hero-intro"
+            data-zh="让规划、编码与审查各司其职。在本机工作台里组织智能体，把复杂任务一步步推进到可验收的结果。"
+            data-en="Give planning, coding and review their own roles. Coordinate agents in your local workspace, and move complex work toward a result you can inspect."
+          >
+            让规划、编码与审查各司其职。在本机工作台里组织智能体，把复杂任务一步步推进到可验收的结果。
+          </p>
+          <div class="mission-hero-actions">
+            <a class="mission-button mission-button-primary" href="#install"
+              ><span data-zh="在本机开始" data-en="Start locally"
+                >在本机开始</span
+              ><svg class="mission-icon"><use href="#m-arrow" /></svg
+            ></a>
+            <a class="mission-text-link" href="#workflow"
+              ><span data-zh="了解协作方式" data-en="Explore collaboration"
+                >了解协作方式</span
+              ><span aria-hidden="true">↘</span></a
+            >
+          </div>
+          <div class="mission-hero-footnote">
+            <span data-zh="开源" data-en="Open source">开源</span
+            ><span aria-hidden="true">/</span
+            ><span data-zh="本机运行" data-en="Runs locally">本机运行</span
+            ><span aria-hidden="true">/</span
+            ><span data-zh="自选模型" data-en="Your choice of models"
+              >自选模型</span
+            >
+          </div>
+        </div>
+
+        <div
+          class="mission-console"
+          id="mission-console"
+          aria-label="交互式工作流预览"
+          data-aria-zh="交互式工作流预览"
+          data-aria-en="Interactive workflow preview"
+        >
+          <div class="mission-console-bar">
+            <div class="mission-console-name">
+              <svg class="mission-icon"><use href="#m-plan" /></svg
+              ><span>MISSION CONTROL</span>
+            </div>
+            <span
+              class="mission-demo-label"
+              data-zh="工作流预览"
+              data-en="Workflow preview"
+              >工作流预览</span
+            >
+          </div>
+          <div class="mission-brief">
+            <div class="mission-task-id">
+              <span>TASK / 042</span
+              ><span class="mission-run-status" data-run-status>等待开始</span>
+            </div>
+            <h2
+              data-zh="给待办应用增加标签筛选"
+              data-en="Add tag filtering to a to-do app"
+            >
+              给待办应用增加标签筛选
+            </h2>
+            <p
+              data-zh="保留现有行为，覆盖空状态与移动端。"
+              data-en="Preserve existing behavior. Cover empty states and mobile."
+            >
+              保留现有行为，覆盖空状态与移动端。
+            </p>
+          </div>
+          <div class="mission-map">
+            <div class="mission-map-label">
+              <span data-zh="任务链路" data-en="MISSION PATH">任务链路</span
+              ><span data-flow-progress>00 / 04</span>
+            </div>
+            <div
+              class="mission-nodes"
+              aria-label="选择节点查看详情"
+              data-aria-zh="选择节点查看详情"
+              data-aria-en="Select a node to inspect"
+            >
+              <button
+                class="mission-node is-selected"
+                type="button"
+                data-node="input"
+                data-state="ready"
+                aria-pressed="true"
+                aria-controls="node-inspector"
+              >
+                <span class="mission-node-top"
+                  ><svg class="mission-icon"><use href="#m-input" /></svg
+                  ><span>01</span></span
+                ><strong data-zh="需求" data-en="Brief">需求</strong
+                ><span class="mission-node-role">YOU</span
+                ><span class="mission-node-status" data-node-status="input"
+                  >已接收</span
+                >
+              </button>
+              <span
+                class="mission-connector"
+                data-connector="0"
+                aria-hidden="true"
+              ></span>
+              <button
+                class="mission-node"
+                type="button"
+                data-node="plan"
+                data-state="queued"
+                aria-pressed="false"
+                aria-controls="node-inspector"
+              >
+                <span class="mission-node-top"
+                  ><svg class="mission-icon"><use href="#m-plan" /></svg
+                  ><span>02</span></span
+                ><strong data-zh="规划" data-en="Plan">规划</strong
+                ><span class="mission-node-role">PLANNER</span
+                ><span class="mission-node-status" data-node-status="plan"
+                  >待开始</span
+                >
+              </button>
+              <span
+                class="mission-connector"
+                data-connector="1"
+                aria-hidden="true"
+              ></span>
+              <button
+                class="mission-node"
+                type="button"
+                data-node="build"
+                data-state="queued"
+                aria-pressed="false"
+                aria-controls="node-inspector"
+              >
+                <span class="mission-node-top"
+                  ><svg class="mission-icon"><use href="#m-code" /></svg
+                  ><span>03</span></span
+                ><strong data-zh="执行" data-en="Build">执行</strong
+                ><span class="mission-node-role">DEVELOPER</span
+                ><span class="mission-node-status" data-node-status="build"
+                  >待开始</span
+                >
+              </button>
+              <span
+                class="mission-connector"
+                data-connector="2"
+                aria-hidden="true"
+              ></span>
+              <button
+                class="mission-node"
+                type="button"
+                data-node="review"
+                data-state="queued"
+                aria-pressed="false"
+                aria-controls="node-inspector"
+              >
+                <span class="mission-node-top"
+                  ><svg class="mission-icon"><use href="#m-review" /></svg
+                  ><span>04</span></span
+                ><strong data-zh="审查" data-en="Review">审查</strong
+                ><span class="mission-node-role">REVIEWER</span
+                ><span class="mission-node-status" data-node-status="review"
+                  >待开始</span
+                >
+              </button>
+            </div>
+          </div>
+          <div class="mission-inspector" id="node-inspector" data-tabs>
+            <div class="mission-inspector-heading">
+              <span class="mission-inspector-title" data-inspector-title
+                >需求 / 目标与边界</span
+              ><span class="mission-inspector-id" data-inspector-id
+                >INPUT_01</span
+              >
+            </div>
+            <div
+              class="mission-inspector-tabs"
+              role="tablist"
+              aria-label="节点详情"
+              data-aria-zh="节点详情"
+              data-aria-en="Node details"
+            >
+              <button
+                type="button"
+                class="is-active"
+                id="tab-activity"
+                data-tab="activity"
+                role="tab"
+                aria-selected="true"
+                aria-controls="panel-activity"
+                data-zh="运行日志"
+                data-en="Activity"
+              >
+                运行日志
+              </button>
+              <button
+                type="button"
+                id="tab-artifacts"
+                data-tab="artifacts"
+                role="tab"
+                aria-selected="false"
+                aria-controls="panel-artifacts"
+                tabindex="-1"
+                data-zh="交付预览"
+                data-en="Artifacts"
+              >
+                交付预览
+              </button>
+              <span
+                class="mission-log-hint"
+                data-zh="点击节点查看"
+                data-en="Select a node to inspect"
+                >点击节点查看</span
+              >
+            </div>
+            <div
+              class="mission-inspector-panel"
+              id="panel-activity"
+              data-panel="activity"
+              role="tabpanel"
+              aria-labelledby="tab-activity"
+              tabindex="0"
+            >
+              <p class="mission-inspector-summary" data-inspector-summary>
+                定义目标、约束与验收标准，再交给规划节点。
+              </p>
+              <ol class="mission-log" data-node-log>
+                <li>
+                  <span class="mission-log-time">00:00</span
+                  ><span>需求已就绪。点击「播放流程」查看协作过程。</span>
+                </li>
+              </ol>
+            </div>
+            <div
+              class="mission-inspector-panel"
+              id="panel-artifacts"
+              data-panel="artifacts"
+              role="tabpanel"
+              aria-labelledby="tab-artifacts"
+              tabindex="0"
+              hidden
+            >
+              <p class="mission-inspector-summary" data-artifact-summary>
+                任务输入与验收标准
+              </p>
+              <ul class="mission-artifacts" data-node-artifacts>
+                <li>
+                  <svg class="mission-icon"><use href="#m-input" /></svg
+                  ><span>brief.md</span><span>READY</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="mission-console-controls">
+            <div class="mission-play-controls">
+              <button class="mission-play" type="button" data-flow-play>
+                <svg class="mission-icon">
+                  <use data-play-icon href="#m-play" /></svg
+                ><span data-play-label>播放流程</span></button
+              ><button
+                class="mission-reset"
+                type="button"
+                data-flow-reset
+                aria-label="重置演示"
+                data-aria-zh="重置演示"
+                data-aria-en="Reset demo"
+              >
+                <svg class="mission-icon"><use href="#m-reset" /></svg>
+              </button>
+            </div>
+            <span class="mission-flow-note" data-flow-note
+              >由你启动，停在人工验收</span
+            ><button
+              class="mission-approve"
+              type="button"
+              data-flow-approve
+              hidden
+            >
+              <svg class="mission-icon"><use href="#m-check" /></svg
+              ><span data-zh="确认演示验收" data-en="Accept demo result"
+                >确认演示验收</span
+              >
+            </button>
+          </div>
+          <div class="mission-console-boundary">
+            <span class="mission-signal" aria-hidden="true"></span
+            ><span
+              data-zh="演示数据 · 不执行代码或发布"
+              data-en="Sample data · no code execution or publishing"
+              >演示数据 · 不执行代码或发布</span
+            ><span class="mission-boundary-tail">LOCAL / PREVIEW</span>
+          </div>
+          <span
+            class="mission-sr-only"
+            data-flow-announcement
+            role="status"
+            aria-live="polite"
+            aria-atomic="true"
+          ></span>
+        </div>
+        <div class="mission-hero-bottom">
+          <span>YOUR OBJECTIVE. YOUR WORKSPACE.</span
+          ><a href="#workflow"
+            ><span data-zh="向下探索" data-en="Keep exploring">向下探索</span
+            ><span aria-hidden="true">↓</span></a
+          >
+        </div>
+      </section>
+
+      <section
+        class="mission-workflow mission-section"
+        id="workflow"
+        aria-labelledby="workflow-title"
+      >
+        <div class="mission-container">
+          <div class="mission-section-heading" data-reveal>
+            <div>
+              <p class="mission-kicker">
+                <span>01 /</span
+                ><span data-zh="组织协作" data-en="ORCHESTRATE THE WORK"
+                  >组织协作</span
+                >
+              </p>
+              <h2 id="workflow-title">
+                <span data-zh="分工有序。" data-en="Clear roles."
+                  >分工有序。</span
+                ><span
+                  class="mission-muted"
+                  data-zh="交接有据。"
+                  data-en="Visible handoffs."
+                  >交接有据。</span
+                >
+              </h2>
+            </div>
+            <p
+              data-zh="把“做完这个需求”变成明确的职责、输入和验收标准。固定步骤用画布，灵活分工用群组。"
+              data-en="Turn “build this feature” into clear roles, inputs and acceptance criteria. Use a canvas for repeatable steps, or a group for flexible coordination."
+            >
+              把“做完这个需求”变成明确的职责、输入和验收标准。固定步骤用画布，灵活分工用群组。
+            </p>
+          </div>
+          <div class="mission-guides" data-reveal>
+            <article class="mission-guide mission-guide-canvas">
+              <div class="mission-guide-head">
+                <span class="mission-guide-number">A / CANVAS</span
+                ><span
+                  class="mission-mini-tag"
+                  data-zh="用连线明确顺序"
+                  data-en="Sequence with connections"
+                  >用连线明确顺序</span
+                >
+              </div>
+              <div class="mission-canvas-sketch" aria-hidden="true">
+                <span class="mission-sketch-node"
+                  ><svg class="mission-icon"><use href="#m-input" /></svg></span
+                ><span class="mission-sketch-line"></span
+                ><span class="mission-sketch-node mission-sketch-agent"
+                  ><svg class="mission-icon"><use href="#m-code" /></svg></span
+                ><span class="mission-sketch-line"></span
+                ><span class="mission-sketch-node mission-sketch-human"
+                  ><svg class="mission-icon"><use href="#m-check" /></svg></span
+                ><span
+                  class="mission-sketch-annotation"
+                  data-zh="在人工审批处，等你决定。"
+                  data-en="At human review, you decide."
+                  >在人工审批处，等你决定。</span
+                >
+              </div>
+              <h3
+                data-zh="把步骤连起来，把审查放进去。"
+                data-en="Connect the steps. Build in review."
+              >
+                把步骤连起来，把审查放进去。
+              </h3>
+              <p
+                data-zh="串联需求、智能体与人工审批，查看节点记录和交付。代码产物检查后，再显式集成。"
+                data-en="Connect input, agents and human approval. Inspect node activity and deliverables, then explicitly integrate reviewed code."
+              >
+                串联需求、智能体与人工审批，查看节点记录和交付。代码产物检查后，再显式集成。
+              </p>
+              <a
+                class="mission-text-link"
+                href="../../../docs.html#canvas-guide"
+                ><span
+                  data-zh="跑通第一张画布"
+                  data-en="Build your first canvas"
+                  >跑通第一张画布</span
+                ><svg class="mission-icon"><use href="#m-up-right" /></svg
+              ></a>
+            </article>
+            <article class="mission-guide mission-guide-groups">
+              <div class="mission-guide-head">
+                <span class="mission-guide-number">B / GROUPS</span
+                ><span
+                  class="mission-mini-tag"
+                  data-zh="用对话组织分工"
+                  data-en="Coordinate through conversation"
+                  >用对话组织分工</span
+                >
+              </div>
+              <div class="mission-group-sketch" aria-hidden="true">
+                <span class="mission-bot-avatar">P</span
+                ><span class="mission-sketch-message"
+                  ><span>@planner</span
+                  ><span
+                    data-zh="先拆解任务与验收标准。"
+                    data-en="Define the plan and acceptance criteria."
+                    >先拆解任务与验收标准。</span
+                  ></span
+                ><span class="mission-bot-avatar mission-review-avatar">R</span
+                ><span class="mission-sketch-message"
+                  ><span>@reviewer</span
+                  ><span
+                    data-zh="检查结果，指出需要修改的地方。"
+                    data-en="Inspect the result and flag revisions."
+                    >检查结果，指出需要修改的地方。</span
+                  ></span
+                >
+              </div>
+              <h3
+                data-zh="一张工作台，几位各有所长的 Bot。"
+                data-en="One workspace. Bots with distinct roles."
+              >
+                一张工作台，几位各有所长的 Bot。
+              </h3>
+              <p
+                data-zh="创建本机 Bot，用 @ 派发任务、继续原对话，再按需要开启计划确认；无需单独部署 Hub。"
+                data-en="Create local bots, dispatch with @mentions and continue their conversations. Add plan approval when needed. No separate Hub required."
+              >
+                创建本机 Bot，用 @
+                派发任务、继续原对话，再按需要开启计划确认；无需单独部署 Hub。
+              </p>
+              <a
+                class="mission-text-link"
+                href="../../../docs.html#groups-guide"
+                ><span
+                  data-zh="组建第一个协作小组"
+                  data-en="Set up your first group"
+                  >组建第一个协作小组</span
+                ><svg class="mission-icon"><use href="#m-up-right" /></svg
+              ></a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="mission-workspace mission-section"
+        id="workspace"
+        aria-labelledby="workspace-title"
+      >
+        <div class="mission-container">
+          <div class="mission-section-heading" data-reveal>
+            <div>
+              <p class="mission-kicker">
+                <span>02 /</span
+                ><span data-zh="回到真实工作" data-en="WHERE WORK HAPPENS"
+                  >回到真实工作</span
+                >
+              </p>
+              <h2
+                id="workspace-title"
+                data-zh="所有上下文，同一张工作台。"
+                data-en="All your context. One workspace."
+              >
+                所有上下文，同一张工作台。
+              </h2>
+            </div>
+            <p
+              data-zh="对话之外，直接查看文件、运行终端、检查 Git。推进任务时，需要的工具就在手边。"
+              data-en="Beyond the conversation: inspect files, use a real terminal and review Git changes. Keep the tools close to the task."
+            >
+              对话之外，直接查看文件、运行终端、检查
+              Git。推进任务时，需要的工具就在手边。
+            </p>
+          </div>
+          <div class="mission-product" data-tabs data-reveal>
+            <div class="mission-product-bar">
+              <span class="mission-product-path"
+                ><span class="mission-signal" aria-hidden="true"></span
+                ><span>pi-web-ui / workspace</span></span
+              >
+              <div
+                class="mission-product-tabs"
+                role="tablist"
+                aria-label="真实产品截图"
+                data-aria-zh="真实产品截图"
+                data-aria-en="Actual product screenshots"
+              >
+                <button
+                  class="is-active"
+                  type="button"
+                  id="tab-git"
+                  data-tab="git"
+                  role="tab"
+                  aria-controls="panel-git"
+                  aria-selected="true"
+                >
+                  <span class="mission-tab-symbol" aria-hidden="true">⑂</span
+                  ><span data-zh="Git 工作区" data-en="Git workspace"
+                    >Git 工作区</span
+                  ></button
+                ><button
+                  type="button"
+                  id="tab-terminal"
+                  data-tab="terminal"
+                  role="tab"
+                  aria-controls="panel-terminal"
+                  aria-selected="false"
+                  tabindex="-1"
+                >
+                  <svg class="mission-icon"><use href="#m-terminal" /></svg
+                  ><span data-zh="真实终端" data-en="Real terminal"
+                    >真实终端</span
+                  >
+                </button>
+              </div>
+            </div>
+            <figure
+              id="panel-git"
+              data-panel="git"
+              role="tabpanel"
+              aria-labelledby="tab-git"
+              tabindex="0"
+            >
+              <div class="mission-product-image">
+                <img
+                  src="../../../assets/git.jpeg"
+                  width="2000"
+                  height="1004"
+                  alt="pi-web-ui 实际 Git 工作区，包含提交历史、分支选择和提交详情"
+                  data-alt-zh="pi-web-ui 实际 Git 工作区，包含提交历史、分支选择和提交详情"
+                  data-alt-en="Actual pi-web-ui Git workspace with commit history, branch selection and commit details"
+                  loading="lazy"
+                />
+              </div>
+              <figcaption>
+                <span
+                  data-zh="真实产品截图 / Git 工作区"
+                  data-en="Actual product screenshot / Git workspace"
+                  >真实产品截图 / Git 工作区</span
+                ><span
+                  data-zh="查看历史，核对改动，再决定下一步。"
+                  data-en="Inspect history and changes before the next step."
+                  >查看历史，核对改动，再决定下一步。</span
+                >
+              </figcaption>
+            </figure>
+            <figure
+              id="panel-terminal"
+              data-panel="terminal"
+              role="tabpanel"
+              aria-labelledby="tab-terminal"
+              tabindex="0"
+              hidden
+            >
+              <div class="mission-product-image">
+                <img
+                  src="../../../assets/terminal.jpeg"
+                  width="2000"
+                  height="1004"
+                  alt="pi-web-ui 实际终端界面，左侧为命令与终端列表，右侧为本机 shell"
+                  data-alt-zh="pi-web-ui 实际终端界面，左侧为命令与终端列表，右侧为本机 shell"
+                  data-alt-en="Actual pi-web-ui terminal with saved commands, terminal sessions and a local shell"
+                  loading="lazy"
+                />
+              </div>
+              <figcaption>
+                <span
+                  data-zh="真实产品截图 / 终端"
+                  data-en="Actual product screenshot / Terminal"
+                  >真实产品截图 / 终端</span
+                ><span
+                  data-zh="在工作台中打开真实 shell，运行项目命令。"
+                  data-en="Open a real shell and run your project commands."
+                  >在工作台中打开真实 shell，运行项目命令。</span
+                >
+              </figcaption>
+            </figure>
+          </div>
+          <div class="mission-capabilities" data-reveal>
+            <article>
+              <span class="mission-capability-index">[01]</span>
+              <h3
+                data-zh="引擎和模型，按任务选择。"
+                data-en="Choose the engine for the task."
+              >
+                引擎和模型，按任务选择。
+              </h3>
+              <p
+                data-zh="选择可用的引擎与模型。不同引擎保留各自的工具、配置与控制方式。"
+                data-en="Select an available engine and model. Each engine retains its own tools, configuration and controls."
+              >
+                选择可用的引擎与模型。不同引擎保留各自的工具、配置与控制方式。
+              </p>
+              <a href="../../../docs.html#dual-engines-and-presets"
+                ><span data-zh="引擎与预设" data-en="Engines & presets"
+                  >引擎与预设</span
+                ><span aria-hidden="true">↗</span></a
+              >
+            </article>
+            <article>
+              <span class="mission-capability-index">[02]</span>
+              <h3
+                data-zh="扩展能力，围绕你的工作。"
+                data-en="Extend the way you work."
+              >
+                扩展能力，围绕你的工作。
+              </h3>
+              <p
+                data-zh="通过插件、Skills 与 MCP 接入所需能力，按任务配置，按职责授权。"
+                data-en="Add capabilities through plugins, Skills and MCP. Configure them for the task and authorize them by role."
+              >
+                通过插件、Skills 与 MCP 接入所需能力，按任务配置，按职责授权。
+              </p>
+              <a href="../../../docs.html#plugins-marketplace"
+                ><span data-zh="探索插件" data-en="Explore plugins"
+                  >探索插件</span
+                ><span aria-hidden="true">↗</span></a
+              >
+            </article>
+            <article>
+              <span class="mission-capability-index">[03]</span>
+              <h3
+                data-zh="关键交接，留下判断的位置。"
+                data-en="Keep decisions at the handoffs."
+              >
+                关键交接，留下判断的位置。
+              </h3>
+              <p
+                data-zh="查看计划、节点记录与交付证据。人工验收和代码合并，分别确认。"
+                data-en="Inspect plans, node activity and delivery evidence. Confirm human acceptance and code integration separately."
+              >
+                查看计划、节点记录与交付证据。人工验收和代码合并，分别确认。
+              </p>
+              <a href="../../../docs.html#canvas-guide"
+                ><span
+                  data-zh="了解审查流程"
+                  data-en="Understand the review flow"
+                  >了解审查流程</span
+                ><span aria-hidden="true">↗</span></a
+              >
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="mission-open-source mission-container"
+        id="open-source"
+        aria-labelledby="open-source-title"
+        data-reveal
+      >
+        <div class="mission-source-emblem" aria-hidden="true">
+          <svg viewBox="0 0 140 120" fill="none">
+            <path
+              d="M45 16H23v30L9 60l14 14v30h22m50-88h22v30l14 14-14 14v30H95M81 30 59 90"
+            /></svg
+          ><span>SOURCE / OPEN</span>
+        </div>
+        <div class="mission-source-copy">
+          <p class="mission-kicker">
+            <span>03 /</span
+            ><span data-zh="公开构建" data-en="BUILT IN THE OPEN"
+              >公开构建</span
+            >
+          </p>
+          <h2
+            id="open-source-title"
+            data-zh="你的项目。你的选择。"
+            data-en="Your project. Your choices."
+          >
+            你的项目。你的选择。
+          </h2>
+          <p
+            data-zh="以 MIT 协议开源，在自己的电脑上运行。读源代码、提 Issue，或者把它改成更适合你的工作台。"
+            data-en="Open source under MIT, running on your own computer. Read the code, open an issue, or adapt the workspace to your own way of working."
+          >
+            以 MIT 协议开源，在自己的电脑上运行。读源代码、提
+            Issue，或者把它改成更适合你的工作台。
+          </p>
+        </div>
+        <div class="mission-source-links">
+          <a
+            class="mission-button mission-button-outline"
+            href="https://github.com/xing-shuyin/pi-web-ui"
+            target="_blank"
+            rel="noopener noreferrer"
+            ><svg class="mission-icon"><use href="#m-github" /></svg
+            ><span data-zh="查看源代码" data-en="View source">查看源代码</span
+            ><svg class="mission-icon"><use href="#m-up-right" /></svg></a
+          ><a
+            class="mission-source-release"
+            href="https://github.com/xing-shuyin/pi-web-ui/releases/latest"
+            target="_blank"
+            rel="noopener noreferrer"
+            ><span data-zh="查看最新发布" data-en="Latest release"
+              >查看最新发布</span
+            ><span aria-hidden="true">↗</span></a
+          >
+        </div>
+      </section>
+
+      <section
+        class="mission-install"
+        id="install"
+        aria-labelledby="install-title"
+      >
+        <div class="mission-container mission-install-inner" data-reveal>
+          <div>
+            <p class="mission-kicker"><span>READY WHEN YOU ARE /</span></p>
+            <h2 id="install-title">
+              <span data-zh="下一个任务，" data-en="Your next mission"
+                >下一个任务，</span
+              ><span data-zh="在你的工作台开始。" data-en="starts right here."
+                >在你的工作台开始。</span
+              >
+            </h2>
+          </div>
+          <div class="mission-install-details">
+            <div class="mission-command">
+              <div class="mission-command-bar">
+                <span
+                  ><span aria-hidden="true">&gt;_</span
+                  ><span
+                    data-zh="在项目目录打开终端"
+                    data-en="Open a terminal in your project"
+                    >在项目目录打开终端</span
+                  ></span
+                ><span>SHELL</span>
+              </div>
+              <div class="mission-command-code">
+                <span aria-hidden="true">$</span
+                ><code>npm i -g pi-web-ui &amp;&amp; pi-web-ui</code>
+              </div>
+              <button type="button" data-copy="npm i -g pi-web-ui && pi-web-ui">
+                <svg class="mission-icon"><use href="#m-copy" /></svg
+                ><span data-zh="复制安装命令" data-en="Copy install command"
+                  >复制安装命令</span
+                ><svg class="mission-icon"><use href="#m-arrow" /></svg>
+              </button>
+            </div>
+            <p
+              class="mission-prerequisite"
+              data-zh="需要 Node.js ≥ 22.19.0。首次使用请配置模型；本机 CLI 引擎需先安装并登录。"
+              data-en="Requires Node.js ≥ 22.19.0. Configure a model before use; native CLI engines need installation and authentication."
+            >
+              需要 Node.js ≥ 22.19.0。首次使用请配置模型；本机 CLI
+              引擎需先安装并登录。
+            </p>
+            <a
+              class="mission-install-docs"
+              href="../../../docs.html#installation"
+              ><span
+                data-zh="完整安装与模型配置指南"
+                data-en="Installation & model setup guide"
+                >完整安装与模型配置指南</span
+              ><svg class="mission-icon"><use href="#m-up-right" /></svg
+            ></a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="mission-footer mission-container">
+      <div class="mission-footer-main">
+        <div>
+          <a class="mission-brand" href="#top"
+            ><span class="mission-brand-mark" aria-hidden="true">π</span
+            ><span>pi-web-ui<span class="mission-brand-dot">_</span></span></a
+          >
+          <p
+            data-zh="为认真完成任务的人而造。"
+            data-en="For people who care about the work."
+          >
+            为认真完成任务的人而造。
+          </p>
+        </div>
+        <nav
+          aria-label="页脚导航"
+          data-aria-zh="页脚导航"
+          data-aria-en="Footer navigation"
+        >
+          <a
+            href="../../../docs.html#overview"
+            data-zh="文档"
+            data-en="Documentation"
+            >文档</a
+          ><a
+            href="https://github.com/xing-shuyin/pi-web-ui"
+            target="_blank"
+            rel="noopener noreferrer"
+            >GitHub ↗</a
+          ><a
+            href="https://github.com/xing-shuyin/pi-web-ui/issues"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-zh="反馈问题 ↗"
+            data-en="Report an issue ↗"
+            >反馈问题 ↗</a
+          >
+        </nav>
+      </div>
+      <div class="mission-footer-meta">
+        <a
+          href="https://github.com/xing-shuyin/pi-web-ui/blob/main/LICENSE"
+          target="_blank"
+          rel="noopener noreferrer"
+          >MIT LICENSE ↗</a
+        ><span>LOCAL WORKSPACE. OPEN POSSIBILITIES.</span
+        ><a href="#top"
+          ><span data-zh="回到顶部" data-en="Back to top">回到顶部</span
+          ><span aria-hidden="true">↑</span></a
+        >
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,138 @@
+/* Review controls and behavior shared by the independent homepage concepts. */
+[hidden] {
+  display: none !important;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+}
+body {
+  padding-bottom: 76px;
+}
+button,
+a,
+input {
+  -webkit-tap-highlight-color: transparent;
+}
+:focus-visible {
+  outline: 3px solid #3269e8;
+  outline-offset: 5px;
+}
+.prototype-dock {
+  position: fixed;
+  bottom: 16px;
+  right: 20px;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  max-width: calc(100vw - 24px);
+  padding: 6px;
+  border: 1px solid #d9dfd8;
+  border-radius: 12px;
+  background: #fffffff5;
+  color: #202721;
+  box-shadow: 0 8px 30px #15211914;
+  font:
+    12px/1.2 Arial,
+    "Microsoft YaHei",
+    sans-serif;
+}
+.prototype-dock a,
+.prototype-dock button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  min-height: 32px;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: 7px;
+  color: inherit;
+  background: transparent;
+  text-decoration: none;
+  font: inherit;
+  cursor: pointer;
+}
+.prototype-dock a:hover,
+.prototype-dock button:hover {
+  background: #f0f3ed;
+}
+.prototype-dock a[aria-current="page"] {
+  background: #1f2922;
+  color: #fff;
+}
+.prototype-dock .dock-home {
+  border-right: 1px solid #e1e6de;
+  border-radius: 0;
+  margin-right: 3px;
+}
+.prototype-dock .dock-close {
+  color: #747c74;
+  font-size: 16px;
+  padding-inline: 6px;
+  min-width: 26px;
+}
+.copy-live {
+  position: fixed;
+  left: 50%;
+  bottom: 26px;
+  z-index: 110;
+  transform: translateX(-50%);
+  padding: 11px 18px;
+  border: 1px solid #d6ded4;
+  border-radius: 9px;
+  background: #fff;
+  color: #18251b;
+  box-shadow: 0 8px 30px #0001;
+  font:
+    13px/1.4 Arial,
+    "Microsoft YaHei",
+    sans-serif;
+  pointer-events: none;
+}
+[data-reveal] {
+  transition:
+    opacity 0.65s ease,
+    transform 0.65s ease;
+}
+.js-ready [data-reveal]:not(.is-visible) {
+  opacity: 0;
+  transform: translateY(16px);
+}
+[data-capture] [data-reveal] {
+  opacity: 1 !important;
+  transform: none !important;
+}
+@media (max-width: 600px) {
+  .prototype-dock {
+    right: 12px;
+    bottom: 12px;
+  }
+  .prototype-dock a,
+  .prototype-dock button {
+    min-height: 34px;
+    padding-inline: 8px;
+  }
+  .copy-live {
+    bottom: 76px;
+    max-width: calc(100vw - 32px);
+    text-align: center;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .js-ready [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

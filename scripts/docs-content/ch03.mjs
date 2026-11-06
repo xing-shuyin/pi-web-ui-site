@@ -27,7 +27,7 @@ pi-web-ui --version</code></pre>
 <tr><td><code>--host &lt;addr&gt;</code></td><td>监听地址，默认 127.0.0.1，仅本机。</td><td><code>--host 0.0.0.0</code></td></tr>
 <tr><td><code>--data-dir &lt;dir&gt;</code></td><td>服务数据目录，保存会话、插件与服务配置，区别于项目代码。</td><td><code>--data-dir "/srv/pi-data"</code></td></tr>
 <tr><td><code>--agent-dir &lt;dir&gt;</code></td><td>pi 智能体配置目录，默认 ~/.pi/agent；不是项目目录。</td><td><code>--agent-dir "/srv/pi-agent"</code></td></tr>
-<tr><td><code>--engine &lt;pi|dsh&gt;</code></td><td>选择执行引擎，默认 pi。DSH 还需满足其运行与模型配置要求。</td><td><code>--engine pi</code></td></tr>
+<tr><td><code>--engine &lt;pi|dsh|claude|codex|durable&gt;</code></td><td>选择执行引擎，默认 pi；其他引擎需先安装对应运行环境并完成模型或 CLI 认证。</td><td><code>--engine pi</code></td></tr>
 <tr><td><code>--no-browser</code></td><td>前台启动时不自动打开浏览器。</td><td><code>pi-web-ui --no-browser</code></td></tr>
 </tbody></table></div>
 <h2 id="env-vars">环境变量、目录与配置优先级</h2>
@@ -69,8 +69,10 @@ pi-web-ui server restart
 pi-web-ui server shortcut
 pi-web-ui server uninstall</code></pre>
 <p><code>server install --print</code> 只预览生成配置；<code>--name my-pi</code> 可区分服务实例，后续管理命令使用相同服务名。<code>server quiesce</code> 暂停接收新工作、让已有运行收尾，<code>server unquiesce</code> 恢复接收。修改配置后用对应服务的 restart；前台运行则 Ctrl+C 后以原参数重启。服务环境未必继承交互终端里的凭据与变量，需核对生成配置和日志。</p>
+<div class="doc-callout"><strong>用状态确认服务实例</strong><p>在执行停止、重启或卸载前，运行 <code>server status</code> 核对名称、端口、工作区和数据目录。<code>--print</code> 的输出可能包含凭据，分享日志前先移除。前台能用而服务不能用时，优先检查服务账户、工作区路径、CLI 登录和环境，而不是重新安装。</p></div>
 <h2 id="docker-compose">容器与排错入口</h2>
 <p>完整构建、挂载和更新步骤见<a href="#installation">安装指南的 Docker 部分</a>。容器内的项目路径、数据路径和宿主机路径不同，服务数据卷对应 <code>/app/.pi-web</code>。/setup 仍执行回环访问检查，不能假设宿主机映射端口等同于容器内回环连接；容器通常通过 Compose 环境配置网络与认证。</p>
+<p>保存网络设置后先在新地址打开工作台，再发一条简单文本消息，确认 HTTP 页面与 WebSocket 对话都能连接。WebSocket 在配置 Host 白名单时仍会额外核对，并检查 Origin 主机和端口；页面能打开不代表对话连接成功。</p>
 <p>无法访问时依次确认进程和日志、实际端口、监听地址、访问口令、Host/Origin 与防火墙。出现“配置已保存但未生效”先检查重启和高优先级覆盖；“模型不可用”则回工作台检查提供商凭据，而不是调整 /setup。</p>
 `,
   contentEn: `
@@ -89,7 +91,7 @@ pi-web-ui --version</code></pre>
 <tr><td><code>--host &lt;addr&gt;</code></td><td>Listen address; default 127.0.0.1 is local-only.</td><td><code>--host 0.0.0.0</code></td></tr>
 <tr><td><code>--data-dir &lt;dir&gt;</code></td><td>Service data: conversations, plugins and server configuration, separate from project code.</td><td><code>--data-dir "/srv/pi-data"</code></td></tr>
 <tr><td><code>--agent-dir &lt;dir&gt;</code></td><td>pi agent configuration, default ~/.pi/agent.</td><td><code>--agent-dir "/srv/pi-agent"</code></td></tr>
-<tr><td><code>--engine &lt;pi|dsh&gt;</code></td><td>Execution engine, default pi. DSH has separate runtime and model requirements.</td><td><code>--engine pi</code></td></tr>
+<tr><td><code>--engine &lt;pi|dsh|claude|codex|durable&gt;</code></td><td>Execution engine, default pi. Other engines require their runtime and model or CLI authentication.</td><td><code>--engine pi</code></td></tr>
 <tr><td><code>--no-browser</code></td><td>Do not open a browser during foreground startup.</td><td><code>pi-web-ui --no-browser</code></td></tr>
 </tbody></table></div>
 <h2 id="env-vars">Environment, directories and precedence</h2>
@@ -131,8 +133,10 @@ pi-web-ui server restart
 pi-web-ui server shortcut
 pi-web-ui server uninstall</code></pre>
 <p>Use <code>server install --print</code> to preview generated configuration. Set <code>--name my-pi</code> for separate instances and use the same name in management commands. <code>server quiesce</code> pauses new work while existing runs finish; <code>server unquiesce</code> resumes admission. Restart the matching service after configuration changes; restart foreground processes with their original flags. Services may not inherit interactive-shell credentials or environment: inspect their configuration and logs.</p>
+<div class="doc-callout"><strong>Identify the service before managing it</strong><p>Run <code>server status</code> before stopping, restarting, or uninstalling, and check its name, port, workspace, and data directory. Output from <code>--print</code> may contain credentials; remove them before sharing. If foreground startup works but the service fails, check its account, workspace path, CLI login, and environment before reinstalling.</p></div>
 <h2 id="docker-compose">Containers and troubleshooting</h2>
 <p>See the <a href="#installation">installation guide's Docker section</a> for build, mounts and updates. Container paths differ from host paths; service data is mounted at <code>/app/.pi-web</code>. /setup still requires loopback access: a published container port is not necessarily a container-local loopback connection. Configure container networking and authentication through Compose as appropriate.</p>
+<p>After saving network settings, open the new address and send a simple text message to verify both the HTTP page and WebSocket conversation. WebSockets still apply a configured Host allowlist and check the Origin host and port; loading the page alone does not verify chat connectivity.</p>
 <p>For connection failures, check the process and logs, actual port, listen address, token, Host/Origin and firewall. If saved settings do not apply, check restart requirements and higher-priority overrides. Model failures belong in provider settings rather than /setup.</p>
 `,
 };

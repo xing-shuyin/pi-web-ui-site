@@ -1,0 +1,70 @@
+[
+  {
+    "check": "overview: three concepts",
+    "pass": true
+  },
+  {
+    "check": "overview: switch studio",
+    "pass": true
+  },
+  {
+    "check": "overview: clean embed studio",
+    "pass": true
+  },
+  {
+    "check": "overview: switch mission",
+    "pass": true
+  },
+  {
+    "check": "overview: clean embed mission",
+    "pass": true
+  },
+  {
+    "check": "overview: switch flow",
+    "pass": true
+  },
+  {
+    "check": "overview: clean embed flow",
+    "pass": true
+  },
+  {
+    "check": "overview: phone preview",
+    "pass": true
+  },
+  {
+    "check": "overview: desktop preview",
+    "pass": true
+  },
+  {
+    "check": "overview: responsive 1440",
+    "pass": true
+  },
+  {
+    "check": "overview: responsive 768",
+    "pass": true
+  },
+  {
+    "check": "overview: responsive 390",
+    "pass": true
+  },
+  {
+    "check": "overview: responsive 320",
+    "pass": true
+  },
+  {
+    "check": "overview: video metadata",
+    "pass": true
+  },
+  {
+    "check": "overview: video playback",
+    "pass": true
+  },
+  {
+    "check": "overview: all local links",
+    "pass": true
+  },
+  {
+    "check": "overview: no runtime exceptions",
+    "pass": true
+  }
+]

@@ -12,29 +12,39 @@ export const ch14 = {
   summaryEn:
     "Configure external MCP tools and use the extension to operate authorized browser pages.",
   contentZh: `
-<h2 id="what-is-mcp">连接 MCP</h2>
-<p>按服务文档选择本地 stdio 或远程 Streamable HTTP。HTTP 支持事件流响应；连接后检查实际注册工具，确认服务能力和访问范围，再让模型调用。</p>
-
-<h2 id="managing-mcp-servers">配置与重载</h2>
-<p>在面板填写命令、参数、目录和环境变量，或 URL 与请求头。保存后检查连接状态和工具返回。配置支持监视与重载；内容不变不重启，非法 JSON 保留旧实例。失败时检查配置及服务日志。</p>
-
-<h2 id="public-mcp-registry">寻找服务</h2>
-<p>市场搜索过滤市场与目录入口卡片，便于跳转查找。找到服务后核对依赖、凭据和配置，实际连接确认可用性；卡片不是实时服务器安装清单。</p>
-
-<h2 id="browser-page-control">授权浏览器</h2>
-<p>用户要求操作页面时，先启用 browser_page 并配对 Page Picker 扩展，再用 pages 查看已授权页面；缺少目标时请用户授权。它转发到用户自己的浏览器，支持读取、点击、输入、导航、等待和截图。eval 需另开扩展开关，截图用 maxEdge；页面引用与操作授权分别处理。</p>
+<h2 id="what-is-mcp">把外部服务接成可调用工具</h2>
+<p>MCP 用于连接外部工具服务，例如资料检索或业务系统。服务器提供的工具与权限由其实现和账号决定；连接成功不代表每个操作都有权限，也不代表数据只留在本机。先选择可信来源，了解会发送哪些内容。</p>
+<p>以下 MCP 配置入口针对标准 pi。浏览器控制另有 AI Browser 和 Page Picker 两条路径，不需要为了读取页面先添加 MCP 服务器。</p>
+<h2 id="managing-mcp-servers">添加并验证一个服务器</h2>
+<ol><li>打开<strong>设置 → MCP 服务器 → 添加</strong>，选择全局或项目范围。</li><li>本地 stdio 填实际命令、参数、工作目录和环境；HTTP 填服务 URL 与所需 headers。运行环境都以服务端为准。</li><li>保存后检查卡片连接状态与工具列表，再发一个范围小、只读的问题测试实际调用。</li><li>若需要 OAuth，使用服务器卡片的登录入口；远程回调可按提示粘贴完整 redirect URL。</li></ol>
+<pre><code class="language-text">先列出当前已连接的 MCP 服务器和可用工具。
+选择资料检索工具，只查询“开发环境准备”的说明并引用来源；不写入外部系统，不发送项目源码。</code></pre>
+<p>项目 <code>.pi/mcp.json</code> 覆盖同名全局配置，实际路径以面板显示为准。无变化的服务不会无故重启；坏 JSON 会保留已有实例，但新配置仍需修正。HTTP OAuth 要求服务支持 discovery / registration，地址为 HTTPS 或 loopback HTTP。</p>
+<h2 id="public-mcp-registry">从目录发现，按服务说明配置</h2>
+<p>MCP 市场提供本地目录卡片搜索，选中后仍要核对命令、端点、账号与服务依赖。不要把目录卡当作已验证可用的远端服务，也不要把 token 写进可公开的项目配置。连接失败先检查进程、日志、URL 与认证，再检查工具是否被当前预设过滤。</p>
+<h2 id="browser-page-control">选择一种浏览器连接方式</h2>
+<div class="doc-table-wrap"><table><thead><tr><th>方式</th><th>准备步骤</th><th>工具目标</th></tr></thead><tbody><tr><td>AI Browser</td><td>在浏览器设置填写 Agent 服务地址并连接，开启“允许 AI 控制浏览器”，打开目标普通标签页。</td><td>先 pages，再用返回的 tabId；无需扩展。</td></tr><tr><td>Page Picker 扩展</td><td>安装扩展，在 pi-web-ui 页把它设为服务地址并授权宿主；在扩展选项“AI 操作页面”开启总开关、授权目标 origin，并保持目标页打开。</td><td>先 pages，再用已授权的 origin。</td></tr></tbody></table></div>
+<p>Page Picker 的普通页面配对表不参与 AI 路由，不需要为 AI 操作做普通配对。两种方式的 eval 都有独立开关；Page Picker 截图还需单独开关及浏览器权限。AI Browser 原生支持 snapshot。</p>
+<pre><code class="language-text">只读取我已打开并授权的产品帮助页。先用 browser_page 的 pages 列出可访问页面。
+选择返回的 tabId 或 origin，再读取标题与正文；不要提交表单或执行页面脚本。</code></pre>
+<p><strong>pages 没有目标：</strong>检查连接、AI 控制开关、授权 origin 和标签页状态。<strong>同站多个标签页：</strong>AI Browser 用 tabId 区分。<strong>读取成功但截图或脚本失败：</strong>分别检查对应开关，不要反复重试。下一步了解<a href="#approval-and-security">审批与权限边界</a>。</p>
 `,
   contentEn: `
-<h2 id="what-is-mcp">Connect MCP</h2>
-<p>Choose stdio or Streamable HTTP from the service documentation. HTTP supports event streams. Inspect registered tools and access scope before use.</p>
-
-<h2 id="managing-mcp-servers">Configure and reload</h2>
-<p>Enter commands, arguments, directory, and environment, or a URL and headers. Check connection results. Configuration supports watching and reload: unchanged content avoids restarts; invalid JSON retains existing instances. Inspect logs on failure.</p>
-
-<h2 id="public-mcp-registry">Find services</h2>
-<p>Market search filters directory-link cards. Follow links, check dependencies and credentials, then connect to verify availability.</p>
-
-<h2 id="browser-page-control">Authorize browser access</h2>
-<p>When requested, enable browser_page, pair Page Picker, and call pages. Ask the user to authorize missing pages. Requests operate their browser with reads, clicks, typing, navigation, waits, and screenshots. eval needs a separate switch; screenshots use maxEdge. Context references and action authorization remain separate.</p>
+<h2 id="what-is-mcp">Connect external services as tools</h2>
+<p>MCP connects external tool services such as knowledge search or business systems. Available operations and permissions depend on the server and account. A successful connection does not authorize every action or guarantee that data stays local. Choose trusted sources and understand what will be sent.</p>
+<p>The MCP settings below apply to standard pi. Browser control has separate AI Browser and Page Picker paths; reading a page does not require adding an MCP server first.</p>
+<h2 id="managing-mcp-servers">Add and verify a server</h2>
+<ol><li>Open <strong>Settings → MCP servers → Add</strong> and choose global or project scope.</li><li>For local stdio, enter the actual command, arguments, working directory, and environment. For HTTP, enter the service URL and required headers. Runtime paths belong to the server environment.</li><li>Save, inspect connection status and exposed tools, then test one small read-only request.</li><li>If OAuth is required, use the server card's login action. For a remote callback, paste the complete redirect URL when prompted.</li></ol>
+<pre><code class="language-text">List connected MCP servers and available tools first.
+Use a documentation-search tool to find development-environment preparation instructions and cite sources. Do not write to external systems or send project source code.</code></pre>
+<p>Project <code>.pi/mcp.json</code> overrides same-named global entries; use the paths shown in the panel. Unchanged servers do not restart unnecessarily. Invalid JSON preserves existing instances, but the new configuration still needs correction. HTTP OAuth requires discovery / registration support and HTTPS or loopback HTTP.</p>
+<h2 id="public-mcp-registry">Discover services, then follow their configuration requirements</h2>
+<p>The MCP marketplace searches local catalog cards. Verify commands, endpoints, accounts, and dependencies after choosing a card. A catalog listing is not a verified live service. Keep tokens out of publicly shared project configuration. For failures, check process, logs, URL, and authentication, then whether the current preset filters the tools.</p>
+<h2 id="browser-page-control">Choose a browser connection</h2>
+<div class="doc-table-wrap"><table><thead><tr><th>Method</th><th>Setup</th><th>Tool target</th></tr></thead><tbody><tr><td>AI Browser</td><td>Set and connect the Agent service address in browser settings, enable “Allow AI to control the browser,” and open the target ordinary tab.</td><td>Call pages first, then use its tabId. No extension required.</td></tr><tr><td>Page Picker extension</td><td>Install it, set the pi-web-ui page as the service address and authorize the host. In extension options under AI page operations, enable the main switch, authorize the target origin, and keep the target page open.</td><td>Call pages first, then use the authorized origin.</td></tr></tbody></table></div>
+<p>Page Picker's ordinary pairing table does not route AI operations; ordinary page pairing is unnecessary for AI control. Both methods have separate eval switches. Page Picker screenshots need their own switch and browser permission too. AI Browser supports snapshot natively.</p>
+<pre><code class="language-text">Read only the product-help page I have already opened and authorized. First call browser_page with pages to list accessible pages.
+Choose the returned tabId or origin, then read the title and body. Do not submit forms or execute page scripts.</code></pre>
+<p><strong>Target missing from pages:</strong> check connection, AI control, authorized origin, and tab state. <strong>Multiple tabs on one site:</strong> use tabId in AI Browser. <strong>Reads work but screenshots or scripts fail:</strong> inspect their separate switches rather than retrying. Next, see <a href="#approval-and-security">Approval &amp; Security</a>.</p>
 `,
 };

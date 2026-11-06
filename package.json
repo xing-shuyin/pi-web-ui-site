@@ -9,7 +9,8 @@
     "start": "node scripts/serve.mjs",
     "sync": "node scripts/sync-data.mjs",
     "build:docs": "node scripts/build-docs-data.mjs",
-    "check": "node --check docs.js && node scripts/verify-site.mjs && node scripts/check-docs-content.mjs"
+    "check": "node --check app.js && node --check homepage-flow.js && node --check homepage-gallery.js && node --check docs.js && node scripts/verify-site.mjs && node scripts/check-docs-content.mjs",
+    "check:home": "uv run --no-project --with websocket-client python scripts/check-home-browser.py"
   },
   "repository": {
     "type": "git",

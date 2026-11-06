@@ -1,0 +1,1305 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f9fc" />
+    <meta
+      name="description"
+      content="pi-web-ui：本地、开源的 AI 编码工作台。把一个想法交给有分工的智能体，在画布与群组中协作，由你确认交付。"
+    />
+    <title>pi-web-ui — 一个想法，协作成真。</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%232e55e7'/%3E%3Ctext x='20' y='28' text-anchor='middle' font-family='Georgia' font-size='30' fill='white'%3Eπ%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="../shared.css" />
+    <link rel="stylesheet" href="flow.css" />
+    <script type="module" src="../shared.js"></script>
+    <script type="module" src="flow.js"></script>
+  </head>
+  <body data-variant="flow">
+    <svg
+      class="flow-symbols"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <symbol id="i-arrow" viewBox="0 0 24 24">
+        <path d="M5 12h14M13 6l6 6-6 6" />
+      </symbol>
+      <symbol id="i-diagonal" viewBox="0 0 24 24">
+        <path d="M6 18 18 6M6 6h12v12" />
+      </symbol>
+      <symbol id="i-canvas" viewBox="0 0 24 24">
+        <rect x="3" y="4" width="6" height="6" rx="1.5" />
+        <rect x="15" y="14" width="6" height="6" rx="1.5" />
+        <path d="M6 10v7h9M9 7h9v7" />
+      </symbol>
+      <symbol id="i-group" viewBox="0 0 24 24">
+        <circle cx="9" cy="8" r="3" />
+        <path
+          d="M3 20v-2a6 6 0 0 1 12 0v2M16 5a3 3 0 0 1 0 6M18 15a5 5 0 0 1 3 5"
+        />
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24">
+        <path d="m5 12 4 4L19 6" />
+      </symbol>
+      <symbol id="i-idea" viewBox="0 0 24 24">
+        <path d="M9 18h6M10 21h4M8 14a6 6 0 1 1 8 0l-1 2H9z" />
+      </symbol>
+      <symbol id="i-plan" viewBox="0 0 24 24">
+        <path d="M8 4H5v16h14V4h-3M9 3h6v4H9zM8 12h8M8 16h5" />
+      </symbol>
+      <symbol id="i-code" viewBox="0 0 24 24">
+        <path d="m8 7-5 5 5 5m8-10 5 5-5 5M14 4l-4 16" />
+      </symbol>
+      <symbol id="i-review" viewBox="0 0 24 24">
+        <circle cx="10" cy="10" r="6" />
+        <path d="m15 15 6 6m-14-11 2 2 4-4" />
+      </symbol>
+      <symbol id="i-human" viewBox="0 0 24 24">
+        <circle cx="12" cy="7" r="3" />
+        <path d="M5 21v-2a7 7 0 0 1 14 0v2M17 12l2 2 3-4" />
+      </symbol>
+      <symbol id="i-git" viewBox="0 0 24 24">
+        <circle cx="6" cy="5" r="2" />
+        <circle cx="6" cy="19" r="2" />
+        <circle cx="18" cy="6" r="2" />
+        <path d="M6 7v10M18 8v2a5 5 0 0 1-5 5H6" />
+      </symbol>
+      <symbol id="i-terminal" viewBox="0 0 24 24">
+        <path d="m5 6 6 6-6 6M14 18h6" />
+      </symbol>
+      <symbol id="i-file" viewBox="0 0 24 24">
+        <path d="M14 3H5v18h14V8zM14 3v6h5M8 13h8M8 17h5" />
+      </symbol>
+      <symbol id="i-github" viewBox="0 0 24 24">
+        <path
+          d="M9 19c-4 1-4-2-6-2m12 5v-4a3.5 3.5 0 0 0-1-3c3-.3 6-1.5 6-6a5 5 0 0 0-1.4-3.5A4.6 4.6 0 0 0 18.5 2S17.3 1.7 15 3a12 12 0 0 0-6 0C6.7 1.7 5.5 2 5.5 2a4.6 4.6 0 0 0-.1 3.5A5 5 0 0 0 4 9c0 4.5 3 5.7 6 6a3.5 3.5 0 0 0-1 3v4"
+        />
+      </symbol>
+      <symbol id="i-play" viewBox="0 0 24 24">
+        <path d="m8 5 11 7-11 7z" />
+      </symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24">
+        <path d="M8 5v14M16 5v14" />
+      </symbol>
+      <symbol id="i-reset" viewBox="0 0 24 24">
+        <path d="M3 10a9 9 0 1 1 2 9M3 4v6h6" />
+      </symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24">
+        <rect x="8" y="8" width="12" height="13" rx="2" />
+        <path d="M16 8V3H3v13h5" />
+      </symbol>
+      <symbol id="i-expand" viewBox="0 0 24 24">
+        <path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5" />
+      </symbol>
+    </svg>
+
+    <a
+      class="flow-skip"
+      href="#main"
+      data-zh="跳到正文"
+      data-en="Skip to content"
+      >跳到正文</a
+    >
+    <header class="flow-header" id="top">
+      <div class="flow-wrap flow-header-inner">
+        <a class="flow-brand" href="#top" aria-label="pi-web-ui"
+          ><span class="flow-brand-mark" aria-hidden="true">π</span
+          ><span>pi-web-ui<span class="flow-brand-dot">.</span></span></a
+        >
+        <nav
+          class="flow-desktop-nav"
+          aria-label="主导航"
+          data-aria-zh="主导航"
+          data-aria-en="Main navigation"
+        >
+          <a href="#workflow" data-zh="协作方式" data-en="Workflow">协作方式</a>
+          <a href="#workspace" data-zh="工作台" data-en="Workspace">工作台</a>
+          <a href="../../../docs.html#overview" data-zh="文档" data-en="Docs"
+            >文档</a
+          >
+          <a
+            href="https://github.com/xing-shuyin/pi-web-ui"
+            class="flow-github-link"
+            ><svg class="flow-icon" aria-hidden="true">
+              <use href="#i-github" /></svg
+            ><span>GitHub</span></a
+          >
+        </nav>
+        <div class="flow-header-actions">
+          <button
+            class="flow-language"
+            type="button"
+            data-language-toggle
+            aria-label="Switch to English"
+          >
+            EN
+          </button>
+          <a class="flow-button flow-button--small" href="#install"
+            ><span data-zh="开始使用" data-en="Get started">开始使用</span
+            ><svg class="flow-icon" aria-hidden="true">
+              <use href="#i-diagonal" /></svg
+          ></a>
+          <button
+            class="flow-menu-button"
+            type="button"
+            data-menu-toggle
+            aria-controls="mobile-nav"
+            aria-expanded="false"
+            aria-label="打开导航"
+            data-aria-zh="打开导航"
+            data-aria-en="Toggle navigation"
+          >
+            <span></span><span></span>
+          </button>
+        </div>
+      </div>
+      <nav
+        id="mobile-nav"
+        class="flow-mobile-nav"
+        hidden
+        aria-label="移动导航"
+        data-aria-zh="移动导航"
+        data-aria-en="Mobile navigation"
+      >
+        <a href="#workflow" data-zh="协作方式" data-en="Workflow">协作方式</a>
+        <a href="#workspace" data-zh="真实工作台" data-en="The workspace"
+          >真实工作台</a
+        >
+        <a href="#learn" data-zh="入门教程" data-en="Tutorials">入门教程</a>
+        <a
+          href="../../../docs.html#overview"
+          data-zh="阅读文档"
+          data-en="Documentation"
+          >阅读文档</a
+        >
+        <a href="https://github.com/xing-shuyin/pi-web-ui">GitHub ↗</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="flow-hero flow-wrap" aria-labelledby="hero-title">
+        <div class="flow-hero-copy">
+          <div class="flow-eyebrow">
+            <span class="flow-spark" aria-hidden="true"></span
+            ><span
+              data-zh="本地 AI 编码，有序协作。"
+              data-en="Local AI coding. Work in sync."
+              >本地 AI 编码，有序协作。</span
+            >
+          </div>
+          <h1 id="hero-title">
+            <span data-zh="一个想法，" data-en="One idea.">一个想法，</span
+            ><span
+              class="flow-blue"
+              data-zh="协作成真。"
+              data-en="In full flow."
+              >协作成真。</span
+            >
+          </h1>
+          <p
+            class="flow-hero-description"
+            data-zh="把需求交给各有所长的 AI。用画布编排步骤，在群组里分工协作，从规划到交付，每一次交接都看得见。"
+            data-en="Give your idea a team of AI agents. Connect steps on a canvas or coordinate bots in a group. Follow every handoff, from plan to delivery."
+          >
+            把需求交给各有所长的
+            AI。用画布编排步骤，在群组里分工协作，从规划到交付，每一次交接都看得见。
+          </p>
+          <div class="flow-hero-ctas">
+            <a class="flow-button" href="#install"
+              ><span data-zh="在本机开始" data-en="Start locally"
+                >在本机开始</span
+              ><svg class="flow-icon" aria-hidden="true">
+                <use href="#i-arrow" /></svg></a
+            ><a class="flow-text-link" href="#workflow"
+              ><span data-zh="看看如何协作" data-en="See how it works"
+                >看看如何协作</span
+              ><span aria-hidden="true">↘</span></a
+            >
+          </div>
+          <div class="flow-hero-note">
+            <span class="flow-small-check" aria-hidden="true">✓</span
+            ><span
+              data-zh="开源 · 自选模型与引擎 · 由你确认交付"
+              data-en="Open source · Your models · Your approval"
+              >开源 · 自选模型与引擎 · 由你确认交付</span
+            >
+          </div>
+          <div class="flow-hero-margin-note">
+            <span class="flow-tiny-line" aria-hidden="true"></span
+            ><span
+              data-zh="想法可以很大。开始，只需一句话。"
+              data-en="Think big. Start with a sentence."
+              >想法可以很大。开始，只需一句话。</span
+            >
+          </div>
+        </div>
+
+        <div
+          class="flow-demo"
+          id="flow-demo"
+          data-tabs
+          data-mode="canvas"
+          data-state="idle"
+          data-stage="brief"
+          data-selected="brief"
+          aria-label="协作交互示意"
+          data-aria-zh="协作交互示意"
+          data-aria-en="Interactive collaboration preview"
+        >
+          <div class="flow-demo-top">
+            <span class="flow-demo-label"
+              ><span class="flow-status-dot" aria-hidden="true"></span
+              ><span data-zh="工作流预览" data-en="Workflow preview"
+                >工作流预览</span
+              ></span
+            ><span
+              class="flow-demo-sample"
+              data-zh="可交互示意"
+              data-en="Interactive example"
+              >可交互示意</span
+            >
+          </div>
+          <div
+            class="flow-demo-tabs"
+            role="tablist"
+            aria-label="组织方式"
+            data-aria-zh="组织方式"
+            data-aria-en="Organization mode"
+          >
+            <button
+              class="is-active"
+              id="flow-tab-canvas"
+              type="button"
+              role="tab"
+              data-tab="canvas"
+              aria-controls="flow-panel-canvas"
+              aria-selected="true"
+            >
+              <svg class="flow-icon" aria-hidden="true">
+                <use href="#i-canvas" /></svg
+              ><span data-zh="画布编排" data-en="Canvas">画布编排</span>
+            </button>
+            <button
+              id="flow-tab-groups"
+              type="button"
+              role="tab"
+              data-tab="groups"
+              aria-controls="flow-panel-groups"
+              aria-selected="false"
+              tabindex="-1"
+            >
+              <svg class="flow-icon" aria-hidden="true">
+                <use href="#i-group" /></svg
+              ><span data-zh="群组协作" data-en="Groups">群组协作</span>
+            </button>
+          </div>
+          <div class="flow-mode-description">
+            <p
+              id="flow-panel-canvas"
+              role="tabpanel"
+              data-panel="canvas"
+              aria-labelledby="flow-tab-canvas"
+              data-zh="连起步骤，按顺序交接。人工节点等你确认。"
+              data-en="Connect the steps. Hand work on. Pause for your approval."
+            >
+              连起步骤，按顺序交接。人工节点等你确认。
+            </p>
+            <p
+              id="flow-panel-groups"
+              role="tabpanel"
+              data-panel="groups"
+              aria-labelledby="flow-tab-groups"
+              hidden
+              data-zh="同一个目标，@ 不同成员，围绕任务协作。"
+              data-en="The same goal. Mention the right bot. Work as a group."
+            >
+              同一个目标，@ 不同成员，围绕任务协作。
+            </p>
+          </div>
+          <div class="flow-demo-goal">
+            <span class="flow-goal-index">01</span
+            ><span
+              data-zh="为待办应用加入「标签筛选」"
+              data-en="Add tag filtering to a to-do app"
+              >为待办应用加入「标签筛选」</span
+            ><span class="flow-goal-tag" data-zh="示例目标" data-en="EXAMPLE"
+              >示例目标</span
+            >
+          </div>
+          <div
+            class="flow-graph"
+            role="group"
+            aria-label="点击节点查看角色与交接"
+            data-aria-zh="点击节点查看角色与交接"
+            data-aria-en="Select a node to inspect its role and handoff"
+          >
+            <div class="flow-group-orbit" aria-hidden="true"></div>
+            <svg
+              class="flow-edges flow-edges--desktop"
+              viewBox="0 0 700 330"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <g class="flow-canvas-links">
+                <path
+                  data-edge="plan"
+                  d="M164 176H180Q190 176 190 166V77Q190 67 203 67"
+                />
+                <path data-edge="build" d="M347 67H385" />
+                <path
+                  data-edge="review"
+                  d="M457 108V162Q457 178 441 178H382Q366 178 366 194V218"
+                />
+                <path
+                  data-edge="human"
+                  d="M438 259H486Q502 259 502 243V222Q502 206 518 206H539"
+                />
+              </g>
+              <g class="flow-group-links">
+                <path data-edge="brief" d="M164 163H350" />
+                <path data-edge="plan" d="M282 112V140Q282 175 350 175" />
+                <path
+                  data-edge="build"
+                  d="M448 175H484Q500 175 500 156V140H518"
+                />
+                <path data-edge="review" d="M399 204V250Q399 265 361 265" />
+                <path
+                  data-edge="human"
+                  d="M446 192H483Q500 192 500 208V250Q500 265 518 265"
+                />
+              </g>
+            </svg>
+            <svg
+              class="flow-edges flow-edges--mobile"
+              viewBox="0 0 350 340"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <g class="flow-canvas-links">
+                <path data-edge="plan" d="M112 58H235" />
+                <path data-edge="build" d="M287 98V153" />
+                <path data-edge="review" d="M235 193H112" />
+                <path data-edge="human" d="M63 234V285Q63 301 79 301H119" />
+              </g>
+              <g class="flow-group-links">
+                <path data-edge="brief" d="M112 47H159Q175 47 175 63V103" />
+                <path data-edge="plan" d="M235 47H191Q175 47 175 63V103" />
+                <path data-edge="build" d="M210 130H270Q287 130 287 146V163" />
+                <path data-edge="review" d="M140 130H79Q63 130 63 146V163" />
+                <path data-edge="human" d="M175 158V260" />
+              </g>
+            </svg>
+            <div class="flow-group-hub" aria-hidden="true">
+              <svg class="flow-icon"><use href="#i-group" /></svg
+              ><strong data-zh="产品小组" data-en="Product team"
+                >产品小组</strong
+              ><small data-zh="@ 按职责协作" data-en="@ the right bot"
+                >@ 按职责协作</small
+              >
+            </div>
+            <button
+              type="button"
+              class="flow-node is-selected"
+              data-node="brief"
+              data-status="ready"
+              aria-pressed="true"
+              aria-controls="flow-inspector"
+            >
+              <span class="flow-node-icon"
+                ><svg class="flow-icon" aria-hidden="true">
+                  <use href="#i-idea" /></svg></span
+              ><strong data-node-title data-zh="需求输入" data-en="Your idea"
+                >需求输入</strong
+              ><span class="flow-node-sub" data-node-sub>目标与验收标准</span
+              ><span class="flow-node-status" data-node-status>已就绪</span
+              ><i class="flow-port flow-port--in" aria-hidden="true"></i
+              ><i class="flow-port flow-port--out" aria-hidden="true"></i>
+            </button>
+            <button
+              type="button"
+              class="flow-node"
+              data-node="plan"
+              data-status="idle"
+              aria-pressed="false"
+              aria-controls="flow-inspector"
+            >
+              <span class="flow-node-icon"
+                ><svg class="flow-icon" aria-hidden="true">
+                  <use href="#i-plan" /></svg></span
+              ><strong data-node-title data-zh="规划助手" data-en="Planner"
+                >规划助手</strong
+              ><span class="flow-node-sub" data-node-sub>拆解步骤</span
+              ><span class="flow-node-status" data-node-status>待接力</span
+              ><i class="flow-port flow-port--in" aria-hidden="true"></i
+              ><i class="flow-port flow-port--out" aria-hidden="true"></i>
+            </button>
+            <button
+              type="button"
+              class="flow-node"
+              data-node="build"
+              data-status="idle"
+              aria-pressed="false"
+              aria-controls="flow-inspector"
+            >
+              <span class="flow-node-icon"
+                ><svg class="flow-icon" aria-hidden="true">
+                  <use href="#i-code" /></svg></span
+              ><strong data-node-title data-zh="开发助手" data-en="Developer"
+                >开发助手</strong
+              ><span class="flow-node-sub" data-node-sub>实现标签筛选</span
+              ><span class="flow-node-status" data-node-status>待接力</span
+              ><i class="flow-port flow-port--in" aria-hidden="true"></i
+              ><i class="flow-port flow-port--out" aria-hidden="true"></i>
+            </button>
+            <button
+              type="button"
+              class="flow-node"
+              data-node="review"
+              data-status="idle"
+              aria-pressed="false"
+              aria-controls="flow-inspector"
+            >
+              <span class="flow-node-icon"
+                ><svg class="flow-icon" aria-hidden="true">
+                  <use href="#i-review" /></svg></span
+              ><strong data-node-title data-zh="审查助手" data-en="Reviewer"
+                >审查助手</strong
+              ><span class="flow-node-sub" data-node-sub>核对改动与检查</span
+              ><span class="flow-node-status" data-node-status>待接力</span
+              ><i class="flow-port flow-port--in" aria-hidden="true"></i
+              ><i class="flow-port flow-port--out" aria-hidden="true"></i>
+            </button>
+            <button
+              type="button"
+              class="flow-node flow-node--human"
+              data-node="human"
+              data-status="idle"
+              aria-pressed="false"
+              aria-controls="flow-inspector"
+            >
+              <span class="flow-node-icon"
+                ><svg class="flow-icon" aria-hidden="true">
+                  <use href="#i-human" /></svg></span
+              ><strong data-node-title data-zh="你来验收" data-en="Your review"
+                >你来验收</strong
+              ><span class="flow-node-sub" data-node-sub>最后一棒，交给你</span
+              ><span class="flow-node-status" data-node-status>人工确认</span
+              ><i class="flow-port flow-port--in" aria-hidden="true"></i>
+            </button>
+            <span class="flow-graph-caption"
+              ><span class="flow-caption-line" aria-hidden="true"></span
+              ><span
+                data-zh="点击任一节点，看看如何交接"
+                data-en="Select any node to follow the handoff"
+                >点击任一节点，看看如何交接</span
+              ></span
+            >
+          </div>
+          <div
+            class="flow-inspector"
+            id="flow-inspector"
+            data-inspector="brief"
+          >
+            <div class="flow-inspector-heading">
+              <span class="flow-inspector-kicker" data-inspector-kicker
+                >01 / 定义目标</span
+              ><strong data-inspector-title>先说清楚，什么算完成。</strong
+              ><span class="flow-inspector-type" data-inspector-type
+                >输入 → 规划</span
+              >
+            </div>
+            <p data-inspector-description>
+              输入需求、项目背景和验收条件，让下一位助手有据可依。
+            </p>
+            <div class="flow-inspector-handoff">
+              <span aria-hidden="true">↳</span
+              ><span data-inspector-handoff
+                >交接：标签筛选 · 空结果提示 · 手机布局</span
+              >
+            </div>
+            <div class="flow-acceptance" data-acceptance hidden>
+              <fieldset>
+                <legend
+                  class="flow-sr-only"
+                  data-zh="检查示例验收标准"
+                  data-en="Review the example acceptance criteria"
+                >
+                  检查示例验收标准
+                </legend>
+                <label
+                  ><input type="checkbox" data-criterion="filter" /><span
+                    data-zh="筛选逻辑"
+                    data-en="Filtering"
+                    >筛选逻辑</span
+                  ></label
+                ><label
+                  ><input type="checkbox" data-criterion="empty" /><span
+                    data-zh="空结果提示"
+                    data-en="Empty state"
+                    >空结果提示</span
+                  ></label
+                ><label
+                  ><input type="checkbox" data-criterion="mobile" /><span
+                    data-zh="手机布局"
+                    data-en="Mobile layout"
+                    >手机布局</span
+                  ></label
+                >
+              </fieldset>
+              <button type="button" class="flow-approve" data-approve disabled>
+                <svg class="flow-icon" aria-hidden="true">
+                  <use href="#i-check" /></svg
+                ><span data-zh="确认示例验收" data-en="Accept example"
+                  >确认示例验收</span
+                >
+              </button>
+            </div>
+          </div>
+          <div class="flow-demo-bottom">
+            <button type="button" class="flow-play" data-play>
+              <svg class="flow-icon" aria-hidden="true">
+                <use href="#i-play" /></svg
+              ><span data-play-label>播放协作示例</span></button
+            ><span
+              class="flow-run-label"
+              data-run-label
+              role="status"
+              aria-live="polite"
+              aria-atomic="true"
+              >示意数据 · 不执行代码</span
+            ><button
+              class="flow-reset"
+              type="button"
+              data-reset
+              aria-label="重置示例"
+              data-aria-zh="重置示例"
+              data-aria-en="Reset example"
+            >
+              <svg class="flow-icon" aria-hidden="true">
+                <use href="#i-reset" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <div class="flow-context-strip flow-wrap">
+        <span
+          class="flow-context-title"
+          data-zh="把工作的每一部分，连在一起。"
+          data-en="Bring every part of the work together."
+          >把工作的每一部分，连在一起。</span
+        >
+        <div>
+          <span
+            ><svg class="flow-icon" aria-hidden="true">
+              <use href="#i-group" /></svg
+            ><span data-zh="对话" data-en="Chat">对话</span></span
+          ><span
+            ><svg class="flow-icon" aria-hidden="true">
+              <use href="#i-file" /></svg
+            ><span data-zh="文件" data-en="Files">文件</span></span
+          ><span
+            ><svg class="flow-icon" aria-hidden="true">
+              <use href="#i-terminal" /></svg
+            ><span data-zh="终端" data-en="Terminal">终端</span></span
+          ><span
+            ><svg class="flow-icon" aria-hidden="true">
+              <use href="#i-git" /></svg
+            ><span>Git</span></span
+          ><span
+            ><svg class="flow-icon" aria-hidden="true">
+              <use href="#i-canvas" /></svg
+            ><span data-zh="画布与群组" data-en="Canvas & groups"
+              >画布与群组</span
+            ></span
+          >
+        </div>
+      </div>
+
+      <section
+        class="flow-story flow-wrap"
+        id="workflow"
+        aria-labelledby="story-title"
+        data-reveal
+      >
+        <div class="flow-section-heading">
+          <div>
+            <span class="flow-eyebrow flow-eyebrow--blue"
+              >01 / THE HANDOFF</span
+            >
+            <h2 id="story-title">
+              <span data-zh="不止是回答。" data-en="Beyond an answer."
+                >不止是回答。</span
+              ><br /><span
+                data-zh="让下一步，有人接。"
+                data-en="A clear next step."
+                >让下一步，有人接。</span
+              >
+            </h2>
+          </div>
+          <p
+            data-zh="把大任务拆成清楚的职责。谁来规划，谁来实现，谁来检查；走到关键一步，留给你做决定。"
+            data-en="Turn a large task into clear roles. Someone plans, someone builds, someone checks. At the decision point, you take the lead."
+          >
+            把大任务拆成清楚的职责。谁来规划，谁来实现，谁来检查；走到关键一步，留给你做决定。
+          </p>
+        </div>
+        <ol class="flow-story-steps">
+          <li>
+            <span class="flow-step-number"
+              >01<span aria-hidden="true">↗</span></span
+            >
+            <h3 data-zh="说出你想做的事" data-en="Define the goal">
+              说出你想做的事
+            </h3>
+            <p
+              data-zh="把需求、上下文和验收条件放到一起，给协作一个明确的起点。"
+              data-en="Bring the request, context and acceptance criteria together. Give the work a clear starting point."
+            >
+              把需求、上下文和验收条件放到一起，给协作一个明确的起点。
+            </p>
+            <span class="flow-step-art flow-step-art--input"
+              ><span aria-hidden="true">“</span
+              ><span
+                data-zh="我想让待办支持标签筛选…"
+                data-en="Add tag filtering to my to-do app…"
+                >我想让待办支持标签筛选…</span
+              ></span
+            >
+          </li>
+          <li>
+            <span class="flow-step-number"
+              >02<span aria-hidden="true">↗</span></span
+            >
+            <h3
+              data-zh="把计划交给合适的角色"
+              data-en="Give each role a next step"
+            >
+              把计划交给合适的角色
+            </h3>
+            <p
+              data-zh="在画布中连接节点，或在群组里 @ 成员，让职责和交接更清楚。"
+              data-en="Connect canvas nodes or mention bots in a group. Make responsibilities and handoffs explicit."
+            >
+              在画布中连接节点，或在群组里 @ 成员，让职责和交接更清楚。
+            </p>
+            <span class="flow-step-art flow-step-art--roles"
+              ><span data-zh="规划" data-en="Plan">规划</span
+              ><i aria-hidden="true">→</i
+              ><span data-zh="开发" data-en="Build">开发</span
+              ><i aria-hidden="true">→</i
+              ><span data-zh="审查" data-en="Review">审查</span></span
+            >
+          </li>
+          <li>
+            <span class="flow-step-number"
+              >03<span aria-hidden="true">↗</span></span
+            >
+            <h3
+              data-zh="看见执行，也能介入"
+              data-en="Follow the work. Step in."
+            >
+              看见执行，也能介入
+            </h3>
+            <p
+              data-zh="查看节点实录、任务进度与交付内容；需要调整时，补充要求或停止运行。"
+              data-en="Inspect node records, task progress and deliveries. Add direction or stop a run when needed."
+            >
+              查看节点实录、任务进度与交付内容；需要调整时，补充要求或停止运行。
+            </p>
+            <span class="flow-step-art flow-step-art--checks"
+              ><svg class="flow-icon" aria-hidden="true">
+                <use href="#i-check" /></svg
+              ><span
+                data-zh="改动与检查记录，一起交接"
+                data-en="Changes and checks travel together"
+                >改动与检查记录，一起交接</span
+              ></span
+            >
+          </li>
+          <li class="flow-story-human">
+            <span class="flow-step-number"
+              >04<span aria-hidden="true">✓</span></span
+            >
+            <h3 data-zh="最后，由你确认" data-en="You make the final call">
+              最后，由你确认
+            </h3>
+            <p
+              data-zh="检查结果，再明确批准。代码交付还需检查差异、验证并单独确认合并。"
+              data-en="Inspect the result, then approve it. Code deliveries still need a diff review, validation and an explicit merge."
+            >
+              检查结果，再明确批准。代码交付还需检查差异、验证并单独确认合并。
+            </p>
+            <span class="flow-step-art flow-step-art--human"
+              ><svg class="flow-icon" aria-hidden="true">
+                <use href="#i-human" /></svg
+              ><span
+                data-zh="人工确认，是流程的一部分"
+                data-en="Human approval is part of the flow"
+                >人工确认，是流程的一部分</span
+              ></span
+            >
+          </li>
+        </ol>
+      </section>
+
+      <section
+        class="flow-workspace-section"
+        id="workspace"
+        aria-labelledby="workspace-title"
+      >
+        <div class="flow-wrap flow-workspace" data-reveal>
+          <div class="flow-workspace-copy">
+            <span class="flow-eyebrow flow-eyebrow--blue"
+              >02 / THE WORKSPACE</span
+            >
+            <h2 id="workspace-title">
+              <span data-zh="协作不悬空，" data-en="Real work."
+                >协作不悬空，</span
+              ><br /><span data-zh="落在真实项目里。" data-en="One workspace."
+                >落在真实项目里。</span
+              >
+            </h2>
+            <p
+              class="flow-section-intro"
+              data-zh="从讨论需求到检查代码，在同一个本地工作台里，把事情接着做完。"
+              data-en="From discussing a request to inspecting the code, keep the work moving in one local workspace."
+            >
+              从讨论需求到检查代码，在同一个本地工作台里，把事情接着做完。
+            </p>
+            <dl class="flow-workspace-details">
+              <div>
+                <dt>
+                  <svg class="flow-icon" aria-hidden="true">
+                    <use href="#i-file" /></svg
+                  ><span
+                    data-zh="对话，与文件相连"
+                    data-en="Conversations meet files"
+                    >对话，与文件相连</span
+                  >
+                </dt>
+                <dd
+                  data-zh="围绕项目上下文阅读、修改与讨论。"
+                  data-en="Read, edit and discuss in the context of your project."
+                >
+                  围绕项目上下文阅读、修改与讨论。
+                </dd>
+              </div>
+              <div>
+                <dt>
+                  <svg class="flow-icon" aria-hidden="true">
+                    <use href="#i-terminal" /></svg
+                  ><span
+                    data-zh="需要命令，就打开终端"
+                    data-en="A real terminal, right here"
+                    >需要命令，就打开终端</span
+                  >
+                </dt>
+                <dd
+                  data-zh="在工作台里运行命令，查看真实输出。"
+                  data-en="Run commands and inspect their actual output."
+                >
+                  在工作台里运行命令，查看真实输出。
+                </dd>
+              </div>
+              <div>
+                <dt>
+                  <svg class="flow-icon" aria-hidden="true">
+                    <use href="#i-git" /></svg
+                  ><span
+                    data-zh="改了什么，Git 里看"
+                    data-en="See what changed with Git"
+                    >改了什么，Git 里看</span
+                  >
+                </dt>
+                <dd
+                  data-zh="检查差异和提交记录，再决定下一步。"
+                  data-en="Inspect diffs and commit history before the next step."
+                >
+                  检查差异和提交记录，再决定下一步。
+                </dd>
+              </div>
+            </dl>
+          </div>
+          <div class="flow-product-window" data-tabs>
+            <div class="flow-window-chrome">
+              <div class="flow-window-dots" aria-hidden="true">
+                <i></i><i></i><i></i>
+              </div>
+              <span
+                >pi-web-ui
+                <span
+                  class="flow-window-local"
+                  data-zh="/ 本地工作台"
+                  data-en="/ local workspace"
+                  >/ 本地工作台</span
+                ></span
+              ><span class="flow-window-connected"
+                ><i aria-hidden="true"></i
+                ><span data-zh="真实界面" data-en="Actual product"
+                  >真实界面</span
+                ></span
+              >
+            </div>
+            <div
+              class="flow-product-tabs"
+              role="tablist"
+              aria-label="工作台截图"
+              data-aria-zh="工作台截图"
+              data-aria-en="Workspace screenshots"
+            >
+              <button
+                type="button"
+                id="flow-tab-git"
+                class="is-active"
+                data-tab="git"
+                role="tab"
+                aria-selected="true"
+                aria-controls="flow-panel-git"
+              >
+                <svg class="flow-icon" aria-hidden="true">
+                  <use href="#i-git" /></svg
+                ><span data-zh="Git 变更" data-en="Git changes"
+                  >Git 变更</span
+                ></button
+              ><button
+                type="button"
+                id="flow-tab-terminal"
+                data-tab="terminal"
+                role="tab"
+                aria-selected="false"
+                aria-controls="flow-panel-terminal"
+                tabindex="-1"
+              >
+                <svg class="flow-icon" aria-hidden="true">
+                  <use href="#i-terminal" /></svg
+                ><span data-zh="真实终端" data-en="Terminal"
+                  >真实终端</span
+                ></button
+              ><span
+                class="flow-product-hint"
+                data-zh="点击图片查看大图 ↗"
+                data-en="Click image to enlarge ↗"
+                >点击图片查看大图 ↗</span
+              >
+            </div>
+            <figure
+              id="flow-panel-git"
+              role="tabpanel"
+              data-panel="git"
+              aria-labelledby="flow-tab-git"
+            >
+              <button
+                type="button"
+                class="flow-screenshot-button"
+                data-screenshot="git"
+                aria-label="放大 Git 工作台截图"
+                data-aria-zh="放大 Git 工作台截图"
+                data-aria-en="Enlarge the Git workspace screenshot"
+              >
+                <img
+                  src="../../../assets/git.jpeg"
+                  width="2000"
+                  height="1004"
+                  loading="lazy"
+                  alt="pi-web-ui 的真实 Git 界面：左侧提交历史，右侧提交信息与代码差异"
+                  data-alt-zh="pi-web-ui 的真实 Git 界面：左侧提交历史，右侧提交信息与代码差异"
+                  data-alt-en="The actual pi-web-ui Git interface, with commit history on the left and commit details and diffs on the right"
+                /><span class="flow-screenshot-expand"
+                  ><svg class="flow-icon" aria-hidden="true">
+                    <use href="#i-expand" /></svg
+                ></span>
+              </button>
+              <figcaption>
+                <span
+                  data-zh="每一处改动，都有迹可循。"
+                  data-en="Follow each change back to the code."
+                  >每一处改动，都有迹可循。</span
+                ><span
+                  data-zh="产品实拍 · Git 视图"
+                  data-en="Product screenshot · Git view"
+                  >产品实拍 · Git 视图</span
+                >
+              </figcaption>
+            </figure>
+            <figure
+              id="flow-panel-terminal"
+              role="tabpanel"
+              data-panel="terminal"
+              aria-labelledby="flow-tab-terminal"
+              hidden
+            >
+              <button
+                type="button"
+                class="flow-screenshot-button"
+                data-screenshot="terminal"
+                aria-label="放大终端工作台截图"
+                data-aria-zh="放大终端工作台截图"
+                data-aria-en="Enlarge the terminal workspace screenshot"
+              >
+                <img
+                  src="../../../assets/terminal.jpeg"
+                  width="2000"
+                  height="1004"
+                  loading="lazy"
+                  alt="pi-web-ui 的真实终端界面：左侧命令与会话列表，右侧项目目录下的终端"
+                  data-alt-zh="pi-web-ui 的真实终端界面：左侧命令与会话列表，右侧项目目录下的终端"
+                  data-alt-en="The actual pi-web-ui terminal, with commands and sessions on the left and a project shell on the right"
+                /><span class="flow-screenshot-expand"
+                  ><svg class="flow-icon" aria-hidden="true">
+                    <use href="#i-expand" /></svg
+                ></span>
+              </button>
+              <figcaption>
+                <span
+                  data-zh="真实命令，真实输出。"
+                  data-en="Real commands. Actual output."
+                  >真实命令，真实输出。</span
+                ><span
+                  data-zh="产品实拍 · 终端视图"
+                  data-en="Product screenshot · Terminal view"
+                  >产品实拍 · 终端视图</span
+                >
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="flow-learn flow-wrap"
+        id="learn"
+        aria-labelledby="learn-title"
+        data-reveal
+      >
+        <div class="flow-section-heading">
+          <div>
+            <span class="flow-eyebrow flow-eyebrow--blue"
+              >03 / YOUR FIRST FLOW</span
+            >
+            <h2
+              id="learn-title"
+              data-zh="从一次小协作开始。"
+              data-en="Start with a small collaboration."
+            >
+              从一次小协作开始。
+            </h2>
+          </div>
+          <p
+            data-zh="先配置一个能正常回复的模型，再跟着教程完成一次交接。把自己的工作方式，一步步搭出来。"
+            data-en="Configure a working model, then follow a tutorial through your first handoff. Build your own way of working, one step at a time."
+          >
+            先配置一个能正常回复的模型，再跟着教程完成一次交接。把自己的工作方式，一步步搭出来。
+          </p>
+        </div>
+        <a class="flow-guide" href="../../../docs.html#canvas-guide"
+          ><span class="flow-guide-number">01</span>
+          <div class="flow-guide-copy">
+            <span
+              class="flow-guide-meta"
+              data-zh="画布入门 / 固定步骤，可重复运行"
+              data-en="CANVAS / Repeatable steps"
+              >画布入门 / 固定步骤，可重复运行</span
+            >
+            <h3
+              data-zh="连起四个节点，跑通第一张画布"
+              data-en="Four nodes. Your first working canvas."
+            >
+              连起四个节点，跑通第一张画布
+            </h3>
+            <p
+              data-zh="输入 → 写作 → 人工审批 → 输出，一次学会流程交接。"
+              data-en="Input → writer → human approval → output. Learn by making a complete handoff."
+            >
+              输入 → 写作 → 人工审批 → 输出，一次学会流程交接。
+            </p>
+          </div>
+          <svg
+            class="flow-guide-illustration"
+            viewBox="0 0 220 70"
+            aria-hidden="true"
+          >
+            <path d="M35 35H185" stroke="#bbc8f4" stroke-width="2" />
+            <rect
+              x="7"
+              y="16"
+              width="38"
+              height="38"
+              rx="10"
+              fill="#eaf0ff"
+              stroke="#b5c6fc"
+            />
+            <rect x="64" y="16" width="38" height="38" rx="10" fill="#2e55e7" />
+            <rect
+              x="121"
+              y="16"
+              width="38"
+              height="38"
+              rx="10"
+              fill="#fff1ec"
+              stroke="#ecb3a2"
+            />
+            <rect
+              x="178"
+              y="16"
+              width="38"
+              height="38"
+              rx="10"
+              fill="#eaf4ef"
+              stroke="#b1d1c0"
+            />
+            <g
+              fill="none"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M20 35h12m-5-5 5 5-5 5" stroke="#2e55e7" />
+              <path d="m77 30-4 5 4 5m12-10 4 5-4 5" stroke="white" />
+              <circle cx="140" cy="30" r="4" stroke="#b56951" />
+              <path d="M133 43v-2a7 7 0 0 1 14 0v2" stroke="#b56951" />
+              <path d="m191 35 4 4 8-9" stroke="#398466" />
+            </g></svg
+          ><span class="flow-guide-arrow" aria-hidden="true">↗</span></a
+        >
+        <a class="flow-guide" href="../../../docs.html#groups-guide"
+          ><span class="flow-guide-number">02</span>
+          <div class="flow-guide-copy">
+            <span
+              class="flow-guide-meta"
+              data-zh="群组入门 / 明确分工，对话协作"
+              data-en="GROUPS / Clear roles, shared conversations"
+              >群组入门 / 明确分工，对话协作</span
+            >
+            <h3
+              data-zh="创建两位 Bot，完成一次协作"
+              data-en="Two bots. One shared task."
+            >
+              创建两位 Bot，完成一次协作
+            </h3>
+            <p
+              data-zh="让写作助手起草，审阅助手核对，在原对话继续修改。"
+              data-en="Let a writer draft and a reviewer check, then continue the original conversation."
+            >
+              让写作助手起草，审阅助手核对，在原对话继续修改。
+            </p>
+          </div>
+          <svg
+            class="flow-guide-illustration"
+            viewBox="0 0 220 70"
+            aria-hidden="true"
+          >
+            <path
+              d="m53 35 57-15 57 15-57 15z"
+              fill="none"
+              stroke="#bdc9e9"
+              stroke-dasharray="4 4"
+            />
+            <rect x="78" y="17" width="64" height="36" rx="18" fill="#edf1fb" />
+            <text
+              x="110"
+              y="42"
+              text-anchor="middle"
+              fill="#2e55e7"
+              font-family="system-ui"
+              font-size="21"
+            >
+              @
+            </text>
+            <circle cx="40" cy="35" r="19" fill="#2e55e7" />
+            <circle cx="180" cy="35" r="19" fill="#e7f1eb" />
+            <g fill="none" stroke-width="1.8" stroke-linecap="round">
+              <path d="m33 36 4-4 4 4 5-7M173 37l5 5 9-12" stroke="white" />
+              <path d="m173 35 5 5 9-12" stroke="#398466" />
+            </g></svg
+          ><span class="flow-guide-arrow" aria-hidden="true">↗</span></a
+        >
+      </section>
+
+      <section
+        class="flow-foundations flow-wrap"
+        aria-label="本地与开源"
+        data-aria-zh="本地与开源"
+        data-aria-en="Local and open source"
+        data-reveal
+      >
+        <div>
+          <span class="flow-foundation-index">[ LOCAL ]</span>
+          <h3 data-zh="在本机，就能组队。" data-en="A team, on your computer.">
+            在本机，就能组队。
+          </h3>
+          <p
+            data-zh="本机 Bot 与群组，无需单独部署 Hub。"
+            data-en="Local bots and groups need no separate Hub deployment."
+          >
+            本机 Bot 与群组，无需单独部署 Hub。
+          </p>
+        </div>
+        <div>
+          <span class="flow-foundation-index">[ CHOICE ]</span>
+          <h3
+            data-zh="模型与引擎，自己选。"
+            data-en="Your models. Your engines."
+          >
+            模型与引擎，自己选。
+          </h3>
+          <p
+            data-zh="先配置可用模型；CLI 引擎需安装并登录。"
+            data-en="Configure a working model; CLI engines need installation and authentication."
+          >
+            先配置可用模型；CLI 引擎需安装并登录。
+          </p>
+        </div>
+        <div>
+          <span class="flow-foundation-index">[ OPEN SOURCE ]</span>
+          <h3
+            data-zh="源代码，开放可查。"
+            data-en="Open code. Room to explore."
+          >
+            源代码，开放可查。
+          </h3>
+          <p>
+            <a href="https://github.com/xing-shuyin/pi-web-ui"
+              ><span
+                data-zh="阅读源码，按需扩展你的工作台"
+                data-en="Read the source and extend your workspace"
+                >阅读源码，按需扩展你的工作台</span
+              ><span aria-hidden="true"> ↗</span></a
+            >
+          </p>
+        </div>
+      </section>
+
+      <section
+        class="flow-install-section"
+        id="install"
+        aria-labelledby="install-title"
+      >
+        <div class="flow-wrap flow-install" data-reveal>
+          <div>
+            <span class="flow-eyebrow">YOUR NEXT IDEA STARTS HERE</span>
+            <h2 id="install-title">
+              <span data-zh="下一次灵感，" data-en="Your next idea."
+                >下一次灵感，</span
+              ><br /><span data-zh="让它流动起来。" data-en="Set it in motion."
+                >让它流动起来。</span
+              >
+            </h2>
+            <p
+              data-zh="在你的电脑上，打开自己的 AI 编码工作台。"
+              data-en="Open your own AI coding workspace, on your computer."
+            >
+              在你的电脑上，打开自己的 AI 编码工作台。
+            </p>
+          </div>
+          <div class="flow-install-right">
+            <div class="flow-install-command">
+              <div class="flow-command-heading">
+                <span
+                  ><svg class="flow-icon" aria-hidden="true">
+                    <use href="#i-terminal" /></svg
+                  ><span data-zh="安装并启动" data-en="Install & launch"
+                    >安装并启动</span
+                  ></span
+                ><span data-version></span>
+              </div>
+              <div class="flow-command-line">
+                <code>npm i -g pi-web-ui &amp;&amp; pi-web-ui</code
+                ><button
+                  type="button"
+                  data-copy="npm i -g pi-web-ui && pi-web-ui"
+                  aria-label="复制安装命令"
+                  data-aria-zh="复制安装命令"
+                  data-aria-en="Copy install command"
+                >
+                  <svg class="flow-icon" aria-hidden="true">
+                    <use href="#i-copy" />
+                  </svg>
+                </button>
+              </div>
+              <p
+                data-zh="需要 Node.js 与 npm。启动后，按文档配置模型服务商。"
+                data-en="Requires Node.js and npm. Configure a model provider after launch."
+              >
+                需要 Node.js 与 npm。启动后，按文档配置模型服务商。
+              </p>
+            </div>
+            <div class="flow-install-links">
+              <a href="../../../docs.html#installation"
+                ><span
+                  data-zh="查看完整安装指南"
+                  data-en="Full installation guide"
+                  >查看完整安装指南</span
+                ><svg class="flow-icon" aria-hidden="true">
+                  <use href="#i-arrow" /></svg></a
+              ><a
+                href="https://github.com/xing-shuyin/pi-web-ui/releases/latest"
+                ><span data-zh="版本与更新" data-en="Releases">版本与更新</span
+                ><span aria-hidden="true">↗</span></a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="flow-footer flow-wrap">
+      <a class="flow-brand" href="#top"
+        ><span class="flow-brand-mark" aria-hidden="true">π</span
+        ><span>pi-web-ui<span class="flow-brand-dot">.</span></span></a
+      >
+      <p
+        data-zh="让想法有去处，让协作有回响。"
+        data-en="A place for ideas. A way to work together."
+      >
+        让想法有去处，让协作有回响。
+      </p>
+      <nav
+        aria-label="页脚导航"
+        data-aria-zh="页脚导航"
+        data-aria-en="Footer navigation"
+      >
+        <a href="../../../docs.html#overview" data-zh="文档" data-en="Docs"
+          >文档</a
+        ><a href="https://github.com/xing-shuyin/pi-web-ui">GitHub ↗</a
+        ><a href="#main" data-zh="回到顶部 ↑" data-en="Back to top ↑"
+          >回到顶部 ↑</a
+        >
+      </nav>
+    </footer>
+
+    <dialog class="flow-image-dialog" aria-labelledby="flow-image-caption">
+      <div class="flow-dialog-top">
+        <p id="flow-image-caption" data-dialog-caption></p>
+        <button
+          type="button"
+          data-dialog-close
+          aria-label="关闭大图"
+          data-aria-zh="关闭大图"
+          data-aria-en="Close screenshot"
+        >
+          ×
+        </button>
+      </div>
+      <div class="flow-dialog-image"><img data-dialog-image alt="" /></div>
+      <p
+        class="flow-dialog-tip"
+        data-zh="按 Esc 或点击背景关闭 · 小屏可横向滚动查看细节"
+        data-en="Press Esc or click the backdrop to close · Scroll horizontally on small screens"
+      >
+        按 Esc 或点击背景关闭 · 小屏可横向滚动查看细节
+      </p>
+    </dialog>
+    <noscript
+      ><p class="flow-noscript">
+        请启用 JavaScript 体验语言切换和协作示例。文档与安装链接仍可使用。 /
+        Enable JavaScript for language switching and the interactive preview.
+        Documentation and installation links remain available.
+      </p></noscript
+    >
+  </body>
+</html>

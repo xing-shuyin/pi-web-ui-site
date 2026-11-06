@@ -11,20 +11,35 @@ export const ch19 = {
   summaryEn:
     "Find, install and manage plugins according to their permissions and dependencies.",
   contentZh: `
-<h2 id="why-plugins-matter">选择插件</h2>
-<p>插件可以增加工具、设置、界面入口和外部集成。在插件管理中查看来源、说明、系统支持、权限与依赖，再按任务选择。仓库目录或市场条目存在，不代表当前安装已启用；同类插件的工具名和操作也可能不同。</p>
-<h2 id="top-featured-plugins">按任务配置</h2>
-<p>代码编辑可查看 <code>vscode-editor</code>，数据库操作可查看 <code>db-client</code>，远程文件传输可查看 <code>sftp</code>。浏览器、桌面自动化需要本机环境或辅助进程配合，微信通道按说明连接和配对。完成配置后，用小任务验证连接与权限。</p>
-<h2 id="install-and-manage-plugins">安装与维护</h2>
-<p>安装或启用所需条目，按提示重载、授权并填写连接参数，再确认工具和入口出现。排错时分别核对安装状态、启用状态和外部连接，查看插件诊断及日志。</p>
-<p>升级前检查配置与依赖变更；不再使用时禁用或卸载，并整理外部进程和凭据。宿主会清理登记的资源，自建资源由插件负责。备份必要配置，公开反馈和共享预设中移除密钥。</p>
+<h2 id="why-plugins-matter">按任务选择可信插件</h2>
+<p>插件可以增加工具、设置、界面入口和外部集成。在<strong>设置 → 界面插件</strong>查看市场与已安装列表，先读来源、系统支持、依赖与权限，再决定安装。目录里有条目不代表已经安装或启用。</p>
+<p>插件运行的服务端代码与浏览器代码具有不同能力；声明权限不等于所有行为都会逐项弹窗。先在练习项目用小任务测试，不要把插件市场当作代码审计保证。</p>
+<h2 id="top-featured-plugins">用一个明确需求选择扩展</h2>
+<div class="doc-table-wrap"><table><thead><tr><th>需求</th><th>可查看的插件</th><th>先核对</th></tr></thead><tbody><tr><td>编辑器集成</td><td><code>vscode-editor</code></td><td>支持的平台、编辑器连接方式和项目路径</td></tr><tr><td>数据库操作</td><td><code>db-client</code></td><td>驱动、连接参数和账号权限，先试只读查询</td></tr><tr><td>远程文件传输</td><td><code>sftp</code></td><td>远端身份、路径和传输依赖，先传练习文件</td></tr></tbody></table></div>
+<p>浏览器、桌面自动化或消息通道可能还需辅助进程、扩展、登录或配对；按该插件当前说明配置，不能套用同类插件的工具名。只安装本次任务需要的扩展。</p>
+<h2 id="install-and-manage-plugins">完成安装、授权与验证</h2>
+<ol><li>打开<strong>设置 → 界面插件 → 市场</strong>，选择安装或更新，核对仓库来源。</li><li>确认安装授权后观察后台日志。安装器需要访问 GitHub；拒绝或授权超时不会开始安装。</li><li>成功后会重新扫描插件。在<strong>已安装</strong>列表确认启用状态，填写所需配置；按提示处理重载。</li><li>确认预期入口和工具出现，再运行一个范围小的测试。可从已安装列表查看目录并撤销相关能力授权。</li></ol>
+<pre><code class="language-text">检查刚启用的数据库插件暴露了哪些工具及连接状态。
+先只读列出可用数据库，不创建、更新或删除记录；缺少配置时报告具体字段，不猜凭据。</code></pre>
+<p>界面自定义安装来源使用 <code>owner/repo[/subdir][#ref]</code>。本地路径通过 CLI 安装；不要把 npm 包名当作该入口支持的来源。托管模式 <code>PI_WEB_MANAGED=1</code> 禁止网页安装与更新。</p>
+<p>记住安装授权只对应安装器访问 GitHub 的网络权限，不等于授予插件全部能力。普通声明权限在首次激活时可能是事后通知；DOM 完全访问另有独立同意入口。</p>
+<ul><li><strong>安装失败：</strong>看后台日志，检查仓库格式、ref、网络和托管限制。</li><li><strong>已安装但没入口：</strong>检查启用、重载、依赖、平台支持与工具预设过滤。</li><li><strong>连接失败：</strong>检查插件自己的账号、服务与配置，不要重复安装掩盖认证错误。</li><li><strong>停用后仍有外部进程：</strong>宿主清理已登记资源，自建或外部资源仍需按插件说明处理。</li></ul>
+<p>升级前备份必要配置并阅读变更，反馈问题时移除凭据。要自己开发插件，继续阅读<a href="#plugin-sdk-and-deployment">插件 SDK 与部署</a>。</p>
 `,
   contentEn: `
-<h2 id="why-plugins-matter">Choose plugins</h2>
-<p>Plugins add tools, settings, interface entries and integrations. Review source, platform support, permissions and dependencies in plugin management. Repository or marketplace presence does not imply enablement; similar plugins may use different tools.</p>
-<h2 id="top-featured-plugins">Configure by task</h2>
-<p>Consider <code>vscode-editor</code> for editing, <code>db-client</code> for databases and <code>sftp</code> for file transfer. Browser and desktop automation require local support; follow connection and pairing instructions for WeChat. Verify permissions with a small task.</p>
-<h2 id="install-and-manage-plugins">Install and maintain</h2>
-<p>Install or enable, reload, grant permissions and configure connections as prompted. Confirm entries and tools appear. Diagnose installation, enablement and connectivity separately using diagnostics and logs. Review changes before upgrading. Disable unused plugins and review external processes and credentials. The host cleans registered resources; plugins handle custom resources. Back up configuration without exposing keys.</p>
+<h2 id="why-plugins-matter">Choose trusted plugins for a task</h2>
+<p>Plugins add tools, settings, interface entries, and integrations. Browse marketplace and installed lists under <strong>Settings → UI plugins</strong>. Review source, platform support, dependencies, and permissions before installing. A catalog entry does not imply installation or enablement.</p>
+<p>Server-side and browser-side plugin code have different capabilities. Declared permissions do not mean every behavior prompts individually. Test a small task in a practice project; the marketplace is not a guarantee of code review.</p>
+<h2 id="top-featured-plugins">Choose an extension for a specific need</h2>
+<div class="doc-table-wrap"><table><thead><tr><th>Need</th><th>Plugin to inspect</th><th>Check first</th></tr></thead><tbody><tr><td>Editor integration</td><td><code>vscode-editor</code></td><td>Platform support, editor connection, and project path</td></tr><tr><td>Database work</td><td><code>db-client</code></td><td>Driver, connection settings, and account permissions; start read-only</td></tr><tr><td>Remote file transfer</td><td><code>sftp</code></td><td>Remote identity, paths, and dependencies; start with a practice file</td></tr></tbody></table></div>
+<p>Browser or desktop automation and messaging channels may require helper processes, extensions, login, or pairing. Follow the specific plugin's current instructions rather than reusing another plugin's tool names. Install only what the task needs.</p>
+<h2 id="install-and-manage-plugins">Install, authorize, and verify</h2>
+<ol><li>Open <strong>Settings → UI plugins → Marketplace</strong>, choose install or update, and verify the repository source.</li><li>Confirm installation authorization and inspect background logs. The installer needs GitHub access; rejection or authorization timeout prevents installation.</li><li>Success triggers a rescan. Check enablement in <strong>Installed</strong>, supply required settings, and reload if prompted.</li><li>Verify expected entries and tools, then test a small operation. The installed list also exposes directories and capability-permission revocation.</li></ol>
+<pre><code class="language-text">Inspect tools and connection status exposed by the newly enabled database plugin.
+List available databases read-only. Do not create, update, or delete records. Report missing configuration fields without guessing credentials.</code></pre>
+<p>Custom UI installation sources use <code>owner/repo[/subdir][#ref]</code>. Install local paths through the CLI; npm package names are not supported sources for this entry. Managed mode <code>PI_WEB_MANAGED=1</code> disables web installation and updates.</p>
+<p>Remembering installation authorization grants the installer's GitHub network access, not every plugin capability. Ordinary declared permissions may produce a notification after first activation. Full DOM access has a separate consent gate.</p>
+<ul><li><strong>Installation fails:</strong> inspect logs, repository syntax, ref, network, and managed-mode restrictions.</li><li><strong>Installed but absent:</strong> check enablement, reload, dependencies, platform, and tool-preset filtering.</li><li><strong>Connection fails:</strong> inspect the plugin's own account, service, and settings rather than reinstalling over an authentication error.</li><li><strong>External process survives disablement:</strong> the host cleans registered resources; follow plugin instructions for custom or external resources.</li></ul>
+<p>Back up needed settings and review changes before updating. Remove credentials from issue reports. For development, continue with <a href="#plugin-sdk-and-deployment">Plugin SDK &amp; Deployment</a>.</p>
 `,
 };

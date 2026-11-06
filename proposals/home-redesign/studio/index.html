@@ -1,0 +1,931 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f8f7f2" />
+    <meta
+      name="description"
+      content="pi-web-ui，本地运行的开源 AI 编程工作台。把对话、文件、终端、Git 和智能体协作，放进你的创作日常。"
+    />
+    <title>pi-web-ui — 把想法，做成作品。</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23282a26'/%3E%3Cpath d='M16 22h32M24 22v23m17-23v23' fill='none' stroke='%23e7efad' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="../shared.css" />
+    <link rel="stylesheet" href="studio.css" />
+    <script type="module" src="../shared.js"></script>
+    <script type="module" src="studio.js"></script>
+  </head>
+  <body data-variant="studio">
+    <svg
+      class="s-icon-library"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <defs>
+        <symbol id="s-arrow-up-right" viewBox="0 0 24 24">
+          <path d="M5 19 19 5M5 5h14v14" />
+        </symbol>
+        <symbol id="s-arrow-right" viewBox="0 0 24 24">
+          <path d="M4 12h16m-6-6 6 6-6 6" />
+        </symbol>
+        <symbol id="s-arrow-down" viewBox="0 0 24 24">
+          <path d="M12 4v16m-6-6 6 6 6-6" />
+        </symbol>
+        <symbol id="s-git" viewBox="0 0 24 24">
+          <circle cx="6" cy="5" r="2.5" />
+          <circle cx="18" cy="6" r="2.5" />
+          <circle cx="6" cy="19" r="2.5" />
+          <path d="M6 7.5v9m12-8v1a5 5 0 0 1-5 5H6" />
+        </symbol>
+        <symbol id="s-terminal" viewBox="0 0 24 24">
+          <path d="m5 6 6 6-6 6m9 0h6" />
+        </symbol>
+        <symbol id="s-expand" viewBox="0 0 24 24">
+          <path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5" />
+        </symbol>
+        <symbol id="s-copy" viewBox="0 0 24 24">
+          <rect x="8" y="8" width="12" height="13" rx="2" />
+          <path d="M15 8V3H3v13h5" />
+        </symbol>
+        <symbol id="s-close" viewBox="0 0 24 24">
+          <path d="m6 6 12 12M6 18 18 6" />
+        </symbol>
+        <symbol id="s-check" viewBox="0 0 24 24">
+          <path d="m5 12 4 4L19 6" />
+        </symbol>
+        <symbol id="s-sliders" viewBox="0 0 24 24">
+          <path d="M4 7h4m5 0h7M4 17h9m5 0h2" />
+          <circle cx="10.5" cy="7" r="2.5" />
+          <circle cx="15.5" cy="17" r="2.5" />
+        </symbol>
+        <symbol id="s-plug" viewBox="0 0 24 24">
+          <path d="M8 3v5m8-5v5M6 8h12v3a6 6 0 0 1-12 0V8Zm6 9v4" />
+        </symbol>
+        <symbol id="s-files" viewBox="0 0 24 24">
+          <path d="M8 3h8l4 4v14H8V3Zm8 0v5h4M4 7v14m8-9h4m-4 4h4" />
+        </symbol>
+      </defs>
+    </svg>
+
+    <a
+      class="s-skip-link"
+      href="#main"
+      data-zh="跳到正文"
+      data-en="Skip to content"
+      >跳到正文</a
+    >
+
+    <header class="s-header" id="top">
+      <div class="s-shell s-header-inner">
+        <a
+          class="s-brand"
+          href="#top"
+          aria-label="pi-web-ui 首页"
+          data-studio-label-zh="pi-web-ui 首页"
+          data-studio-label-en="pi-web-ui home"
+        >
+          <svg
+            class="s-brand-mark"
+            viewBox="0 0 36 36"
+            fill="none"
+            aria-hidden="true"
+          >
+            <rect width="36" height="36" rx="10" fill="currentColor" />
+            <path
+              d="M9 12h18M13 12v13m10-13v13"
+              stroke="#e7efad"
+              stroke-width="2.7"
+              stroke-linecap="round"
+            />
+          </svg>
+          <span>pi-web-ui<span class="s-brand-period">.</span></span>
+        </a>
+        <nav
+          class="s-desktop-nav"
+          aria-label="主导航"
+          data-studio-label-zh="主导航"
+          data-studio-label-en="Main navigation"
+        >
+          <a href="#workspace" data-zh="工作空间" data-en="Workspace"
+            >工作空间</a
+          >
+          <a href="#collaboration" data-zh="协作方式" data-en="Collaboration"
+            >协作方式</a
+          >
+          <a
+            href="../../../docs.html#overview"
+            data-zh="使用文档"
+            data-en="Docs"
+            >使用文档</a
+          >
+          <a href="https://github.com/xing-shuyin/pi-web-ui"
+            >GitHub
+            <svg class="s-icon s-icon-small" aria-hidden="true">
+              <use href="#s-arrow-up-right" /></svg
+          ></a>
+        </nav>
+        <div class="s-header-actions">
+          <button
+            class="s-language-button"
+            type="button"
+            data-language-toggle
+            aria-label="Switch to English"
+          >
+            EN
+          </button>
+          <a class="s-header-cta" href="#install"
+            ><span data-zh="开始创作" data-en="Start making">开始创作</span
+            ><svg class="s-icon s-icon-small" aria-hidden="true">
+              <use href="#s-arrow-up-right" /></svg
+          ></a>
+          <button
+            class="s-menu-button"
+            type="button"
+            data-menu-toggle
+            aria-controls="mobile-nav"
+            aria-expanded="false"
+            aria-label="打开或关闭导航"
+            data-studio-label-zh="打开或关闭导航"
+            data-studio-label-en="Open or close navigation"
+          >
+            <span></span><span></span>
+          </button>
+        </div>
+      </div>
+      <nav
+        class="s-mobile-nav"
+        id="mobile-nav"
+        hidden
+        aria-label="手机导航"
+        data-studio-label-zh="手机导航"
+        data-studio-label-en="Mobile navigation"
+      >
+        <a href="#workspace"
+          ><span data-zh="工作空间" data-en="Workspace">工作空间</span
+          ><span aria-hidden="true">01</span></a
+        >
+        <a href="#collaboration"
+          ><span data-zh="协作方式" data-en="Collaboration">协作方式</span
+          ><span aria-hidden="true">02</span></a
+        >
+        <a href="../../../docs.html#overview"
+          ><span data-zh="使用文档" data-en="Documentation">使用文档</span
+          ><svg class="s-icon" aria-hidden="true">
+            <use href="#s-arrow-up-right" /></svg
+        ></a>
+        <a href="https://github.com/xing-shuyin/pi-web-ui"
+          >GitHub<svg class="s-icon" aria-hidden="true">
+            <use href="#s-arrow-up-right" /></svg
+        ></a>
+        <a href="#install" class="s-mobile-install"
+          ><span data-zh="安装，开始创作" data-en="Install & start making"
+            >安装，开始创作</span
+          ><svg class="s-icon" aria-hidden="true">
+            <use href="#s-arrow-down" /></svg
+        ></a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="s-hero s-shell" aria-labelledby="s-hero-title">
+        <div class="s-hero-kicker">
+          <p class="s-eyebrow">
+            <span class="s-live-dot" aria-hidden="true"></span
+            ><span
+              data-zh="本地运行 · 开源 · AI 编程工作台"
+              data-en="LOCAL · OPEN SOURCE · AI CODING WORKSPACE"
+              >本地运行 · 开源 · AI 编程工作台</span
+            >
+          </p>
+          <a
+            class="s-version"
+            href="https://github.com/xing-shuyin/pi-web-ui/releases/latest"
+            ><span data-version>最新版本</span
+            ><svg class="s-icon s-icon-small" aria-hidden="true">
+              <use href="#s-arrow-up-right" /></svg
+          ></a>
+        </div>
+        <div class="s-hero-grid">
+          <div class="s-hero-main" data-reveal>
+            <h1 id="s-hero-title">
+              <span data-zh="把想法，" data-en="Good ideas.">把想法，</span
+              ><span
+                class="s-title-last"
+                data-zh="做成作品。"
+                data-en="Made real."
+                >做成作品。</span
+              >
+            </h1>
+            <p
+              class="s-hero-description"
+              data-zh="从一句想法，到手上的项目。把对话、文件、终端与 Git 放在一起，让创作顺着思路发生。"
+              data-en="From a first thought to a project in your hands. Bring conversations, files, a terminal and Git together, and follow the work where it leads."
+            >
+              从一句想法，到手上的项目。把对话、文件、终端与 Git
+              放在一起，让创作顺着思路发生。
+            </p>
+            <div class="s-hero-actions">
+              <a class="s-button s-button-dark" href="#install"
+                ><span data-zh="安装 pi-web-ui" data-en="Install pi-web-ui"
+                  >安装 pi-web-ui</span
+                ><svg class="s-icon" aria-hidden="true">
+                  <use href="#s-arrow-down" /></svg
+              ></a>
+              <a class="s-text-link" href="../../../docs.html#overview"
+                ><span data-zh="先认识一下" data-en="Take a look around"
+                  >先认识一下</span
+                ><svg class="s-icon s-icon-small" aria-hidden="true">
+                  <use href="#s-arrow-up-right" /></svg
+              ></a>
+            </div>
+          </div>
+          <aside class="s-hero-aside" data-reveal>
+            <div class="s-studio-sketch" aria-hidden="true">
+              <span class="s-sketch-coordinate">IDEA → WORK</span>
+              <svg viewBox="0 0 300 210" fill="none">
+                <path
+                  d="M29 111c-9-45 19-80 62-78 47 2 67 40 53 79-12 35-61 51-91 27-32-25-30-62-8-88"
+                  stroke="currentColor"
+                  stroke-width="1.4"
+                />
+                <path
+                  d="m75 78 13-13 13 13-13 13-13-13Zm-9 30h45m-37 8h28"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                />
+                <path
+                  d="M125 87c43-23 68-4 60 19-5 16-28 22-27 2 2-28 52-24 68 1m-12-1 15 6 1-16"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="m193 42 78 12-20 126-78-12 20-126Z"
+                  fill="#e7efad"
+                  stroke="currentColor"
+                  stroke-width="1.4"
+                />
+                <path
+                  d="m202 65 44 7m-46 6 44 7m-46 6 24 4m-26 7 40 6m-43 10 44 7m-46 7 30 4"
+                  stroke="currentColor"
+                  stroke-width="1.3"
+                />
+                <path
+                  d="m233 142 7 7 15-15"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <circle cx="125" cy="157" r="4" fill="currentColor" />
+                <path
+                  d="m124 168-5 17m11-12 10 12"
+                  stroke="currentColor"
+                  stroke-width="1.2"
+                />
+                <path
+                  d="M22 181h77m-77 5h43M272 23v14m-7-7h14"
+                  stroke="currentColor"
+                  stroke-width="1.2"
+                />
+              </svg>
+              <span
+                class="s-sketch-caption"
+                data-zh="一点想法，一点动手。"
+                data-en="A little thought. A little making."
+                >一点想法，一点动手。</span
+              >
+            </div>
+            <p
+              class="s-aside-copy"
+              data-zh="你带来想法。&#10;这里，留给动手的你。"
+              data-en="You bring the idea.&#10;Here’s room to make it."
+            >
+              你带来想法。 这里，留给动手的你。
+            </p>
+            <span class="s-studio-edition">THE MAKER’S DESK / № 001</span>
+          </aside>
+        </div>
+      </section>
+
+      <section
+        class="s-workspace s-shell"
+        id="workspace"
+        data-tabs
+        aria-labelledby="s-workspace-title"
+      >
+        <div class="s-section-topline">
+          <p class="s-section-label"><span>01 /</span> THE WORKSPACE</p>
+          <span
+            class="s-quiet-note"
+            data-zh="熟悉的工具，终于在一起。"
+            data-en="Familiar tools. A shared home."
+            >熟悉的工具，终于在一起。</span
+          >
+        </div>
+        <div class="s-workspace-heading">
+          <h2
+            id="s-workspace-title"
+            data-zh="从第一行，到每一次提交。"
+            data-en="From the first line to every commit."
+          >
+            从第一行，到每一次提交。
+          </h2>
+          <div
+            class="s-tabs"
+            role="tablist"
+            aria-label="产品界面"
+            data-studio-label-zh="产品界面"
+            data-studio-label-en="Product views"
+          >
+            <button
+              class="s-tab is-active"
+              type="button"
+              role="tab"
+              id="s-tab-git"
+              data-tab="git"
+              aria-controls="s-panel-git"
+              aria-selected="true"
+              tabindex="0"
+            >
+              <svg class="s-icon" aria-hidden="true"><use href="#s-git" /></svg
+              ><span data-zh="Git · 看清改动" data-en="Git · Review changes"
+                >Git · 看清改动</span
+              >
+            </button>
+            <button
+              class="s-tab"
+              type="button"
+              role="tab"
+              id="s-tab-terminal"
+              data-tab="terminal"
+              aria-controls="s-panel-terminal"
+              aria-selected="false"
+              tabindex="-1"
+            >
+              <svg class="s-icon" aria-hidden="true">
+                <use href="#s-terminal" /></svg
+              ><span data-zh="终端 · 动手执行" data-en="Terminal · Get to work"
+                >终端 · 动手执行</span
+              >
+            </button>
+          </div>
+        </div>
+        <div
+          class="s-product-panel is-active"
+          id="s-panel-git"
+          data-panel="git"
+          role="tabpanel"
+          aria-labelledby="s-tab-git"
+          tabindex="0"
+        >
+          <figure class="s-product-figure">
+            <div class="s-media-mat">
+              <div class="s-product-window">
+                <div class="s-window-toolbar">
+                  <span class="s-window-dots" aria-hidden="true"
+                    ><i></i><i></i><i></i></span
+                  ><span class="s-window-location"
+                    >pi-web-ui <span>/</span> git</span
+                  ><button
+                    class="s-zoom-button"
+                    type="button"
+                    data-studio-open-media
+                    data-studio-media-src="../../../assets/git.jpeg"
+                    data-studio-name-zh="Git · 差异与提交记录"
+                    data-studio-name-en="Git · Changes and commit history"
+                    aria-haspopup="dialog"
+                  >
+                    <span data-zh="放大界面" data-en="Enlarge view"
+                      >放大界面</span
+                    ><svg class="s-icon s-icon-small" aria-hidden="true">
+                      <use href="#s-expand" />
+                    </svg>
+                  </button>
+                </div>
+                <img
+                  class="s-product-screenshot"
+                  src="../../../assets/git.jpeg"
+                  width="2434"
+                  height="1222"
+                  alt="pi-web-ui 的真实 Git 界面，左侧为提交记录，右侧为提交详情和代码差异。"
+                  data-studio-alt-zh="pi-web-ui 的真实 Git 界面，左侧为提交记录，右侧为提交详情和代码差异。"
+                  data-studio-alt-en="The actual pi-web-ui Git view, with commit history on the left and commit details and code changes on the right."
+                  fetchpriority="high"
+                />
+              </div>
+            </div>
+            <figcaption class="s-product-caption">
+              <span class="s-caption-number">01 — GIT</span>
+              <div>
+                <h3
+                  data-zh="每一处改动，都看得清。"
+                  data-en="See what changed, and why."
+                >
+                  每一处改动，都看得清。
+                </h3>
+                <p
+                  data-zh="查看差异、回顾提交，在你工作的地方检查代码。"
+                  data-en="Inspect diffs and revisit commits, right where you work."
+                >
+                  查看差异、回顾提交，在你工作的地方检查代码。
+                </p>
+              </div>
+              <span class="s-authentic-label"
+                ><span aria-hidden="true">↳</span
+                ><span data-zh="真实产品界面" data-en="Actual product interface"
+                  >真实产品界面</span
+                ></span
+              >
+            </figcaption>
+          </figure>
+        </div>
+        <div
+          class="s-product-panel"
+          id="s-panel-terminal"
+          data-panel="terminal"
+          role="tabpanel"
+          aria-labelledby="s-tab-terminal"
+          tabindex="0"
+          hidden
+        >
+          <figure class="s-product-figure">
+            <div class="s-media-mat">
+              <div class="s-product-window">
+                <div class="s-window-toolbar">
+                  <span class="s-window-dots" aria-hidden="true"
+                    ><i></i><i></i><i></i></span
+                  ><span class="s-window-location"
+                    >pi-web-ui <span>/</span> terminal</span
+                  ><button
+                    class="s-zoom-button"
+                    type="button"
+                    data-studio-open-media
+                    data-studio-media-src="../../../assets/terminal.jpeg"
+                    data-studio-name-zh="终端 · 真实的本机 Shell"
+                    data-studio-name-en="Terminal · Your real local shell"
+                    aria-haspopup="dialog"
+                  >
+                    <span data-zh="放大界面" data-en="Enlarge view"
+                      >放大界面</span
+                    ><svg class="s-icon s-icon-small" aria-hidden="true">
+                      <use href="#s-expand" />
+                    </svg>
+                  </button>
+                </div>
+                <img
+                  class="s-product-screenshot"
+                  src="../../../assets/terminal.jpeg"
+                  width="2434"
+                  height="1222"
+                  alt="pi-web-ui 的真实终端界面，包含命令快捷入口、终端列表与本机 Shell。"
+                  data-studio-alt-zh="pi-web-ui 的真实终端界面，包含命令快捷入口、终端列表与本机 Shell。"
+                  data-studio-alt-en="The actual pi-web-ui terminal, showing command shortcuts, a terminal list and a real local shell."
+                  loading="lazy"
+                />
+              </div>
+            </div>
+            <figcaption class="s-product-caption">
+              <span class="s-caption-number">02 — TERMINAL</span>
+              <div>
+                <h3
+                  data-zh="想好了，就在这里运行。"
+                  data-en="Ready? Run it right here."
+                >
+                  想好了，就在这里运行。
+                </h3>
+                <p
+                  data-zh="在真实终端中执行命令、启动项目，直接查看输出。"
+                  data-en="Run commands, start your project and read the output in a real terminal."
+                >
+                  在真实终端中执行命令、启动项目，直接查看输出。
+                </p>
+              </div>
+              <span class="s-authentic-label"
+                ><span aria-hidden="true">↳</span
+                ><span data-zh="真实产品界面" data-en="Actual product interface"
+                  >真实产品界面</span
+                ></span
+              >
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section
+        class="s-collaboration s-shell"
+        id="collaboration"
+        aria-labelledby="s-collaboration-title"
+      >
+        <div class="s-collaboration-intro" data-reveal>
+          <div>
+            <p class="s-section-label"><span>02 /</span> BETTER, TOGETHER</p>
+            <h2 id="s-collaboration-title">
+              <span data-zh="一个人起步，" data-en="Start on your own."
+                >一个人起步，</span
+              ><span data-zh="让想法接力生长。" data-en="Make room for more."
+                >让想法接力生长。</span
+              >
+            </h2>
+          </div>
+          <div class="s-collaboration-copy">
+            <span class="s-asterisk" aria-hidden="true">✳</span>
+            <p
+              data-zh="步骤明确，用画布连接。需要分工，让 Bot 在群组里接力。本机就能创建 Bot 和群组，无需另行部署 Hub。"
+              data-en="Connect repeatable steps on a canvas. Share open-ended work with bots in a group. Create local bots and groups without deploying a separate Hub."
+            >
+              步骤明确，用画布连接。需要分工，让 Bot 在群组里接力。本机就能创建
+              Bot 和群组，无需另行部署 Hub。
+            </p>
+          </div>
+        </div>
+        <div class="s-guides">
+          <article class="s-guide s-guide-canvas" data-reveal>
+            <div class="s-guide-kicker">
+              <span>01 — CANVAS</span
+              ><span data-zh="工作流预览" data-en="WORKFLOW PREVIEW"
+                >工作流预览</span
+              >
+            </div>
+            <h3
+              data-zh="把步骤，连成工作流。"
+              data-en="Give your process a shape."
+            >
+              把步骤，连成工作流。
+            </h3>
+            <p
+              class="s-guide-description"
+              data-zh="从四个节点开始，把输入、写作、人工审批与输出连接起来。"
+              data-en="Start with four nodes: input, writing, human approval and output."
+            >
+              从四个节点开始，把输入、写作、人工审批与输出连接起来。
+            </p>
+            <ol
+              class="s-canvas-preview"
+              aria-label="示例流程"
+              data-studio-label-zh="示例流程"
+              data-studio-label-en="Example workflow"
+            >
+              <li>
+                <span class="s-flow-node s-flow-input" aria-hidden="true"
+                  ><svg viewBox="0 0 32 32">
+                    <path d="M7 10h18M7 16h12M7 22h16" /></svg></span
+                ><span data-zh="填写需求" data-en="Input">填写需求</span>
+              </li>
+              <li>
+                <span class="s-flow-node" aria-hidden="true"
+                  ><svg viewBox="0 0 32 32">
+                    <path
+                      d="m9 23 3-8L23 4l5 5-11 11-8 3Zm3-8 5 5M7 28h19"
+                    /></svg></span
+                ><span data-zh="起草内容" data-en="Write">起草内容</span>
+              </li>
+              <li class="s-flow-human">
+                <span class="s-flow-node" aria-hidden="true"
+                  ><svg viewBox="0 0 32 32">
+                    <path d="m8 16 5 5L25 9" /></svg></span
+                ><span data-zh="由你审批" data-en="You approve">由你审批</span>
+              </li>
+              <li>
+                <span class="s-flow-node" aria-hidden="true"
+                  ><svg viewBox="0 0 32 32">
+                    <path
+                      d="M9 5h10l5 5v17H9V5Zm10 0v6h5M13 17h7m-7 5h7"
+                    /></svg></span
+                ><span data-zh="查看结果" data-en="Output">查看结果</span>
+              </li>
+            </ol>
+            <a class="s-guide-link" href="../../../docs.html#canvas-guide"
+              ><span
+                data-zh="动手做第一张画布"
+                data-en="Build your first canvas"
+                >动手做第一张画布</span
+              ><svg class="s-icon" aria-hidden="true">
+                <use href="#s-arrow-up-right" /></svg
+            ></a>
+          </article>
+          <article class="s-guide s-guide-groups" data-reveal>
+            <div class="s-guide-kicker">
+              <span>02 — GROUPS</span
+              ><span
+                data-zh="群组协作示意"
+                data-en="GROUP COLLABORATION EXAMPLE"
+                >群组协作示意</span
+              >
+            </div>
+            <h3
+              data-zh="给每个好搭档，一个位置。"
+              data-en="A place for every collaborator."
+            >
+              给每个好搭档，一个位置。
+            </h3>
+            <p
+              class="s-guide-description"
+              data-zh="让写作与审阅 Bot 各司其职，用 @ 派发任务，在原对话里继续。"
+              data-en="Give writer and reviewer bots their roles. Mention to assign work, then continue the original conversation."
+            >
+              让写作与审阅 Bot 各司其职，用 @ 派发任务，在原对话里继续。
+            </p>
+            <div class="s-group-preview">
+              <div class="s-group-message">
+                <span class="s-bot-avatar" aria-hidden="true">W</span>
+                <p>
+                  <strong data-zh="@ 写作助手" data-en="@ Writer"
+                    >@ 写作助手</strong
+                  ><span
+                    data-zh="起草本次更新说明"
+                    data-en="Draft the release notes"
+                    >起草本次更新说明</span
+                  >
+                </p>
+                <span class="s-message-index" aria-hidden="true">01</span>
+              </div>
+              <div class="s-group-message">
+                <span class="s-bot-avatar s-avatar-review" aria-hidden="true"
+                  >R</span
+                >
+                <p>
+                  <strong data-zh="@ 审阅助手" data-en="@ Reviewer"
+                    >@ 审阅助手</strong
+                  ><span
+                    data-zh="核对事实与遗漏"
+                    data-en="Check facts and omissions"
+                    >核对事实与遗漏</span
+                  >
+                </p>
+                <span class="s-message-index" aria-hidden="true">02</span>
+              </div>
+              <p class="s-group-followup">
+                <span aria-hidden="true">↳</span
+                ><span
+                  data-zh="你：补充意见，继续原对话。"
+                  data-en="You: add feedback, keep the conversation going."
+                  >你：补充意见，继续原对话。</span
+                >
+              </p>
+            </div>
+            <a class="s-guide-link" href="../../../docs.html#groups-guide"
+              ><span
+                data-zh="组建你的第一个 Bot 小组"
+                data-en="Meet your first bot team"
+                >组建你的第一个 Bot 小组</span
+              ><svg class="s-icon" aria-hidden="true">
+                <use href="#s-arrow-up-right" /></svg
+            ></a>
+          </article>
+        </div>
+        <p class="s-human-note">
+          <svg class="s-icon" aria-hidden="true"><use href="#s-check" /></svg
+          ><span
+            data-zh="协作向前，决定在你。代码交付后，仍需检查、验证并显式合并。"
+            data-en="Keep the work moving, with you making the calls. Code deliveries still need review, verification and an explicit merge."
+            >协作向前，决定在你。代码交付后，仍需检查、验证并显式合并。</span
+          >
+        </p>
+      </section>
+
+      <section class="s-details s-shell" aria-labelledby="s-details-title">
+        <div class="s-details-heading" data-reveal>
+          <p class="s-section-label"><span>03 /</span> MAKE IT YOURS</p>
+          <h2
+            id="s-details-title"
+            data-zh="顺手，才是好工具。"
+            data-en="Good tools feel like your own."
+          >
+            顺手，才是好工具。
+          </h2>
+        </div>
+        <div class="s-detail-columns">
+          <article class="s-detail" data-reveal>
+            <svg class="s-icon s-detail-icon" aria-hidden="true">
+              <use href="#s-sliders" />
+            </svg>
+            <h3>
+              <a href="../../../docs.html#dual-engines-and-presets"
+                ><span
+                  data-zh="模型与引擎，由你选择。"
+                  data-en="Your choice of models and engines."
+                  >模型与引擎，由你选择。</span
+                ><svg class="s-icon s-icon-small" aria-hidden="true">
+                  <use href="#s-arrow-up-right" /></svg
+              ></a>
+            </h3>
+            <p
+              data-zh="按任务选择可用的模型与引擎。本机 CLI 引擎需先安装对应 CLI 并登录。"
+              data-en="Choose an available model and engine for the task. Local CLI engines need the corresponding CLI installed and authenticated."
+            >
+              按任务选择可用的模型与引擎。本机 CLI 引擎需先安装对应 CLI 并登录。
+            </p>
+          </article>
+          <article class="s-detail" data-reveal>
+            <svg class="s-icon s-detail-icon" aria-hidden="true">
+              <use href="#s-plug" />
+            </svg>
+            <h3>
+              <a href="../../../docs.html#plugins-marketplace"
+                ><span
+                  data-zh="给工作台，添一件趁手工具。"
+                  data-en="Add the tools that suit your work."
+                  >给工作台，添一件趁手工具。</span
+                ><svg class="s-icon s-icon-small" aria-hidden="true">
+                  <use href="#s-arrow-up-right" /></svg
+              ></a>
+            </h3>
+            <p
+              data-zh="从插件市场探索扩展，查看说明与依赖，再加入自己的工作方式。"
+              data-en="Explore extensions in the plugin marketplace. Check their instructions and dependencies, then make them part of your workflow."
+            >
+              从插件市场探索扩展，查看说明与依赖，再加入自己的工作方式。
+            </p>
+          </article>
+          <article class="s-detail" data-reveal>
+            <svg class="s-icon s-detail-icon" aria-hidden="true">
+              <use href="#s-files" />
+            </svg>
+            <h3>
+              <a href="../../../docs.html#overview"
+                ><span
+                  data-zh="对话与文件，围绕项目展开。"
+                  data-en="Keep conversations close to the files."
+                  >对话与文件，围绕项目展开。</span
+                ><svg class="s-icon s-icon-small" aria-hidden="true">
+                  <use href="#s-arrow-up-right" /></svg
+              ></a>
+            </h3>
+            <p
+              data-zh="组织对话、浏览本地项目文件。想法和正在做的事，都有地方安放。"
+              data-en="Organize conversations and browse local project files. Give your ideas and your work a place to come together."
+            >
+              组织对话、浏览本地项目文件。想法和正在做的事，都有地方安放。
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="s-install" id="install" aria-labelledby="s-install-title">
+        <div class="s-shell s-install-inner">
+          <div class="s-install-copy" data-reveal>
+            <p class="s-section-label"><span>04 /</span> YOUR NEXT CHAPTER</p>
+            <h2 id="s-install-title">
+              <span data-zh="下一个作品，" data-en="Your next idea."
+                >下一个作品，</span
+              ><span data-zh="从这里开始。" data-en="Starts right here."
+                >从这里开始。</span
+              >
+            </h2>
+            <p
+              data-zh="留一张工作台，给你想做的事。"
+              data-en="Make a little room for what you want to make."
+            >
+              留一张工作台，给你想做的事。
+            </p>
+          </div>
+          <div class="s-install-instructions" data-reveal>
+            <div class="s-command-heading">
+              <span
+                data-zh="在项目目录中运行"
+                data-en="RUN IN YOUR PROJECT DIRECTORY"
+                >在项目目录中运行</span
+              ><span>Node.js ≥ 22.19.0</span>
+            </div>
+            <div class="s-command">
+              <span class="s-command-prompt" aria-hidden="true">$</span
+              ><code>npm i -g pi-web-ui &amp;&amp; pi-web-ui</code
+              ><button
+                class="s-copy-button"
+                type="button"
+                data-copy="npm i -g pi-web-ui && pi-web-ui"
+                aria-label="复制安装命令"
+                data-studio-label-zh="复制安装命令"
+                data-studio-label-en="Copy install command"
+              >
+                <svg class="s-icon" aria-hidden="true">
+                  <use href="#s-copy" />
+                </svg>
+              </button>
+            </div>
+            <p
+              class="s-install-help"
+              data-zh="首次使用，先配置模型服务商。原生终端依赖与各平台准备步骤，请查看安装指南。"
+              data-en="Configure a model provider before your first chat. See the install guide for native terminal dependencies and platform setup."
+            >
+              首次使用，先配置模型服务商。原生终端依赖与各平台准备步骤，请查看安装指南。
+            </p>
+            <div class="s-install-links">
+              <a class="s-text-link" href="../../../docs.html#installation"
+                ><span data-zh="安装指南" data-en="Install guide">安装指南</span
+                ><svg class="s-icon s-icon-small" aria-hidden="true">
+                  <use href="#s-arrow-up-right" /></svg></a
+              ><a
+                class="s-text-link"
+                href="https://github.com/xing-shuyin/pi-web-ui/releases/latest"
+                ><span data-zh="下载桌面版" data-en="Desktop releases"
+                  >下载桌面版</span
+                ><svg class="s-icon s-icon-small" aria-hidden="true">
+                  <use href="#s-arrow-up-right" /></svg
+              ></a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="s-footer s-shell">
+      <div class="s-footer-brand">
+        <a class="s-brand" href="#top"
+          ><svg
+            class="s-brand-mark"
+            viewBox="0 0 36 36"
+            fill="none"
+            aria-hidden="true"
+          >
+            <rect width="36" height="36" rx="10" fill="currentColor" />
+            <path
+              d="M9 12h18M13 12v13m10-13v13"
+              stroke="#e7efad"
+              stroke-width="2.7"
+              stroke-linecap="round"
+            /></svg
+          ><span>pi-web-ui<span class="s-brand-period">.</span></span></a
+        >
+        <p
+          data-zh="为认真做事的人，留一张工作台。"
+          data-en="A workspace for people who make things."
+        >
+          为认真做事的人，留一张工作台。
+        </p>
+      </div>
+      <div class="s-footer-right">
+        <nav
+          aria-label="页脚导航"
+          data-studio-label-zh="页脚导航"
+          data-studio-label-en="Footer navigation"
+        >
+          <a href="../../../docs.html#overview" data-zh="文档" data-en="Docs"
+            >文档</a
+          ><a href="https://github.com/xing-shuyin/pi-web-ui">GitHub</a
+          ><a
+            href="https://github.com/xing-shuyin/pi-web-ui/releases/latest"
+            data-zh="更新记录"
+            data-en="Releases"
+            >更新记录</a
+          ><a
+            href="#top"
+            class="s-back-top"
+            aria-label="返回顶部"
+            data-studio-label-zh="返回顶部"
+            data-studio-label-en="Back to top"
+            ><svg class="s-icon" aria-hidden="true">
+              <use href="#s-arrow-up-right" /></svg
+          ></a>
+        </nav>
+        <p>OPEN SOURCE. BUILT WITH CARE.</p>
+      </div>
+    </footer>
+
+    <dialog
+      class="s-media-dialog"
+      data-studio-media-dialog
+      aria-labelledby="s-media-dialog-title"
+    >
+      <div class="s-dialog-toolbar">
+        <h2 id="s-media-dialog-title"></h2>
+        <div class="s-dialog-actions">
+          <button
+            class="s-size-button"
+            type="button"
+            data-studio-size-toggle
+            aria-pressed="false"
+          >
+            <svg class="s-icon s-icon-small" aria-hidden="true">
+              <use href="#s-expand" /></svg
+            ><span data-studio-size-label>原始尺寸</span></button
+          ><button
+            class="s-dialog-close"
+            type="button"
+            data-studio-close-media
+            aria-label="关闭大图"
+            data-studio-label-zh="关闭大图"
+            data-studio-label-en="Close image"
+            autofocus
+          >
+            <svg class="s-icon" aria-hidden="true"><use href="#s-close" /></svg>
+          </button>
+        </div>
+      </div>
+      <div
+        class="s-media-scroll"
+        tabindex="0"
+        aria-label="产品截图，可切换原始尺寸并滚动查看"
+        data-studio-label-zh="产品截图，可切换原始尺寸并滚动查看"
+        data-studio-label-en="Product screenshot; switch to original size and scroll to explore"
+      >
+        <img data-studio-dialog-image alt="" />
+      </div>
+    </dialog>
+  </body>
+</html>
