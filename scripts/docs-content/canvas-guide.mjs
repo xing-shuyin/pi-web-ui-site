@@ -71,6 +71,13 @@ export default defineTutorial({
 <div class="doc-callout warning"><p><strong>按界面上的能力提示选择节点。</strong>Cron、Webhook、记忆、子流程等节点尚未接通完整执行能力，循环节点也不能作为可运行的循环执行器使用；不要把它们当作已具备对应能力的组件。工具、代码、API、知识节点由智能体按指令执行，也需要匹配的工具权限与环境。</p></div>`,
       },
       {
+        id: "canvas-triggers-speech",
+        title: "进阶：触发、语音与无人值守",
+        html: `<p>画布解决的是「一次运行」，还有三类能力常和它一起用：<strong>触发器</strong>（webhook / watch / poll）让外部事件自动发起运行；<strong>语音</strong>把 stt / tts 接进流程；<strong>无人值守</strong>用常驻执行者把长任务交给后台。</p>
+<p>它们都有前提：触发器要按界面配置鉴权与去重，长期无人处理会被自动停用；语音依赖可用的 TTS 服务或插件，以及远端的语音识别；常驻执行者需要插件与审批超时设置。节点能拖进画布，不等于这条链路已经接通，先按提示逐项验证。</p>
+<p>开关、限制与排错见<a href="#voice-and-canvas-automation">语音、画布触发与无人值守</a>。</p>`,
+      },
+      {
         id: "canvas-troubleshoot",
         title: "常见问题与下一步",
         html: `<div class="doc-table-wrap"><table><thead><tr><th>现象</th><th>先检查什么</th></tr></thead><tbody>
@@ -148,6 +155,13 @@ Return the Markdown directly, in fewer than 200 words.</code></pre>
 <p>These templates use a shared directory by default. For physical isolation, enable an independent Git Worktree in each relevant node’s Sandbox &amp; Environment tab and confirm the project is a usable Git repository.</p>
 <p>For example, replace drafting with Developer → Code reviewer → Human review and connect review feedback to a rework path. Enable isolated worktrees for collaborating code-writing nodes, then inspect the resulting artifacts and integration outcome.</p>
 <div class="doc-callout warning"><p><strong>Read each node’s capability notice.</strong>Cron, Webhook, Memory and Subflow do not have complete execution support, and the Loop node cannot be used as a working loop executor. Do not rely on these components to provide those capabilities. Tool, Code, API and Knowledge nodes use agent instructions and need suitable permissions and tools.</p></div>`,
+      },
+      {
+        id: "canvas-triggers-speech",
+        title: "Advanced: triggers, speech, and unattended runs",
+        html: `<p>A canvas covers one run. Three related capabilities usually come with it: <strong>triggers</strong> (webhook / watch / poll) that start a run from an external event, <strong>speech</strong> that connects stt / tts to the flow, and <strong>unattended runs</strong> that hand long tasks to a resident executor.</p>
+<p>Each has prerequisites: triggers need authentication and de-duplication configured in the interface and are disabled automatically when nobody handles them for long; speech needs a working TTS service or plugin plus remote speech recognition; unattended runs need the plugin and approval-timeout settings. Dragging a node onto the canvas does not prove the chain is wired, so verify each prerequisite as prompted.</p>
+<p>See <a href="#voice-and-canvas-automation">Voice, Canvas Triggers &amp; Unattended Runs</a> for switches, limits and troubleshooting.</p>`,
       },
       {
         id: "canvas-troubleshoot",

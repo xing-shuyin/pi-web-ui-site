@@ -1,4 +1,4 @@
-/* pi-web-ui — a little room for making. */
+/* keel — a little room for making. */
 :root {
   color-scheme: light;
   --s-paper: #f8f7f2;
@@ -1448,6 +1448,10 @@ html[lang="en"] .s-guide h3 {
 
   .s-workspace h2 {
     font-size: 29px;
+  }
+
+  .s-tabs {
+    flex-wrap: wrap;
   }
 
   .s-tab {

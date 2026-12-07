@@ -13,7 +13,7 @@ export default defineTutorial({
         title: "先完成一次两人协作",
         html: `<p>群组是你和多个 Bot 的共同工作区。Bot 是有自己身份、模型、项目目录和能力授权的执行成员，可以在同一台电脑上，也可以分布在不同设备上。</p>
 <ol class="doc-workflow" aria-label="本教程的群组协作流程"><li><span>01 · 准备</span><strong>创建两个 Bot</strong><small>写作与审阅</small></li><li><span>02 · 派发</span><strong>@ 写作助手</strong><small>生成发布说明</small></li><li><span>03 · 协作</span><strong>@ 审阅助手</strong><small>核对内容与约束</small></li><li><span>04 · 跟进</span><strong>补充与验收</strong><small>在原对话继续</small></li></ol>
-<div class="doc-callout"><p><strong>本机就能开始。</strong>创建本机 Bot 和群组不要求先注册账号或部署独立 Hub。「本机」是运行 pi-web-ui 服务的电脑；跨设备连接放在本教程后半部分。</p></div>
+<div class="doc-callout"><p><strong>本机就能开始。</strong>创建本机 Bot 和群组不要求先注册账号或部署独立 Hub。「本机」是运行 keel 服务的电脑；跨设备连接放在本教程后半部分。</p></div>
 <p>群组适合用对话组织分工、跟踪任务和处理人工决策。步骤固定、希望每次按相同顺序执行的任务，也可以使用 <a href="#canvas-guide">画布</a>，或把已保存画布绑定到群组。</p>`,
       },
       {
@@ -100,6 +100,13 @@ export default defineTutorial({
 <p>连接外部中心后使用它的数据作用域；中心离线时先恢复连接，本机群组不会自动替代外部群组。</p>`,
       },
       {
+        id: "groups-device-center",
+        title: "进阶：设备中心、手机与远程桌面",
+        html: `<p>群组管的是「谁来做」，设备中心管的是「在哪台机器上做、你怎么看」。除了把另一台电脑上的 Bot 拉进群，设备中心还提供配对与账号、手机客户端与通知、远程桌面（画质、帧率、多显示器、跨系统快捷键）与 Hub 在线升级。</p>
+<p>几条前提：负责执行的设备要在线并开启执行权限；远程桌面的剪贴板默认关闭且有大小与数量限制；文件传输需要显式发起并校验；设备中心不承诺公网直连，需要自己准备域名、TLS 与网络。</p>
+<p>细节见<a href="#devices-and-remote-desktop">设备中心与远程桌面</a>。</p>`,
+      },
+      {
         id: "groups-troubleshoot",
         title: "常见问题与下一步",
         html: `<div class="doc-table-wrap"><table><thead><tr><th>现象</th><th>处理方式</th></tr></thead><tbody>
@@ -124,7 +131,7 @@ export default defineTutorial({
         title: "Start with a two-bot collaboration",
         html: `<p>A group is a shared workspace for you and several bots. Each bot has its own identity, model, project directory and authorized capabilities. Members can run on one computer or across devices.</p>
 <ol class="doc-workflow" aria-label="The group collaboration built in this tutorial"><li><span>01 · Prepare</span><strong>Create two bots</strong><small>Writer and reviewer</small></li><li><span>02 · Dispatch</span><strong>@ the writer</strong><small>Draft release notes</small></li><li><span>03 · Collaborate</span><strong>@ the reviewer</strong><small>Check facts and requirements</small></li><li><span>04 · Follow up</span><strong>Revise and accept</strong><small>Continue the conversation</small></li></ol>
-<div class="doc-callout"><p><strong>Start locally.</strong>Local bots and groups do not require an account or a separate Hub deployment. “Local” means the computer running the pi-web-ui service. Cross-device setup comes later in this tutorial.</p></div>
+<div class="doc-callout"><p><strong>Start locally.</strong>Local bots and groups do not require an account or a separate Hub deployment. “Local” means the computer running the keel service. Cross-device setup comes later in this tutorial.</p></div>
 <p>Use groups to coordinate tasks through conversation, track progress and make human decisions. For a repeatable sequence of steps, use a <a href="#canvas-guide">canvas</a> or bind a saved canvas to the group.</p>`,
       },
       {
@@ -209,6 +216,13 @@ Produce the plan in this round and wait for my confirmation before implementatio
 <p>Executing devices must remain online and enable Execution permissions → Allow agent tasks and file imports. Project paths must exist on the bot’s host device, where models, tools and CLIs must also be ready.</p>
 <h3>Connect GitHub or Feishu</h3><p>Configure connections and group mappings in GitHub / Feishu channels. Start in observation mode to check that events reach the intended work item, then enable automatic handling as needed and inspect source and latest-event authorization.</p>
 <p>An external hub uses its own data scope. Restore that connection if it goes offline; local groups do not automatically replace external groups.</p>`,
+      },
+      {
+        id: "groups-device-center",
+        title: "Advanced: device center, mobile, and remote desktop",
+        html: `<p>Groups decide who does the work; the device center decides where it runs and how you watch it. Beyond adding bots from another computer, it covers pairing and accounts, mobile clients and notifications, remote desktop (quality, frame rate, multiple monitors, cross-system shortcuts) and Hub online upgrades.</p>
+<p>Prerequisites: executing devices must stay online and allow agent tasks; remote-desktop clipboard is off by default and has size and count limits; file transfers must be started explicitly and are verified; the device center does not promise public reachability, so bring your own domain, TLS and network.</p>
+<p>See <a href="#devices-and-remote-desktop">Device Center &amp; Remote Desktop</a> for details.</p>`,
       },
       {
         id: "groups-troubleshoot",

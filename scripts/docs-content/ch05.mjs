@@ -13,9 +13,9 @@ export const ch05 = {
   contentZh: `
 <h2 id="why-remote-ssh">把远端目录作为项目打开</h2>
 <p>SSH 工作区让文件树、AI 文件操作、终端和 Git 面向远端目录，无需在远端另装 pi 代理。需要可登录的 SSH 服务、SFTP、可用 shell 及任务依赖；并非所有操作都要求远端安装 Node.js。</p>
-<div class="doc-callout"><strong>先检查入口与身份</strong><p>这里的项目入口由聊天引擎的远程 SSH 能力决定；标准 pi 支持，其他引擎以实际能力为准。连接由 pi-web-ui 服务端发起，私钥路径、SSH agent 和主机信任记录都属于服务运行账户。</p></div>
+<div class="doc-callout"><strong>先检查入口与身份</strong><p>这里的项目入口由聊天引擎的远程 SSH 能力决定；标准 pi 支持，其他引擎以实际能力为准。连接由 keel 服务端发起，私钥路径、SSH agent 和主机信任记录都属于服务运行账户。</p></div>
 <h2 id="connect-ssh-workspace">连接并打开一个目录</h2>
-<ol><li>先用可信渠道核验服务器主机密钥，使服务运行账户的 <code>~/.ssh/known_hosts</code> 中已有对应记录。自定义位置由 <code>PI_WEB_SSH_KNOWN_HOSTS</code> 指定。</li><li>打开项目或点击当前目录，在目录选择器切到<strong>远程 SSH</strong>。填主机、端口（默认 22）和用户，选择密码、服务端私钥路径或 SSH agent。</li><li>连接并查看探测结果，再浏览或输入远端目录。只有需要复用时才勾选保存配置。</li><li>点击<strong>打开远程工作区</strong>，核对 <code>ssh://user@host:port/path</code> 与文件树，然后先做只读检查。</li></ol>
+<ol><li>先用可信渠道核验服务器主机密钥，使服务运行账户的 <code>~/.ssh/known_hosts</code> 中已有对应记录。环境变量登记表里有 <code>KEEL_SSH_KNOWN_HOSTS</code>，但当前服务端没有读取它的代码，只使用默认路径；不要依赖自定义位置生效。</li><li>打开项目或点击当前目录，在目录选择器切到<strong>远程 SSH</strong>。填主机、端口（默认 22）和用户，选择密码、服务端私钥路径或 SSH agent。</li><li>连接并查看探测结果，再浏览或输入远端目录。只有需要复用时才勾选保存配置。</li><li>点击<strong>打开远程工作区</strong>，核对 <code>ssh://user@host:port/path</code> 与文件树，然后先做只读检查。</li></ol>
 <pre><code class="language-text">确认当前 SSH 项目的主机和工作目录。
 只读取 README，概括项目的启动步骤与缺失依赖，不安装软件、不修改文件。</code></pre>
 <p>当前表单没有私钥口令输入框。加密私钥无法直接使用时，先检查服务端 agent 是否已加载；不要把本机浏览器的文件路径误填为服务端私钥路径。</p>
@@ -35,9 +35,9 @@ export const ch05 = {
   contentEn: `
 <h2 id="why-remote-ssh">Open a remote directory as a project</h2>
 <p>An SSH workspace directs the file tree, AI file operations, terminals, and Git to a remote directory without a separate pi agent on that host. It requires SSH access, SFTP, a usable shell, and task-specific dependencies. Node.js is not required for every operation.</p>
-<div class="doc-callout"><strong>Check capability and identity first</strong><p>This project entry depends on the chat engine's remote SSH capability. Standard pi supports it; check other engines' actual capabilities. Connections originate from the pi-web-ui server: private-key paths, SSH agents, and host trust records belong to its running account.</p></div>
+<div class="doc-callout"><strong>Check capability and identity first</strong><p>This project entry depends on the chat engine's remote SSH capability. Standard pi supports it; check other engines' actual capabilities. Connections originate from the keel server: private-key paths, SSH agents, and host trust records belong to its running account.</p></div>
 <h2 id="connect-ssh-workspace">Connect and open a directory</h2>
-<ol><li>Verify the server host key through a trusted channel and ensure the service account has a matching <code>~/.ssh/known_hosts</code> record. <code>PI_WEB_SSH_KNOWN_HOSTS</code> selects a custom location.</li><li>Open a project or click the current directory and select <strong>Remote SSH</strong> in the directory picker. Enter host, port (default 22), user, and password, server-side private-key path, or SSH agent.</li><li>Connect and inspect the probe results, then browse or enter a remote directory. Save the profile only if you need to reuse it.</li><li>Choose <strong>Open remote workspace</strong>, verify <code>ssh://user@host:port/path</code> and the file tree, and start with a read-only check.</li></ol>
+<ol><li>Verify the server host key through a trusted channel and ensure the service account has a matching <code>~/.ssh/known_hosts</code> record. <code>KEEL_SSH_KNOWN_HOSTS</code> is listed in the environment registry, but the current server has no code that reads it and uses only the default path, so do not rely on a custom location taking effect.</li><li>Open a project or click the current directory and select <strong>Remote SSH</strong> in the directory picker. Enter host, port (default 22), user, and password, server-side private-key path, or SSH agent.</li><li>Connect and inspect the probe results, then browse or enter a remote directory. Save the profile only if you need to reuse it.</li><li>Choose <strong>Open remote workspace</strong>, verify <code>ssh://user@host:port/path</code> and the file tree, and start with a read-only check.</li></ol>
 <pre><code class="language-text">Confirm the host and working directory of this SSH project.
 Read only the README, summarize startup steps and missing dependencies, and do not install software or edit files.</code></pre>
 <p>The current form has no private-key passphrase field. If an encrypted key cannot be used directly, check whether the server-side agent has loaded it. A path on the browser's computer is not necessarily a valid server-side key path.</p>

@@ -28,6 +28,11 @@ export const ch10 = {
 <p>通过快捷短语入口复用“检查差异”“解释报错”等常用要求。先用一条简短、无项目专有路径的文本试用，再按当前入口的填入或发送行为调整。需要组合多项要求时，先在输入框整理完整指令。</p>
 <pre><code class="language-text">检查当前变更，按严重程度列出可复现问题，附文件位置与触发条件。
 没有发现问题时说明检查范围和仍未验证的部分。</code></pre>
+<h2 id="commands-input-completion">输入补全：停顿后给出续写建议</h2>
+<p>在<strong>设置 → 快捷短语与补全</strong>里启用「输入自动补全」（默认开启）。它需要可用的补全模型：可以单独指定一个响应快的轻量模型，留空则跟随当前对话模型；一个服务商或模型都没配好时不会出现建议，输入框附近只会短暂显示失败提示。</p>
+<ol><li>写够「最小触发字数」（0–20，默认 2），把光标停在末尾并稍作停顿，半透明幽灵文字出现。</li><li><code>Tab</code> 采纳整段，<code>Alt+→</code> 按词采纳，<code>Esc</code> 关闭；「采纳后自动继续补全」默认关闭。</li><li>把建议当草稿：发送前自己读一遍，尤其是路径、命令和数字。</li></ol>
+<p>「对话上下文依据」决定补全参考多少历史：最近几轮（推荐）、仅最后一条助手回复，或完全不使用对话上下文；「包含工作区与附件」会把当前项目路径与附件名作为背景。自定义提示词与常驻参考资料用来固定风格或术语，留空恢复默认。命令菜单展开或输入法正在组字时不会触发补全。</p>
+<p>补全的请求范围值得留意：它会把当前输入、按上述设置挑选的历史片段与工作区信息发给你选定的模型，所以收紧上下文范围也能减少外发内容。可用技能与 <code>/</code> 命令候选由已启用的能力决定，见<a href="#skills-and-tool-visibility">技能、提示词文件与工具可见性</a>；随手问与安静模式是另外两条输入路径，见<a href="#quick-ask-and-quiet-mode">随手问与安静模式</a>。</p>
 <p><strong>找不到命令：</strong>检查候选、引擎和扩展状态。<strong>@ 没有目标文件：</strong>核对当前根目录，或在正文给出准确路径。下一步可查看<a href="#tools-and-markers">工具参考</a>，理解命令背后可执行的操作。</p>
 `,
   contentEn: `
@@ -47,6 +52,11 @@ List configuration precedence and the relevant code locations. Read only; do not
 <p>Use quick prompts for recurring requests such as reviewing a diff or explaining an error. Start with a short phrase without project-specific paths and check whether the current control inserts or sends it. Compose combined requirements fully in the input before submitting.</p>
 <pre><code class="language-text">Review the current changes for reproducible problems in severity order, with file locations and triggering conditions.
 If none are found, state the review scope and what remains unverified.</code></pre>
-<p><strong>Missing command:</strong> check candidates, engine, and extension state. <strong>Missing file under @:</strong> verify the current root or provide an accurate path in the message. Next, see <a href="#tools-and-markers">Tools Reference</a> to understand the available operations.</p>
+<h2 id="commands-input-completion">Input completion: suggestions after a pause</h2>
+<p>Enable input auto-completion under <strong>Settings → Quick phrases &amp; completion</strong> (on by default). It needs a usable completion model: pick a fast, lightweight model, or leave it empty to follow the current conversation model. With no provider or model configured, no suggestion appears and the input briefly reports the failure.</p>
+<ol><li>Type at least the minimum trigger length (0–20, default 2), keep the caret at the end, and pause; ghost text appears.</li><li>Press <code>Tab</code> to accept the whole suggestion, <code>Alt+→</code> for the next word, or <code>Esc</code> to dismiss. Auto-continue after accepting is off by default.</li><li>Treat suggestions as a draft: reread paths, commands, and numbers before sending.</li></ol>
+<p>Conversation context controls how much history completion sees: recent turns (recommended), the last assistant reply only, or none. Include workspace and attachments adds the current project path and attachment names as background. Custom prompt and reference content pin style or terminology; clearing them restores the default. Completion does not trigger while the command menu is open or during IME composition.</p>
+<p>Scope matters: completion sends the current input, the history selected above, and workspace details to the chosen model, so narrowing the context also reduces what leaves your machine. Available skills and <code>/</code> command candidates depend on enabled capabilities; see <a href="#skills-and-tool-visibility">Skills, Prompt Files &amp; Tool Visibility</a>. Quick Ask and quiet mode are separate input paths; see <a href="#quick-ask-and-quiet-mode">Quick Ask &amp; Quiet Mode</a>.</p>
+<p><strong>Missing command:</strong> check candidates, engine, and extension state. <strong>Missing file under @:</strong> verify the current root or provide an accurate path in the message. Next, see <a href="#tools-and-markers">Tools Reference</a> to understand the operations behind those commands.</p>
 `,
 };

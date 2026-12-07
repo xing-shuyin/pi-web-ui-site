@@ -11,17 +11,17 @@ export const ch01 = {
   summaryEn: "Explore the workspace, launch it, and start a task.",
   contentZh: `
 <h2 id="what-is-pi-web-ui">先用一个小任务认识工作台</h2>
-<p>pi-web-ui 把 AI 对话、项目文件、终端和 Git 放在同一工作台。你可以让 AI 阅读代码、修改文件并运行验证，再用文件差异和实际输出验收。操作发生在服务端所选的项目目录；浏览器所在电脑不一定是文件所在电脑。</p>
+<p>keel 把 AI 对话、项目文件、终端和 Git 放在同一工作台。你可以让 AI 阅读代码、修改文件并运行验证，再用文件差异和实际输出验收。操作发生在服务端所选的项目目录；浏览器所在电脑不一定是文件所在电脑。</p>
 <div class="doc-callout"><strong>开始前</strong><p>准备一个可修改的练习目录，并配置可用的模型和认证。已有项目先保存当前成果；若要试用界面，可先做只读的项目介绍。</p></div>
 <h2 id="workspace-layout">找到任务、文件与执行结果</h2>
 <ol><li>从项目入口打开目录，核对根路径，再创建或选中会话。</li><li>在对话区发送任务，展开工具卡查看读了什么、执行了什么。</li><li>在文件树查看产物，在终端查看运行结果，在 Git 面板检查差异。面板位置可随布局设置变化。</li></ol>
-<figure class="doc-figure"><img src="./assets/chat-prompts.jpeg" alt="工作台左侧的项目列表、中间的提示词模板与右侧的文件树" /><figcaption>左侧选择项目，中间用提示词模板开始任务，右侧浏览项目文件树</figcaption></figure>
+<figure class="doc-figure"><img src="./assets/workspace.gif" alt="keel 工作台：左侧项目与对话，中间会话，右侧文件树" /><figcaption>左侧选择项目与对话，中间开始任务，右侧浏览项目文件树</figcaption></figure>
 <h3 id="demo-video">跟着演示找入口</h3><span id="demo-video-en"></span>
-<div class="doc-video-card"><video controls preload="metadata" poster="./assets/demo-video-poster.png" playsinline style="width:100%"><source src="./assets/demo-video.mp4" type="video/mp4" /><a href="https://raw.githubusercontent.com/xing-shuyin/pi-web-ui/main/assets/demo-video.mp4">下载演示视频</a></video></div>
+<div class="doc-video-card"><video controls preload="metadata" poster="./assets/workspace-poster.png" playsinline style="width:100%"><source src="./assets/showcase.mp4" type="video/mp4" /><a href="https://raw.githubusercontent.com/xing-shuyin/keel/main/assets/readme/showcase.mp4">下载演示视频</a></video></div>
 <h2 id="thirty-second-quickstart">在练习目录启动</h2>
 <p>命令行安装需要 Node.js ≥ 22.19.0。在已存在的练习目录运行以下命令，按终端给出的地址打开工作台。默认本机地址为 <code>http://127.0.0.1:8787</code>；端口被占用时以实际输出为准。桌面包和完整安装步骤见<a href="#installation">安装与启动</a>。</p>
-<pre><code class="language-bash">npm i -g pi-web-ui@latest
-pi-web-ui --cwd .</code></pre>
+<pre><code class="language-bash">npm i -g keel-agent@latest
+keel .</code></pre>
 <h2 id="first-ai-task">跑通“提出任务 → 检查产物 → 验证”</h2>
 <p>先在练习目录发送下面的任务。它限定了产物与验收条件，便于检查 AI 是否真的完成了工作。</p>
 <pre><code class="language-text">先确认当前目录。创建一个独立的 stopwatch.html，不引入外部依赖。
@@ -33,17 +33,17 @@ pi-web-ui --cwd .</code></pre>
 `,
   contentEn: `
 <h2 id="what-is-pi-web-ui">Learn the workspace with a small task</h2>
-<p>pi-web-ui brings AI chat, project files, terminals, and Git into one workspace. Ask the AI to read code, edit files, and run checks, then inspect diffs and actual output. Operations use the project directory on the server; it may be on a different computer from your browser.</p>
+<p>keel brings AI chat, project files, terminals, and Git into one workspace. Ask the AI to read code, edit files, and run checks, then inspect diffs and actual output. Operations use the project directory on the server; it may be on a different computer from your browser.</p>
 <div class="doc-callout"><strong>Before you start</strong><p>Choose a disposable directory and configure a working model with authentication. Save existing work first. A read-only project introduction is also a useful first task.</p></div>
 <h2 id="workspace-layout">Find the task, files, and results</h2>
 <ol><li>Open a directory from the project entry and verify its root path. Create or select a conversation.</li><li>Send a task in chat. Expand tool cards to inspect reads and commands.</li><li>Inspect outputs in the file tree, running commands in the terminal, and changes in the Git panel. Panel positions depend on your layout.</li></ol>
-<figure class="doc-figure"><img src="./assets/chat-prompts.jpeg" alt="Project list on the left, prompt templates in the center, and file tree on the right" /><figcaption>Select a project on the left, start with a prompt template in the center, and browse project files on the right</figcaption></figure>
+<figure class="doc-figure"><img src="./assets/workspace.gif" alt="The keel workspace: projects and conversations on the left, chat in the middle, and the file tree on the right" /><figcaption>Select a project and conversation on the left, work in the center, and browse project files on the right</figcaption></figure>
 <h3 id="demo-video">Locate the controls in the demo</h3><span id="demo-video-en"></span>
-<div class="doc-video-card"><video controls preload="metadata" poster="./assets/demo-video-poster.png" playsinline style="width:100%"><source src="./assets/demo-video.mp4" type="video/mp4" /><a href="https://raw.githubusercontent.com/xing-shuyin/pi-web-ui/main/assets/demo-video.mp4">Download the demo</a></video></div>
+<div class="doc-video-card"><video controls preload="metadata" poster="./assets/workspace-poster.png" playsinline style="width:100%"><source src="./assets/showcase.mp4" type="video/mp4" /><a href="https://raw.githubusercontent.com/xing-shuyin/keel/main/assets/readme/showcase.mp4">Download the demo</a></video></div>
 <h2 id="thirty-second-quickstart">Start in a practice directory</h2>
 <p>The CLI requires Node.js ≥ 22.19.0. Run these commands in an existing practice directory, then open the address printed by the process. The default local address is <code>http://127.0.0.1:8787</code>; use the actual output if the port is occupied. See <a href="#installation">Installation &amp; Launch</a> for desktop downloads and full instructions.</p>
-<pre><code class="language-bash">npm i -g pi-web-ui@latest
-pi-web-ui --cwd .</code></pre>
+<pre><code class="language-bash">npm i -g keel-agent@latest
+keel .</code></pre>
 <h2 id="first-ai-task">Request, inspect, and verify an output</h2>
 <p>Send this task in the practice directory. Its output and acceptance criteria make completion easy to assess.</p>
 <pre><code class="language-text">Confirm the current directory first. Create a standalone stopwatch.html with no external dependencies.

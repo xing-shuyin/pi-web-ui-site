@@ -28,6 +28,53 @@ import { ch19 } from "./docs-content/ch19.mjs";
 import { ch20 } from "./docs-content/ch20.mjs";
 import canvasGuide from "./docs-content/canvas-guide.mjs";
 import groupsGuide from "./docs-content/groups-guide.mjs";
+import { quickAskAndQuietMode } from "./docs-content/quick-ask-and-quiet-mode.mjs";
+import { builtinBrowserAndVault } from "./docs-content/builtin-browser-and-vault.mjs";
+import { devicesAndRemoteDesktop } from "./docs-content/devices-and-remote-desktop.mjs";
+import { voiceAndCanvasAutomation } from "./docs-content/voice-and-canvas-automation.mjs";
+import { skillsAndToolVisibility } from "./docs-content/skills-and-tool-visibility.mjs";
+
+// Legacy chapter modules do not declare their own `source`, so the registration
+// table states it explicitly. Anything not listed here must carry `source` on
+// the chapter object itself, otherwise compilation fails with a named error.
+const LEGACY_SOURCES = {
+  overview: "scripts/docs-content/ch01.mjs",
+  installation: "scripts/docs-content/ch02.mjs",
+  "cli-and-env": "scripts/docs-content/ch03.mjs",
+  "chat-and-sessions": "scripts/docs-content/ch04.mjs",
+  "remote-ssh-projects": "scripts/docs-content/ch05.mjs",
+  "file-tree-and-transfer": "scripts/docs-content/ch06.mjs",
+  "attachments-and-vision": "scripts/docs-content/ch07.mjs",
+  "terminal-and-bash": "scripts/docs-content/ch08.mjs",
+  "git-scm-and-ai-commit": "scripts/docs-content/ch09.mjs",
+  "commands-and-shortcuts": "scripts/docs-content/ch10.mjs",
+  "subagents-and-delegation": "scripts/docs-content/ch11.mjs",
+  "modes-guide": "scripts/docs-content/ch12.mjs",
+  "tools-and-markers": "scripts/docs-content/ch13.mjs",
+  "mcp-and-browser": "scripts/docs-content/ch14.mjs",
+  "bg-tasks-and-scheduler": "scripts/docs-content/ch15.mjs",
+  "approval-and-security": "scripts/docs-content/ch16.mjs",
+  "dual-engines-and-presets": "scripts/docs-content/ch17.mjs",
+  "ui-customization-and-export": "scripts/docs-content/ch18.mjs",
+  "plugins-marketplace": "scripts/docs-content/ch19.mjs",
+  "plugin-sdk-and-deployment": "scripts/docs-content/ch20.mjs",
+  "canvas-guide": "scripts/docs-content/canvas-guide.mjs",
+  "groups-guide": "scripts/docs-content/groups-guide.mjs",
+};
+
+class MissingChapterSourceError extends Error {
+  constructor(id) {
+    super(`Chapter "${id}" has no source module`);
+    this.name = "MissingChapterSourceError";
+  }
+}
+
+class MissingChapterGroupError extends Error {
+  constructor(id) {
+    super(`Chapter "${id}" is not listed in any DOCS_GROUPS group`);
+    this.name = "MissingChapterGroupError";
+  }
+}
 
 const DOCS_GROUPS = [
   {
@@ -42,10 +89,12 @@ const DOCS_GROUPS = [
     titleEn: "User Guides",
     items: [
       "chat-and-sessions",
+      "quick-ask-and-quiet-mode",
       "remote-ssh-projects",
       "file-tree-and-transfer",
       "attachments-and-vision",
       "terminal-and-bash",
+      "builtin-browser-and-vault",
       "git-scm-and-ai-commit",
     ],
   },
@@ -53,7 +102,7 @@ const DOCS_GROUPS = [
     id: "collaboration",
     title: "协作实战",
     titleEn: "Collaboration Tutorials",
-    items: ["canvas-guide", "groups-guide"],
+    items: ["canvas-guide", "groups-guide", "devices-and-remote-desktop"],
   },
   {
     id: "agent-modes",
@@ -63,6 +112,7 @@ const DOCS_GROUPS = [
       "subagents-and-delegation",
       "modes-guide",
       "bg-tasks-and-scheduler",
+      "voice-and-canvas-automation",
     ],
   },
   {
@@ -71,6 +121,7 @@ const DOCS_GROUPS = [
     titleEn: "Extensions & Customization",
     items: [
       "dual-engines-and-presets",
+      "skills-and-tool-visibility",
       "ui-customization-and-export",
       "plugins-marketplace",
       "mcp-and-browser",
@@ -113,24 +164,28 @@ const chapters = [
   ch20,
   canvasGuide,
   groupsGuide,
-].map((chapter, index) => ({
-  ...chapter,
-  source:
-    chapter.source ||
-    `scripts/docs-content/ch${String(index + 1).padStart(2, "0")}.mjs`,
-}));
+  quickAskAndQuietMode,
+  builtinBrowserAndVault,
+  devicesAndRemoteDesktop,
+  voiceAndCanvasAutomation,
+  skillsAndToolVisibility,
+].map((chapter) => {
+  const source = chapter.source ?? LEGACY_SOURCES[chapter.id];
+  if (!source) throw new MissingChapterSourceError(chapter.id);
+  return { ...chapter, source };
+});
 
 // Group ownership follows the navigation, keeping generated data consistent.
 for (const chapter of chapters) {
-  chapter.group = DOCS_GROUPS.find((group) =>
-    group.items.includes(chapter.id),
-  ).id;
+  const group = DOCS_GROUPS.find((entry) => entry.items.includes(chapter.id));
+  if (!group) throw new MissingChapterGroupError(chapter.id);
+  chapter.group = group.id;
 }
 
 console.log(`Compiling ${chapters.length} documentation chapters...`);
 
 const headerComment = `/**
- * Bilingual documentation and practical tutorials for pi-web-ui.
+ * Bilingual documentation and practical tutorials for keel.
  * ${chapters.length} guides, grouped by task and generated from their source modules.
  * Auto-generated by scripts/build-docs-data.mjs
  */\n`;

@@ -1,8 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <!-- pi symbol favicon: violet rounded square + white π (drawn as paths,
-       no font dependency) -->
-  <rect width="64" height="64" rx="14" fill="#8b5cf6"/>
-  <rect x="14" y="17" width="36" height="6.5" rx="3.25" fill="#ffffff"/>
-  <rect x="17.5" y="23.5" width="6.5" height="25" rx="3.25" fill="#ffffff"/>
-  <rect x="40" y="23.5" width="6.5" height="25" rx="3.25" fill="#ffffff"/>
+  <!-- keel mark: graphite rounded square + light K (drawn as paths, no font dependency) -->
+  <rect width="64" height="64" rx="14" fill="#282a26"/>
+  <path d="M23 16v32M23 32l18-16M23 32l18 16" fill="none" stroke="#e7efad" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

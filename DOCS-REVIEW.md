@@ -1,6 +1,6 @@
 # 文档改版与内容核验
 
-本次改版覆盖 20 篇中英文指南，以同级目录 `../pi-web-ui` 的当前工作区代码为核验依据。源码核验能校正命令、实现和权限描述；它不等同于在所有平台、模型和部署环境完成端到端验证。
+本次改版覆盖站内全部中英文指南，以同级目录 `../pi-web-ui`（产品名 keel）的当前工作区代码为核验依据。源码核验能校正命令、实现和权限描述；它不等同于在所有平台、模型和部署环境完成端到端验证。
 
 ## 内容维护原则
 
@@ -11,17 +11,17 @@
 
 ## 核验入口
 
-| 内容                         | 源码依据                                                                   |
-| ---------------------------- | -------------------------------------------------------------------------- |
-| 安装、CLI 与服务管理         | `bin/pi-web-ui.mjs`、`desktop/`、`deploy/`                                 |
-| 工具名称、默认开关与支持范围 | `server/tool-manager.ts`、对应工具 execute 实现                            |
-| 目标、计划与审查者模式       | `server/goal-service.ts`、`server/plan-mode.ts`、`server/delegate-mode.ts` |
-| 文件认领                     | `server/claim-files-tool.ts`；认领是建议，不是强制文件锁                   |
-| 文件与附件                   | `server/` 文件路由、`server/tool-overrides.ts`、前端附件与预览实现         |
-| 审批与鉴权                   | `server/tool-approval.ts`、`server/auth-cookie.ts`、HTTP/WS 准入实现       |
-| 定时任务                     | `server/schedule-agent-tool.ts` 与任务调度实现                             |
-| 快捷键和斜杠命令             | `web/src/` 实际键盘处理与命令分派                                          |
-| 插件 SDK 与部署              | `plugin-sdk/`、插件示例、CLI 脚手架、仓库 Compose 与部署文档               |
+| 内容                         | 源码依据                                                                                            |
+| ---------------------------- | --------------------------------------------------------------------------------------------------- |
+| 安装、CLI 与服务管理         | `bin/keel.mjs`、`desktop/`、`deploy/`                                                               |
+| 工具名称、默认开关与支持范围 | `server/tool-manager.ts`、对应工具 execute 实现                                                     |
+| 目标、计划与审查者模式       | `server/goal-run-rounds.ts`、`packages/keel/src/plan-mode.ts`、`packages/keel/src/delegate-mode.ts` |
+| 文件认领                     | `server/claim-files-tool.ts`；认领是建议，不是强制文件锁                                            |
+| 文件与附件                   | `server/` 文件路由、`server/tool-overrides.ts`、前端附件与预览实现                                  |
+| 审批与鉴权                   | `server/tool-approval.ts`、`server/auth-cookie.ts`、HTTP/WS 准入实现                                |
+| 定时任务                     | `server/schedule-agent-tool.ts` 与任务调度实现                                                      |
+| 快捷键和斜杠命令             | `web/src/` 实际键盘处理与命令分派                                                                   |
+| 插件 SDK 与部署              | `plugin-sdk/`、插件示例、CLI 脚手架、仓库 Compose 与部署文档                                        |
 
 ## 自动验证
 

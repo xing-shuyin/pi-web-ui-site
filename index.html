@@ -6,27 +6,30 @@
     <meta name="theme-color" content="#f8f7f2" />
     <meta
       name="description"
-      content="pi-web-ui，本地运行的开源 AI 编程工作台。把对话、文件、终端、Git 和智能体协作，放进你的创作日常。"
+      content="keel，本地运行的开源 AI 编程工作台。把对话、文件、终端、Git 和智能体协作，放进你的创作日常。"
     />
-    <title>pi-web-ui — 把想法，做成作品。</title>
+    <title>keel — 把想法，做成作品。</title>
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23282a26'/%3E%3Cpath d='M16 22h32M24 22v23m17-23v23' fill='none' stroke='%23e7efad' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23282a26'/%3E%3Cpath d='M22 15v34M22 32l19-17M22 32l19 17' fill='none' stroke='%23e7efad' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
     />
     <link rel="stylesheet" href="./styles.css" />
     <link rel="stylesheet" href="./homepage-flow.css" />
     <link rel="stylesheet" href="./homepage.css" />
     <script type="module" src="./app.js"></script>
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="pi-web-ui — 把想法，做成作品。" />
+    <meta property="og:title" content="keel — 把想法，做成作品。" />
     <meta
       property="og:description"
       content="本地运行、开源的 AI 编程工作台。对话、文件、终端、Git 与智能体协作，在同一处展开。"
     />
     <meta
       property="og:image"
-      content="https://xing-shuyin.github.io/pi-web-ui-site/assets/site-home-preview.png"
+      content="https://xing-shuyin.github.io/pi-web-ui-site/assets/workspace-poster.png"
     />
+    <meta property="og:image:width" content="1920" />
+    <meta property="og:image:height" content="1080" />
+    <meta property="og:image:alt" content="keel 工作台：项目、对话与文件树" />
     <link
       rel="canonical"
       href="https://xing-shuyin.github.io/pi-web-ui-site/"
@@ -159,6 +162,9 @@
         <symbol id="s-files" viewBox="0 0 24 24">
           <path d="M8 3h8l4 4v14H8V3Zm8 0v5h4M4 7v14m8-9h4m-4 4h4" />
         </symbol>
+        <symbol id="s-engines" viewBox="0 0 24 24">
+          <path d="M4 7h13m-3-3 3 3-3 3M20 17H7m3-3-3 3 3 3" />
+        </symbol>
       </defs>
     </svg>
 
@@ -175,9 +181,9 @@
         <a
           class="s-brand"
           href="#top"
-          aria-label="pi-web-ui 首页"
-          data-studio-label-zh="pi-web-ui 首页"
-          data-studio-label-en="pi-web-ui home"
+          aria-label="keel 首页"
+          data-studio-label-zh="keel 首页"
+          data-studio-label-en="keel home"
         >
           <svg
             class="s-brand-mark"
@@ -187,13 +193,14 @@
           >
             <rect width="36" height="36" rx="10" fill="currentColor" />
             <path
-              d="M9 12h18M13 12v13m10-13v13"
+              d="M12 9v18M12 18l10-9M12 18l10 9"
               stroke="#e7efad"
               stroke-width="2.7"
               stroke-linecap="round"
+              stroke-linejoin="round"
             />
           </svg>
-          <span>pi-web-ui<span class="s-brand-period">.</span></span>
+          <span>keel<span class="s-brand-period">.</span></span>
         </a>
         <nav
           class="s-desktop-nav"
@@ -210,7 +217,7 @@
           <a href="./docs.html#overview" data-zh="使用文档" data-en="Docs"
             >使用文档</a
           >
-          <a href="https://github.com/xing-shuyin/pi-web-ui"
+          <a href="https://github.com/xing-shuyin/keel"
             >GitHub
             <svg class="s-icon s-icon-small" aria-hidden="true">
               <use href="#s-arrow-up-right" /></svg
@@ -278,7 +285,7 @@
           ><svg class="s-icon" aria-hidden="true">
             <use href="#s-arrow-up-right" /></svg
         ></a>
-        <a href="https://github.com/xing-shuyin/pi-web-ui"
+        <a href="https://github.com/xing-shuyin/keel"
           >GitHub<svg class="s-icon" aria-hidden="true">
             <use href="#s-arrow-up-right" /></svg
         ></a>
@@ -305,7 +312,7 @@
           </p>
           <a
             class="s-version"
-            href="https://github.com/xing-shuyin/pi-web-ui/releases/latest"
+            href="https://github.com/xing-shuyin/keel/releases/latest"
             ><span data-version>最新版本</span
             ><svg class="s-icon s-icon-small" aria-hidden="true">
               <use href="#s-arrow-up-right" /></svg
@@ -324,16 +331,15 @@
             </h1>
             <p
               class="s-hero-description"
-              data-zh="从一句想法，到手上的项目。把对话、文件、终端与 Git 放在一起，让创作顺着思路发生。"
-              data-en="From a first thought to a project in your hands. Bring conversations, files, a terminal and Git together, and follow the work where it leads."
+              data-zh="从一句想法，到手上的项目。对话、文件、终端与七个引擎在同一张工作台，让创作顺着思路发生。"
+              data-en="From a first thought to a project in your hands. Conversations, files, a terminal and seven engines in one workspace, so the work can follow your thinking."
             >
-              从一句想法，到手上的项目。把对话、文件、终端与 Git
-              放在一起，让创作顺着思路发生。
+              从一句想法，到手上的项目。对话、文件、终端与七个引擎在同一张工作台，让创作顺着思路发生。
             </p>
             <div class="s-hero-actions">
               <a class="s-button s-button-dark" href="#install"
-                ><span data-zh="安装 pi-web-ui" data-en="Install pi-web-ui"
-                  >安装 pi-web-ui</span
+                ><span data-zh="安装 keel" data-en="Install keel"
+                  >安装 keel</span
                 ><svg class="s-icon" aria-hidden="true">
                   <use href="#s-arrow-down" /></svg
               ></a>
@@ -433,10 +439,10 @@
         <div class="s-workspace-heading">
           <h2
             id="s-workspace-title"
-            data-zh="从第一行，到每一次提交。"
-            data-en="From the first line to every commit."
+            data-zh="从第一行，到下一次交付。"
+            data-en="From the first line to the next handoff."
           >
-            从第一行，到每一次提交。
+            从第一行，到下一次交付。
           </h2>
           <div
             class="s-tabs"
@@ -449,41 +455,46 @@
               class="s-tab is-active"
               type="button"
               role="tab"
-              id="s-tab-git"
-              data-tab="git"
-              aria-controls="s-panel-git"
+              id="s-tab-workspace"
+              data-tab="workspace"
+              aria-controls="s-panel-workspace"
               aria-selected="true"
               tabindex="0"
             >
-              <svg class="s-icon" aria-hidden="true"><use href="#s-git" /></svg
-              ><span data-zh="Git · 看清改动" data-en="Git · Review changes"
-                >Git · 看清改动</span
+              <svg class="s-icon" aria-hidden="true">
+                <use href="#s-files" /></svg
+              ><span
+                data-zh="工作台 · 在一起"
+                data-en="Workspace · In one place"
+                >工作台 · 在一起</span
               >
             </button>
             <button
               class="s-tab"
               type="button"
               role="tab"
-              id="s-tab-terminal"
-              data-tab="terminal"
-              aria-controls="s-panel-terminal"
+              id="s-tab-engines"
+              data-tab="engines"
+              aria-controls="s-panel-engines"
               aria-selected="false"
               tabindex="-1"
             >
               <svg class="s-icon" aria-hidden="true">
-                <use href="#s-terminal" /></svg
-              ><span data-zh="终端 · 动手执行" data-en="Terminal · Get to work"
-                >终端 · 动手执行</span
+                <use href="#s-engines" /></svg
+              ><span
+                data-zh="引擎 · 随时切换"
+                data-en="Engines · Switch anytime"
+                >引擎 · 随时切换</span
               >
             </button>
           </div>
         </div>
         <div
           class="s-product-panel is-active"
-          id="s-panel-git"
-          data-panel="git"
+          id="s-panel-workspace"
+          data-panel="workspace"
           role="tabpanel"
-          aria-labelledby="s-tab-git"
+          aria-labelledby="s-tab-workspace"
           tabindex="0"
         >
           <figure class="s-product-figure">
@@ -493,14 +504,14 @@
                   <span class="s-window-dots" aria-hidden="true"
                     ><i></i><i></i><i></i></span
                   ><span class="s-window-location"
-                    >pi-web-ui <span>/</span> git</span
+                    >keel <span>/</span> workspace</span
                   ><button
                     class="s-zoom-button"
                     type="button"
                     data-studio-open-media
-                    data-studio-media-src="./assets/git.jpeg"
-                    data-studio-name-zh="Git · 差异与提交记录"
-                    data-studio-name-en="Git · Changes and commit history"
+                    data-studio-media-src="./assets/workspace.gif"
+                    data-studio-name-zh="工作台 · 项目、对话与工具"
+                    data-studio-name-en="Workspace · Projects, conversations and tools"
                     aria-haspopup="dialog"
                   >
                     <span data-zh="放大界面" data-en="Enlarge view"
@@ -512,30 +523,30 @@
                 </div>
                 <img
                   class="s-product-screenshot"
-                  src="./assets/git.jpeg"
-                  width="2434"
-                  height="1222"
-                  alt="pi-web-ui 的真实 Git 界面，左侧为提交记录，右侧为提交详情和代码差异。"
-                  data-studio-alt-zh="pi-web-ui 的真实 Git 界面，左侧为提交记录，右侧为提交详情和代码差异。"
-                  data-studio-alt-en="The actual pi-web-ui Git view, with commit history on the left and commit details and code changes on the right."
+                  src="./assets/workspace.gif"
+                  width="1440"
+                  height="810"
+                  alt="keel 工作台界面：左侧项目与对话，中间会话，右侧文件树。"
+                  data-studio-alt-zh="keel 工作台界面：左侧项目与对话，中间会话，右侧文件树。"
+                  data-studio-alt-en="The keel workspace: projects and conversations on the left, chat in the middle, and the file tree on the right."
                   fetchpriority="high"
                 />
               </div>
             </div>
             <figcaption class="s-product-caption">
-              <span class="s-caption-number">01 — GIT</span>
+              <span class="s-caption-number">01 — WORKSPACE</span>
               <div>
                 <h3
-                  data-zh="每一处改动，都看得清。"
-                  data-en="See what changed, and why."
+                  data-zh="项目、对话与工具，在一起。"
+                  data-en="Projects, conversations and tools, together."
                 >
-                  每一处改动，都看得清。
+                  项目、对话与工具，在一起。
                 </h3>
                 <p
-                  data-zh="查看差异、回顾提交，在你工作的地方检查代码。"
-                  data-en="Inspect diffs and revisit commits, right where you work."
+                  data-zh="在同一个窗口里组织会话、浏览文件、检查差异，并随时接管终端。"
+                  data-en="Organize conversations, browse files, review diffs and take over the terminal in one window."
                 >
-                  查看差异、回顾提交，在你工作的地方检查代码。
+                  在同一个窗口里组织会话、浏览文件、检查差异，并随时接管终端。
                 </p>
               </div>
               <span class="s-authentic-label"
@@ -549,10 +560,10 @@
         </div>
         <div
           class="s-product-panel"
-          id="s-panel-terminal"
-          data-panel="terminal"
+          id="s-panel-engines"
+          data-panel="engines"
           role="tabpanel"
-          aria-labelledby="s-tab-terminal"
+          aria-labelledby="s-tab-engines"
           tabindex="0"
           hidden
         >
@@ -563,14 +574,14 @@
                   <span class="s-window-dots" aria-hidden="true"
                     ><i></i><i></i><i></i></span
                   ><span class="s-window-location"
-                    >pi-web-ui <span>/</span> terminal</span
+                    >keel <span>/</span> engines</span
                   ><button
                     class="s-zoom-button"
                     type="button"
                     data-studio-open-media
-                    data-studio-media-src="./assets/terminal.jpeg"
-                    data-studio-name-zh="终端 · 真实的本机 Shell"
-                    data-studio-name-en="Terminal · Your real local shell"
+                    data-studio-media-src="./assets/engines.gif"
+                    data-studio-name-zh="引擎 · 七个引擎，随时切换"
+                    data-studio-name-en="Engines · Seven engines, ready to switch"
                     aria-haspopup="dialog"
                   >
                     <span data-zh="放大界面" data-en="Enlarge view"
@@ -582,30 +593,31 @@
                 </div>
                 <img
                   class="s-product-screenshot"
-                  src="./assets/terminal.jpeg"
-                  width="2434"
-                  height="1222"
-                  alt="pi-web-ui 的真实终端界面，包含命令快捷入口、终端列表与本机 Shell。"
-                  data-studio-alt-zh="pi-web-ui 的真实终端界面，包含命令快捷入口、终端列表与本机 Shell。"
-                  data-studio-alt-en="The actual pi-web-ui terminal, showing command shortcuts, a terminal list and a real local shell."
+                  src="./assets/engines.gif"
+                  width="1440"
+                  height="810"
+                  alt="keel 的引擎选择界面，可在 Pi、Claude Code、Codex、Antigravity、OpenCode、DSH 与 Pi Durable 之间切换。"
+                  data-studio-alt-zh="keel 的引擎选择界面，可在 Pi、Claude Code、Codex、Antigravity、OpenCode、DSH 与 Pi Durable 之间切换。"
+                  data-studio-alt-en="The keel engine picker, switching between Pi, Claude Code, Codex, Antigravity, OpenCode, DSH and Pi Durable."
                   loading="lazy"
                 />
               </div>
             </div>
             <figcaption class="s-product-caption">
-              <span class="s-caption-number">02 — TERMINAL</span>
+              <span class="s-caption-number">02 — ENGINES</span>
               <div>
                 <h3
-                  data-zh="想好了，就在这里运行。"
-                  data-en="Ready? Run it right here."
+                  data-zh="七个引擎，随时切换。"
+                  data-en="Seven engines. Switch whenever you like."
                 >
-                  想好了，就在这里运行。
+                  七个引擎，随时切换。
                 </h3>
                 <p
-                  data-zh="在真实终端中执行命令、启动项目，直接查看输出。"
-                  data-en="Run commands, start your project and read the output in a real terminal."
+                  data-zh="Pi、Claude Code、Codex、Antigravity、OpenCode、DSH 与 Pi Durable，在同一个工作台接力。本机 CLI 引擎需先安装并登录。"
+                  data-en="Pi, Claude Code, Codex, Antigravity, OpenCode, DSH and Pi Durable share one workspace. Local CLI engines need their CLI installed and signed in."
                 >
-                  在真实终端中执行命令、启动项目，直接查看输出。
+                  Pi、Claude Code、Codex、Antigravity、OpenCode、DSH 与 Pi
+                  Durable，在同一个工作台接力。本机 CLI 引擎需先安装并登录。
                 </p>
               </div>
               <span class="s-authentic-label"
@@ -643,10 +655,10 @@
           controls
           playsinline
           preload="none"
-          poster="./assets/demo-video-cover.png"
+          poster="./assets/workspace-poster.png"
           aria-labelledby="home-video-title"
         >
-          <source src="./assets/demo-video.mp4" type="video/mp4" />
+          <source src="./assets/showcase.mp4" type="video/mp4" />
         </video>
       </details>
       <section
@@ -1130,10 +1142,11 @@
               ></a>
             </h3>
             <p
-              data-zh="按任务选择可用的模型与引擎。本机 CLI 引擎需先安装对应 CLI 并登录。"
-              data-en="Choose an available model and engine for the task. Local CLI engines need the corresponding CLI installed and authenticated."
+              data-zh="Pi、Claude Code、Codex、Antigravity、OpenCode、DSH 与 Pi Durable 七个引擎，按任务选择。本机 CLI 引擎需先安装对应 CLI 并登录。"
+              data-en="Pick from seven engines — Pi, Claude Code, Codex, Antigravity, OpenCode, DSH and Pi Durable — for the task at hand. Local CLI engines need their CLI installed and authenticated."
             >
-              按任务选择可用的模型与引擎。本机 CLI 引擎需先安装对应 CLI 并登录。
+              Pi、Claude Code、Codex、Antigravity、OpenCode、DSH 与 Pi Durable
+              七个引擎，按任务选择。本机 CLI 引擎需先安装对应 CLI 并登录。
             </p>
           </article>
           <article class="s-detail" data-reveal>
@@ -1207,6 +1220,34 @@
             ><span data-zh="安装与首次使用" data-en="Install and get started"
               >安装与首次使用</span
             ><span aria-hidden="true">↗</span></a
+          ><a href="./docs.html#quick-ask-and-quiet-mode"
+            ><span data-zh="随手问与安静模式" data-en="Quick Ask and quiet mode"
+              >随手问与安静模式</span
+            ><span aria-hidden="true">↗</span></a
+          ><a href="./docs.html#builtin-browser-and-vault"
+            ><span
+              data-zh="内置浏览器与凭据保险库"
+              data-en="Built-in browser and credential vault"
+              >内置浏览器与凭据保险库</span
+            ><span aria-hidden="true">↗</span></a
+          ><a href="./docs.html#devices-and-remote-desktop"
+            ><span
+              data-zh="设备中心与远程桌面"
+              data-en="Device center and remote desktop"
+              >设备中心与远程桌面</span
+            ><span aria-hidden="true">↗</span></a
+          ><a href="./docs.html#voice-and-canvas-automation"
+            ><span
+              data-zh="语音、画布触发与无人值守"
+              data-en="Voice, canvas triggers and unattended runs"
+              >语音、画布触发与无人值守</span
+            ><span aria-hidden="true">↗</span></a
+          ><a href="./docs.html#skills-and-tool-visibility"
+            ><span
+              data-zh="技能、提示词文件与工具可见性"
+              data-en="Skills, prompt files and tool visibility"
+              >技能、提示词文件与工具可见性</span
+            ><span aria-hidden="true">↗</span></a
           ><a href="./docs.html#plugins-marketplace"
             ><span
               data-zh="探索插件与扩展"
@@ -1253,11 +1294,13 @@
             </div>
             <div class="s-command">
               <span class="s-command-prompt" aria-hidden="true">$</span
-              ><code><span>npm i -g pi-web-ui</span><span>pi-web-ui</span></code
+              ><code
+                ><span>npm install -g keel-agent@latest</span
+                ><span>keel .</span></code
               ><button
                 class="s-copy-button"
                 type="button"
-                data-copy="npm i -g pi-web-ui&#10;pi-web-ui"
+                data-copy="npm install -g keel-agent@latest&#10;keel ."
                 aria-label="复制安装命令"
                 data-studio-label-zh="复制安装命令"
                 data-studio-label-en="Copy install command"
@@ -1281,7 +1324,7 @@
                   <use href="#s-arrow-up-right" /></svg></a
               ><a
                 class="s-text-link"
-                href="https://github.com/xing-shuyin/pi-web-ui/releases/latest"
+                href="https://github.com/xing-shuyin/keel/releases/latest"
                 ><span data-zh="下载桌面版" data-en="Desktop releases"
                   >下载桌面版</span
                 ><svg class="s-icon s-icon-small" aria-hidden="true">
@@ -1304,12 +1347,13 @@
           >
             <rect width="36" height="36" rx="10" fill="currentColor" />
             <path
-              d="M9 12h18M13 12v13m10-13v13"
+              d="M12 9v18M12 18l10-9M12 18l10 9"
               stroke="#e7efad"
               stroke-width="2.7"
               stroke-linecap="round"
+              stroke-linejoin="round"
             /></svg
-          ><span>pi-web-ui<span class="s-brand-period">.</span></span></a
+          ><span>keel<span class="s-brand-period">.</span></span></a
         >
         <p
           data-zh="为认真做事的人，留一张工作台。"
@@ -1325,9 +1369,9 @@
           data-studio-label-en="Footer navigation"
         >
           <a href="./docs.html#overview" data-zh="文档" data-en="Docs">文档</a
-          ><a href="https://github.com/xing-shuyin/pi-web-ui">GitHub</a
+          ><a href="https://github.com/xing-shuyin/keel">GitHub</a
           ><a
-            href="https://github.com/xing-shuyin/pi-web-ui/releases/latest"
+            href="https://github.com/xing-shuyin/keel/releases/latest"
             data-zh="更新记录"
             data-en="Releases"
             >更新记录</a

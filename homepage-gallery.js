@@ -1,4 +1,4 @@
-// Native image dialog shared by the real Git and terminal product views.
+// Native image dialog shared by the real workspace, canvas, and engine product views.
 export function initMediaGallery() {
   const root = document.documentElement;
   const dialog = document.querySelector("[data-studio-media-dialog]");

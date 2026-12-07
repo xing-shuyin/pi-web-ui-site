@@ -1,11 +1,11 @@
 # pi-web-ui-site
 
-Static product website and documentation for pi-web-ui. No framework or production build is required; Node runs the local preview and data generation scripts.
+Static product website and documentation for keel (`keel-agent` on npm; main command `keel`). No framework or production build is required; Node runs the local preview and data generation scripts.
 
-- `index.html`, `app.js`, `styles.css`, `homepage.css`: production Studio homepage, language, lazy documentation search, installation and responsive navigation.
+- `index.html`, `app.js`, `styles.css`, `homepage.css`: production Studio homepage, language, lazy documentation search, installation and responsive navigation. The product tabs cover the workspace, canvas and engine switching.
 - `homepage-flow.js` / `.css`: local canvas/group illustration, with explicit playback and human acceptance. It does not dispatch agent tasks. `homepage-gallery.js`: native screenshot viewer. Shared component events are `site:language` and `site:tabchange`.
 - `docs.html`, `docs.js`, `docs.css`: independent documentation shell and reader.
-- `scripts/docs-content/ch01.mjs`–`ch20.mjs`: bilingual reference and user guide sources. `canvas-guide.mjs` and `groups-guide.mjs` contain practical collaboration tutorials, using `tutorial.mjs` to render matching bilingual sections. Preserve guide IDs and existing HTML anchor IDs when editing.
+- `scripts/docs-content/*.mjs`: bilingual chapter sources, with `tutorial.mjs` as the shared section renderer. `ch01.mjs`–`ch20.mjs` are the reference chapters; `installation.mjs` is the four-step install tutorial; `canvas-guide.mjs` and `groups-guide.mjs` are practical collaboration tutorials; five newer chapters cover Quick Ask and quiet mode, the built-in browser and credential vault, devices and remote desktop, voice and canvas automation, and skills and tool visibility. Preserve guide IDs and existing HTML anchor IDs when editing. New section anchors need a chapter prefix (for example `qa-`, `browser-`, `vault-`, `device-`, `voice-`, `canvas-trigger-`, `skills-`, `tool-bridge-`) and must stay globally unique.
 - Register new guides in `scripts/build-docs-data.mjs` and declare their `source` path so navigation, page editing links and source validation stay consistent.
 - `scripts/build-docs-data.mjs`: task-based navigation groups and generated `docs-data.js`. Run `npm run build:docs` after source edits; do not edit generated content directly.
 - `scripts/sync-data.mjs`: shared catalog generation from sibling `../pi-web-ui`. Run `npm run sync` after changes. Catalog tables in documentation use `data-dynamic-table`, avoiding duplicated reference lists.

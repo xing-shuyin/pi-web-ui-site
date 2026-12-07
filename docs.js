@@ -48,37 +48,13 @@ const labels = {
     "Search guides, configuration and tools",
   ],
 };
-const titles = {
-  overview: ["快速开始", "Quick start"],
-  installation: ["安装与首次使用", "Install & get started"],
-  "cli-and-env": ["启动参数与 /setup", "Startup flags & /setup"],
-  "chat-and-sessions": ["对话与会话", "Chat & sessions"],
-  "remote-ssh-projects": ["SSH 远程项目", "Remote SSH projects"],
-  "file-tree-and-transfer": ["文件管理与传输", "Files & transfers"],
-  "attachments-and-vision": ["附件与视觉", "Attachments & vision"],
-  "terminal-and-bash": ["终端与命令", "Terminal & commands"],
-  "git-scm-and-ai-commit": ["Git 与提交", "Git & commits"],
-  "commands-and-shortcuts": ["命令与快捷键", "Commands & shortcuts"],
-  "subagents-and-delegation": ["子代理与委派", "Subagents & delegation"],
-  "modes-guide": ["计划、目标与审查", "Plan, goals & review"],
-  "tools-and-markers": ["工具与内联标记", "Tools & inline markers"],
-  "mcp-and-browser": ["MCP 与浏览器", "MCP & browser"],
-  "bg-tasks-and-scheduler": ["后台任务与调度", "Background tasks"],
-  "approval-and-security": ["审批与安全", "Approval & security"],
-  "dual-engines-and-presets": ["引擎与预设", "Engines & presets"],
-  "ui-customization-and-export": ["界面与导出", "Interface & export"],
-  "plugins-marketplace": ["插件市场", "Plugin marketplace"],
-  "plugin-sdk-and-deployment": ["插件开发与部署", "Plugin SDK & deployment"],
-};
+const chapterById = (id) => DOCS_CHAPTERS.find((entry) => entry.id === id);
 const title = (id) => {
-  if (titles[id]) return t(...titles[id]);
-  const chapter = DOCS_CHAPTERS.find((entry) => entry.id === id);
+  const chapter = chapterById(id);
   return chapter ? text(chapter, "navTitle") || text(chapter, "title") : id;
 };
 const ordered = () =>
-  DOCS_GROUPS.flatMap((g) => g.items).map((id) =>
-    DOCS_CHAPTERS.find((c) => c.id === id),
-  );
+  DOCS_GROUPS.flatMap((g) => g.items).map((id) => chapterById(id));
 const link = (id, label) =>
   `<a href="#${escape(id)}">${label || escape(title(id))}</a>`;
 
@@ -108,7 +84,7 @@ function applyPreferences() {
 }
 function sidebar() {
   $("#sidebar").innerHTML =
-    `<div class="sidebar-top"><a href="./docs.html" ${!current ? 'aria-current="page"' : ""}>${t("文档首页", "Documentation home")}</a><span>${t("指南", "GUIDES")}</span></div>${DOCS_GROUPS.map((g) => `<section><h2>${escape(text(g, "title"))}</h2>${g.items.map((id) => `<a href="#${id}" ${current?.id === id ? 'aria-current="page"' : ""}><span class="nav-dot" aria-hidden="true"></span><span>${escape(title(id))}</span>${id === "overview" ? `<small>${t("入门", "START")}</small>` : ""}</a>`).join("")}</section>`).join("")}<div class="sidebar-foot"><a href="./index.html">← ${t("返回官网", "Back to website")}</a><a href="https://github.com/xing-shuyin/pi-web-ui/issues" target="_blank" rel="noreferrer">${t("社区与帮助", "Community & help")} ↗</a></div>`;
+    `<div class="sidebar-top"><a href="./docs.html" ${!current ? 'aria-current="page"' : ""}>${t("文档首页", "Documentation home")}</a><span>${t("指南", "GUIDES")}</span></div>${DOCS_GROUPS.map((g) => `<section><h2>${escape(text(g, "title"))}</h2>${g.items.map((id) => `<a href="#${id}" ${current?.id === id ? 'aria-current="page"' : ""}><span class="nav-dot" aria-hidden="true"></span><span>${escape(title(id))}</span>${id === "overview" ? `<small>${t("入门", "START")}</small>` : ""}</a>`).join("")}</section>`).join("")}<div class="sidebar-foot"><a href="./index.html">← ${t("返回官网", "Back to website")}</a><a href="https://github.com/xing-shuyin/keel/issues" target="_blank" rel="noreferrer">${t("社区与帮助", "Community & help")} ↗</a></div>`;
 }
 function home() {
   const cards = [
@@ -153,6 +129,46 @@ function home() {
       ),
     ],
     [
+      "builtin-browser-and-vault",
+      "⛨",
+      t(
+        "内置浏览器、页面脚本与凭据保险库。",
+        "Built-in browser, page scripts and the credential vault.",
+      ),
+    ],
+    [
+      "skills-and-tool-visibility",
+      "✦",
+      t(
+        "技能、提示词文件与工具可见性。",
+        "Skills, prompt files and tool visibility.",
+      ),
+    ],
+    [
+      "quick-ask-and-quiet-mode",
+      "❞",
+      t(
+        "随手问、划词解释，或只留每轮最终回复。",
+        "Quick Ask, selection explain, and final-reply-only quiet mode.",
+      ),
+    ],
+    [
+      "devices-and-remote-desktop",
+      "▣",
+      t(
+        "配对手机与设备，远程查看和接管桌面。",
+        "Pair phones and devices; view or take over a desktop remotely.",
+      ),
+    ],
+    [
+      "voice-and-canvas-automation",
+      "◉",
+      t(
+        "语音播报与输入，画布触发与无人值守执行。",
+        "Speech in/out, canvas triggers and unattended runs.",
+      ),
+    ],
+    [
       "remote-ssh-projects",
       "◎",
       t(
@@ -161,7 +177,7 @@ function home() {
       ),
     ],
   ];
-  return `<div class="home-eyebrow">DOCUMENTATION <span>/ pi-web-ui</span></div><section class="home-hero"><h1>${t("从第一步，到每一步。", "From your first step, onward.")}</h1><p>${t("安装、连接模型、开始构建。找到当前需要的答案，按自己的节奏深入。", "Install, connect a model and start building. Find the answer you need, and explore at your own pace.")}</p><div class="hero-actions"><a class="primary" href="#overview">${t("快速开始", "Quick start")} <span>→</span></a><a href="#cli-and-env">${t("查阅配置参考", "Configuration reference")} ↗</a></div></section><section class="learning-path"><div class="path-heading"><div><span class="eyebrow">YOUR FIRST PROJECT</span><h2>${t("完成你的第一个 AI 编程任务", "Complete your first AI coding task")}</h2></div><span class="path-caption">${t("从这里开始", "START HERE")}</span></div><div class="path-steps">${[
+  return `<div class="home-eyebrow">DOCUMENTATION <span>/ keel</span></div><section class="home-hero"><h1>${t("从第一步，到每一步。", "From your first step, onward.")}</h1><p>${t("安装、连接模型、开始构建。找到当前需要的答案，按自己的节奏深入。", "Install, connect a model and start building. Find the answer you need, and explore at your own pace.")}</p><div class="hero-actions"><a class="primary" href="#overview">${t("快速开始", "Quick start")} <span>→</span></a><a href="#cli-and-env">${t("查阅配置参考", "Configuration reference")} ↗</a></div></section><section class="learning-path"><div class="path-heading"><div><span class="eyebrow">YOUR FIRST PROJECT</span><h2>${t("完成你的第一个 AI 编程任务", "Complete your first AI coding task")}</h2></div><span class="path-caption">${t("从这里开始", "START HERE")}</span></div><div class="path-steps">${[
     [
       "installation",
       "01",
@@ -196,7 +212,7 @@ function home() {
     )
     .join(
       "",
-    )}</div></section><div class="section-heading"><div><span class="eyebrow">EXPLORE THE DOCS</span><h2>${t("按任务查找指南", "Find a guide for your task")}</h2></div><span>${t("从日常使用到进阶工作流", "Everyday use to advanced workflows")}</span></div><div class="topic-grid">${cards.map(([id, icon, desc]) => `<a class="topic-card" href="#${id}"><span class="card-icon" aria-hidden="true">${icon}</span><h3>${title(id)}</h3><p>${desc}</p><span class="card-bottom">${t("阅读指南", "Read guide")} <b>→</b></span></a>`).join("")}</div><section class="route-grid"><div><span class="eyebrow">MAKE IT YOURS</span><h2>${t("让工作台适合你", "Make the workspace yours")}</h2><p>${t("调整界面，连接工具，保存可复用的配置。", "Customize the interface, connect tools and reuse your setup.")}</p>${link("ui-customization-and-export")}${link("mcp-and-browser")}${link("dual-engines-and-presets")}</div><div><span class="eyebrow">REFERENCE</span><h2>${t("需要一个准确的参数？", "Need an exact parameter?")}</h2><p>${t("直接查阅命令、工具和生产部署说明。", "Look up commands, tools and production deployment.")}</p>${link("cli-and-env")}${link("tools-and-markers")}${link("plugin-sdk-and-deployment")}</div></section><footer><span>pi-web-ui ${t("文档", "documentation")}</span><span>${t("开源 · 本地优先 · 为构建而生", "Open source · Local first · Built for building")}</span></footer>`;
+    )}</div></section><div class="section-heading"><div><span class="eyebrow">EXPLORE THE DOCS</span><h2>${t("按任务查找指南", "Find a guide for your task")}</h2></div><span>${t("从日常使用到进阶工作流", "Everyday use to advanced workflows")}</span></div><div class="topic-grid">${cards.map(([id, icon, desc]) => `<a class="topic-card" href="#${id}"><span class="card-icon" aria-hidden="true">${icon}</span><h3>${title(id)}</h3><p>${desc}</p><span class="card-bottom">${t("阅读指南", "Read guide")} <b>→</b></span></a>`).join("")}</div><section class="route-grid"><div><span class="eyebrow">MAKE IT YOURS</span><h2>${t("让工作台适合你", "Make the workspace yours")}</h2><p>${t("调整界面，连接工具，保存可复用的配置。", "Customize the interface, connect tools and reuse your setup.")}</p>${link("ui-customization-and-export")}${link("mcp-and-browser")}${link("builtin-browser-and-vault")}${link("skills-and-tool-visibility")}${link("quick-ask-and-quiet-mode")}${link("dual-engines-and-presets")}</div><div><span class="eyebrow">REFERENCE</span><h2>${t("需要一个准确的参数？", "Need an exact parameter?")}</h2><p>${t("直接查阅命令、工具和生产部署说明。", "Look up commands, tools and production deployment.")}</p>${link("cli-and-env")}${link("tools-and-markers")}${link("devices-and-remote-desktop")}${link("plugin-sdk-and-deployment")}</div></section><footer><span>keel ${t("文档", "documentation")}</span><span>${t("开源 · 本地优先 · 为构建而生", "Open source · Local first · Built for building")}</span></footer>`;
 }
 
 // Dynamic catalogs use the same generated source as the product website.
@@ -286,7 +302,7 @@ function renderToc() {
     (heading) => !heading.closest("[hidden]") && !closedDisclosure(heading),
   );
   $(".toc").innerHTML = current
-    ? `<b class="toc-label">${t("本页内容", "On this page")}</b><nav>${headings.map((h) => `<a href="#${encodeURIComponent(h.id)}" data-heading="${escape(h.id)}">${escape(h.textContent.replace(/^\d+[.、]\s*/, ""))}</a>`).join("")}</nav><div class="toc-help"><b>${t("需要帮助？", "Need help?")}</b><p>${t("向社区反馈问题或建议。", "Share questions and feedback with the community.")}</p><a href="https://github.com/xing-shuyin/pi-web-ui/issues" target="_blank" rel="noreferrer">GitHub Issues ↗</a></div>`
+    ? `<b class="toc-label">${t("本页内容", "On this page")}</b><nav>${headings.map((h) => `<a href="#${encodeURIComponent(h.id)}" data-heading="${escape(h.id)}">${escape(h.textContent.replace(/^\d+[.、]\s*/, ""))}</a>`).join("")}</nav><div class="toc-help"><b>${t("需要帮助？", "Need help?")}</b><p>${t("向社区反馈问题或建议。", "Share questions and feedback with the community.")}</p><a href="https://github.com/xing-shuyin/keel/issues" target="_blank" rel="noreferrer">GitHub Issues ↗</a></div>`
     : `<b class="toc-label">${t("选择你的起点", "Choose your starting point")}</b><nav>${link("overview", t("我是第一次使用", "I am getting started"))}${link("canvas-guide", t("我要搭建画布流程", "I want to build a canvas"))}${link("groups-guide", t("我要组织 Bot 群组", "I want to coordinate bots"))}${link("modes-guide", t("我想优化工作流", "I want better workflows"))}${link("cli-and-env", t("我要查配置参数", "I need configuration"))}</nav><div class="toc-help"><b>${t("完整文档", "Complete documentation")}</b><p>${t(`${DOCS_CHAPTERS.length} 篇指南，涵盖日常操作、协作实战、工具扩展和部署。`, `${DOCS_CHAPTERS.length} guides covering everyday work, collaboration, extensions and deployment.`)}</p></div>`;
   if (headings.length) {
     observer = new IntersectionObserver(
@@ -440,8 +456,8 @@ function route({ preserveScroll = false } = {}) {
     renderToc();
   }
   document.title = current
-    ? `${title(current.id)} · pi-web-ui ${t("文档", "Docs")}`
-    : t("使用文档 · pi-web-ui", "Documentation · pi-web-ui");
+    ? `${title(current.id)} · keel ${t("文档", "Docs")}`
+    : t("使用文档 · keel", "Documentation · keel");
   closeMenu();
   if (heading) {
     requestAnimationFrame(() => {

@@ -21,7 +21,12 @@ export const ch19 = {
 <ol><li>打开<strong>设置 → 界面插件 → 市场</strong>，选择安装或更新，核对仓库来源。</li><li>确认安装授权后观察后台日志。安装器需要访问 GitHub；拒绝或授权超时不会开始安装。</li><li>成功后会重新扫描插件。在<strong>已安装</strong>列表确认启用状态，填写所需配置；按提示处理重载。</li><li>确认预期入口和工具出现，再运行一个范围小的测试。可从已安装列表查看目录并撤销相关能力授权。</li></ol>
 <pre><code class="language-text">检查刚启用的数据库插件暴露了哪些工具及连接状态。
 先只读列出可用数据库，不创建、更新或删除记录；缺少配置时报告具体字段，不猜凭据。</code></pre>
-<p>界面自定义安装来源使用 <code>owner/repo[/subdir][#ref]</code>。本地路径通过 CLI 安装；不要把 npm 包名当作该入口支持的来源。托管模式 <code>PI_WEB_MANAGED=1</code> 禁止网页安装与更新。</p>
+<p>界面自定义安装来源使用 <code>owner/repo[/subdir][#ref]</code>；本地目录、指定分支或仓库内子目录也可用 CLI 安装：</p>
+<pre><code class="language-bash">keel install owner/repo
+keel install https://github.com/owner/repo/tree/main/sub/dir
+keel install /path/to/plugin-dir --name my-plugin
+keel plugins</code></pre>
+<p>不要把 npm 包名当作安装来源。托管模式 <code>KEEL_MANAGED=1</code> 禁止网页安装与更新。</p>
 <p>记住安装授权只对应安装器访问 GitHub 的网络权限，不等于授予插件全部能力。普通声明权限在首次激活时可能是事后通知；DOM 完全访问另有独立同意入口。</p>
 <ul><li><strong>安装失败：</strong>看后台日志，检查仓库格式、ref、网络和托管限制。</li><li><strong>已安装但没入口：</strong>检查启用、重载、依赖、平台支持与工具预设过滤。</li><li><strong>连接失败：</strong>检查插件自己的账号、服务与配置，不要重复安装掩盖认证错误。</li><li><strong>停用后仍有外部进程：</strong>宿主清理已登记资源，自建或外部资源仍需按插件说明处理。</li></ul>
 <p>升级前备份必要配置并阅读变更，反馈问题时移除凭据。要自己开发插件，继续阅读<a href="#plugin-sdk-and-deployment">插件 SDK 与部署</a>。</p>
@@ -37,7 +42,12 @@ export const ch19 = {
 <ol><li>Open <strong>Settings → UI plugins → Marketplace</strong>, choose install or update, and verify the repository source.</li><li>Confirm installation authorization and inspect background logs. The installer needs GitHub access; rejection or authorization timeout prevents installation.</li><li>Success triggers a rescan. Check enablement in <strong>Installed</strong>, supply required settings, and reload if prompted.</li><li>Verify expected entries and tools, then test a small operation. The installed list also exposes directories and capability-permission revocation.</li></ol>
 <pre><code class="language-text">Inspect tools and connection status exposed by the newly enabled database plugin.
 List available databases read-only. Do not create, update, or delete records. Report missing configuration fields without guessing credentials.</code></pre>
-<p>Custom UI installation sources use <code>owner/repo[/subdir][#ref]</code>. Install local paths through the CLI; npm package names are not supported sources for this entry. Managed mode <code>PI_WEB_MANAGED=1</code> disables web installation and updates.</p>
+<p>Custom UI installation sources use <code>owner/repo[/subdir][#ref]</code>; local directories, specific branches, or a subdirectory inside a repository can also be installed through the CLI:</p>
+<pre><code class="language-bash">keel install owner/repo
+keel install https://github.com/owner/repo/tree/main/sub/dir
+keel install /path/to/plugin-dir --name my-plugin
+keel plugins</code></pre>
+<p>npm package names are not supported installation sources. Managed mode <code>KEEL_MANAGED=1</code> disables web installation and updates.</p>
 <p>Remembering installation authorization grants the installer's GitHub network access, not every plugin capability. Ordinary declared permissions may produce a notification after first activation. Full DOM access has a separate consent gate.</p>
 <ul><li><strong>Installation fails:</strong> inspect logs, repository syntax, ref, network, and managed-mode restrictions.</li><li><strong>Installed but absent:</strong> check enablement, reload, dependencies, platform, and tool-preset filtering.</li><li><strong>Connection fails:</strong> inspect the plugin's own account, service, and settings rather than reinstalling over an authentication error.</li><li><strong>External process survives disablement:</strong> the host cleans registered resources; follow plugin instructions for custom or external resources.</li></ul>
 <p>Back up needed settings and review changes before updating. Remove credentials from issue reports. For development, continue with <a href="#plugin-sdk-and-deployment">Plugin SDK &amp; Deployment</a>.</p>

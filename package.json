@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Official promotional website & comprehensive documentation portal for pi-web-ui (GitHub Pages ready)",
+  "description": "Official promotional website & comprehensive documentation portal for keel (keel-agent), GitHub Pages ready",
   "scripts": {
     "dev": "node scripts/serve.mjs",
     "start": "node scripts/serve.mjs",
@@ -17,6 +17,8 @@
     "url": "git+https://github.com/xing-shuyin/pi-web-ui-site.git"
   },
   "keywords": [
+    "keel",
+    "keel-agent",
     "pi-web-ui",
     "documentation",
     "github-pages",

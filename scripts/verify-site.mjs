@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /**
- * Automated integrity check for pi-web-ui-site before GitHub Pages deployment.
+ * Automated integrity check for the keel documentation site
+ * (repository: pi-web-ui-site) before GitHub Pages deployment.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -28,11 +29,11 @@ const requiredFiles = [
   ".nojekyll",
   ".github/workflows/deploy-pages.yml",
   "assets/favicon.svg",
-  "assets/chat-prompts.jpeg",
-  "assets/trajectory.jpeg",
-  "assets/terminal.jpeg",
-  "assets/git.jpeg",
-  "assets/settings.jpeg",
+  "assets/workspace.gif",
+  "assets/workspace-poster.png",
+  "assets/showcase.mp4",
+  "assets/engines.gif",
+  "assets/engines-poster.png",
 ];
 
 for (const rel of requiredFiles) {
@@ -109,5 +110,5 @@ for (const ch of DOCS_CHAPTERS) {
 }
 
 console.log(
-  `✓ Verified pi-web-ui-site: ${requiredFiles.length} files, ${DOCS_CHAPTERS.length} doc chapters, ${SITE_DATA.plugins.length} plugins, ${SITE_DATA.themes.length} themes.`,
+  `✓ Verified keel docs site (pi-web-ui-site): ${requiredFiles.length} files, ${DOCS_CHAPTERS.length} doc chapters, ${SITE_DATA.plugins.length} plugins, ${SITE_DATA.themes.length} themes.`,
 );

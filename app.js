@@ -55,12 +55,12 @@ function applyLanguage(next) {
     button.setAttribute("aria-label", t("Switch to English", "切换为中文"));
   });
   document.title = t(
-    "pi-web-ui — 把想法，做成作品。",
-    "pi-web-ui — Good ideas. Made real.",
+    "keel — 把想法，做成作品。",
+    "keel — Good ideas. Made real.",
   );
   const description = t(
-    "pi-web-ui，本地运行的开源 AI 编程工作台。把对话、文件、终端、Git 和智能体协作，放进你的创作日常。",
-    "pi-web-ui, a local, open-source AI coding workspace. Bring conversations, files, a terminal, Git and bot collaboration into your everyday work.",
+    "keel，本地运行的开源 AI 编程工作台。把对话、文件、终端、Git 和智能体协作，放进你的创作日常。",
+    "keel, a local, open-source AI coding workspace. Bring conversations, files, a terminal, Git and bot collaboration into your everyday work.",
   );
   $('meta[name="description"]').content = description;
   $('meta[property="og:title"]').content = document.title;
@@ -224,6 +224,17 @@ async function getSearchEntries() {
       .toLowerCase(),
     href: `./docs.html#${chapter.id}`,
   }));
+  // New chapters own these catalog entries: land on the chapter that
+  // documents them instead of a generic list.
+  const toolChapter = {
+    browser_page: "mcp-and-browser",
+    browser_script: "builtin-browser-and-vault",
+    browser_design: "builtin-browser-and-vault",
+    skill: "skills-and-tool-visibility",
+    load_tools: "skills-and-tool-visibility",
+    tool_search: "skills-and-tool-visibility",
+    mcp_manage: "mcp-and-browser",
+  };
   for (const [type, items, route] of [
     ["tool", SITE_DATA.toolsCatalog, "tools-and-markers"],
     ["plugin", SITE_DATA.plugins, "plugins-marketplace"],
@@ -233,6 +244,7 @@ async function getSearchEntries() {
     for (const item of items) {
       const title = item.name || item.flag || item.id;
       const summary = item.description || item.desc || item.label || "";
+      const targetRoute = (type === "tool" && toolChapter[item.name]) || route;
       searchEntries.push({
         type,
         id: item.id || item.flag || title,
@@ -253,7 +265,7 @@ async function getSearchEntries() {
           .filter(Boolean)
           .join(" ")
           .toLowerCase(),
-        href: `./docs.html#${route}`,
+        href: `./docs.html#${targetRoute}`,
       });
     }
   }
@@ -279,10 +291,15 @@ async function renderSearch() {
   searchResults.removeAttribute("aria-busy");
   const starts = [
     "installation",
+    "quick-ask-and-quiet-mode",
+    "chat-and-sessions",
+    "builtin-browser-and-vault",
+    "terminal-and-bash",
+    "skills-and-tool-visibility",
+    "devices-and-remote-desktop",
+    "voice-and-canvas-automation",
     "canvas-guide",
     "groups-guide",
-    "chat-and-sessions",
-    "terminal-and-bash",
   ];
   const matches = query
     ? entries

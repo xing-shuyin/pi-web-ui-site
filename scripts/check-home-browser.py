@@ -139,7 +139,7 @@ try:
     check('navigation: brand returns to document top', True)
     evaluate("Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async text=>{window.__copiedInstall=text}}});document.querySelector('[data-copy]').click()")
     wait("typeof window.__copiedInstall==='string' && !document.getElementById('copy-status').hidden")
-    check('installation: copy command and feedback', evaluate("window.__copiedInstall==='npm i -g pi-web-ui'+String.fromCharCode(10)+'pi-web-ui' && document.getElementById('copy-status').textContent.length>0"))
+    check('installation: copy command and feedback', evaluate("window.__copiedInstall==='npm install -g keel-agent@latest'+String.fromCharCode(10)+'keel .' && document.getElementById('copy-status').textContent.length>0"))
     evaluate("document.querySelector('#demo-video summary').click()")
     check('product video: user opens without autoplay', evaluate("document.getElementById('demo-video').open && document.querySelector('#demo-video video').paused && document.querySelector('#demo-video video').getAttribute('preload')==='none'"))
     evaluate("document.querySelector('#demo-video summary').click()")
@@ -153,7 +153,7 @@ try:
     press('k', code='KeyK', virtual=75, modifiers=2)
     wait("document.getElementById('search-dialog').open && document.querySelector('.home-search-result')")
     check('search: Ctrl K and lazy guides', evaluate("document.activeElement.id==='global-search-input' && !!document.querySelector('.home-search-result')"))
-    for query, route in [('画布', 'canvas-guide'), ('canvas', 'canvas-guide'), ('PI_WEB_PORT', 'cli-and-env'), ('bash', 'tools-and-markers'), ('github', 'plugins-marketplace')]:
+    for query, route in [('画布', 'canvas-guide'), ('canvas', 'canvas-guide'), ('KEEL_PORT', 'cli-and-env'), ('bash', 'tools-and-markers'), ('github', 'plugins-marketplace')]:
         search(query)
         check('search: ' + query, evaluate("!!document.querySelector('.home-search-result[href=\"./docs.html#" + route + "\"]')"))
     search('zzzz_no_matching_pi_site_term_937')
